@@ -37,12 +37,18 @@ class ValidateTest(unittest.TestCase):
         self.assertTrue(bank.validate(rec(wrong=("Ottawa", "Montreal", "Vancouver"))))
 
     def test_rejects_bad_enums_and_em_dash(self):
-        r = rec(question="Capital — of Canada?")
+        r = rec(question="Capital \u2014 of Canada?")
         r["category"] = "politics"
         r["difficulty"] = "extreme"
         problems = " ".join(bank.validate(r))
         for word in ("category", "difficulty", "em dash"):
             self.assertIn(word, problems)
+
+    def test_rejects_patterns_that_fail_out_loud(self):
+        for q in ("Which of these is NOT a province?", "Which city is not in Ontario?",
+                  "Which of the following is a lake?", "Pick one: all of the above?"):
+            self.assertIn("banned", " ".join(bank.validate(rec(question=q))), q)
+        self.assertEqual(bank.validate(rec(question="Which bird is nothing like a crow?")), [])
 
     def test_opentdb_question_must_credit_opentdb(self):
         r = rec(origin="opentdb")

@@ -22,6 +22,9 @@ OPENTDB_CREDIT = "Open Trivia DB (https://opentdb.com), CC BY-SA 4.0"
 PUBLIC_FIELDS = ("id", "question", "answer", "wrong", "category", "difficulty",
                  "canadian", "origin", "sources")
 SCHEMA_VERSION = 1
+# Patterns that do not work read out loud, or that invite trick questions.
+BANNED = re.compile(r"(?-i:\bNOT\b)|\bwhich\b[^?]*\b(is|was|are|were|does|did) not\b"
+                    r"|\b(all|none) of (the above|these)\b|\bof the following\b", re.I)
 
 
 def normalize(text):
@@ -81,8 +84,10 @@ def validate(rec, published=False):
     elif origin["kind"] == "opentdb" and origin.get("credit") != OPENTDB_CREDIT:
         problems.append("an Open Trivia DB question must credit Open Trivia DB")
     text = " ".join([str(rec.get("question")), str(rec.get("answer")), *map(str, wrong or [])])
-    if "—" in text:
+    if "\u2014" in text:
         problems.append("text holds an em dash")
+    if BANNED.search(str(rec.get("question"))):
+        problems.append("question uses a banned pattern (NOT, all/none of the above, of the following)")
     sources = rec.get("sources")
     if not isinstance(sources, list) or len(sources) > 2 or not all(
             isinstance(s, dict) and str(s.get("url", "")).startswith("https://")
@@ -129,7 +134,7 @@ def build(batch_dir=BATCH_DIR, bank_file=BANK_FILE, review_file=REVIEW_FILE,
         seen.add(rec["id"])
         if rec["status"] == "passed" and not validate(rec, published=True):
             passed.append({k: rec[k] for k in PUBLIC_FIELDS})
-        elif rec["status"] == "review":
+        elif rec["status"] == "review" and not validate(rec):
             review.append(rec)
     passed.sort(key=lambda r: (r["category"], r["id"]))
     bank = {

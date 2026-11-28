@@ -64,6 +64,13 @@ def run_check(path):
     start = time.time()
     for n, i in enumerate(todo, 1):
         t = time.time()
+        problems = bank.validate(records[i])
+        if problems:  # rules can tighten after a draft was written
+            records[i] = {**records[i], "status": "dropped",
+                          "note": records[i]["note"] + " | invalid: " + "; ".join(problems)}
+            bank.write_batch(path, records)
+            log(f"  [{n}/{len(todo)}] dropped (invalid) {records[i]['question'][:60]}")
+            continue
         try:
             records[i] = check.check(records[i], llm.chat)
         except Exception as e:  # leave it as a draft so the next run retries it
