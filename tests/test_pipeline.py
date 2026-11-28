@@ -77,7 +77,8 @@ class DraftTest(unittest.TestCase):
         # Two per article. Used is skipped, Stub is too short, Missing finds Hockey again.
         self.assertEqual(len(recs), 2)
         r = recs[0]
-        self.assertEqual((r["category"], r["canadian"], r["origin"]["kind"]), ("sport", True, "original"))
+        # The model said "food", a valid category, so it is kept over the requested "sport".
+        self.assertEqual((r["category"], r["canadian"], r["origin"]["kind"]), ("food", True, "original"))
         self.assertIsNone(r["origin"]["credit"])
         self.assertEqual(r["note"], "generated from https://en.wikipedia.org/wiki/Hockey")
         self.assertIn("Used", prompts[0])

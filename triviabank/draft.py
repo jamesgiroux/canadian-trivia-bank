@@ -89,7 +89,7 @@ subject whose answer the text states plainly. Ask about its best-known facts. Us
 own wording, do not copy sentences. Pick facts a Canadian family would find \
 interesting, not minor details or definitions. The wrong options are the same kind \
 of thing as the answer: if the answer is a city, the wrong options are cities. Make sure the text does not show any wrong option to \
-be correct. Mix the difficulty. Set canadian to true."""
+be correct. Mix the difficulty. Set the category that fits the question best. Set canadian to true."""
 
 
 def refine(item, category, chat):
@@ -131,7 +131,9 @@ def generate(category, count, used_urls, chat, get=web.get_json, per_article=2):
                    f"Article: {art['title']}\n\n{art['text'][:6000]}",
                    GENERATE_SCHEMA, temperature=0.5)
         for q in out.get("questions", [])[:per_article]:
-            recs.append(_record({**q, "category": category, "canadian": True}, "original",
+            # The model sees the article, so its category is kept when valid.
+            cat = q.get("category") if q.get("category") in bank.CATEGORIES else category
+            recs.append(_record({**q, "category": cat, "canadian": True}, "original",
                                 "generated from " + art["url"]))
     return recs[:count]
 
