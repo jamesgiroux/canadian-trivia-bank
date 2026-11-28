@@ -20,7 +20,7 @@ STATUSES = ("draft", "passed", "review", "dropped")
 ORIGINS = ("opentdb", "original")
 OPENTDB_CREDIT = "Open Trivia DB (https://opentdb.com), CC BY-SA 4.0"
 PUBLIC_FIELDS = ("id", "question", "answer", "wrong", "category", "difficulty",
-                 "canadian", "origin", "sources")
+                 "canadian", "origin", "checked_by", "sources")
 SCHEMA_VERSION = 1
 # Patterns that do not work read out loud, or that invite trick questions.
 BANNED = re.compile(r"(?-i:\bNOT\b)|\bwhich\b[^?]*\b(is|was|are|were|does|did) not\b"
@@ -103,8 +103,12 @@ def validate(rec, published=False):
             for s in sources):
         problems.append("sources must be at most two https links")
     if published:
-        if len(sources or []) != 2:
-            problems.append("a published question needs two sources")
+        # The model needs two agreeing sources. A person can pass a question with one.
+        needed = {"model": 2, "person": 1}.get(rec.get("checked_by"))
+        if needed is None:
+            problems.append("a published question needs checked_by: model or person")
+        elif len(sources or []) < needed:
+            problems.append(f"a question passed by {rec['checked_by']} needs {needed} source(s)")
     elif rec.get("status") not in STATUSES:
         problems.append(f"unknown status {rec.get('status')!r}")
     return problems
@@ -165,7 +169,8 @@ def review_markdown(records):
     lines = ["# Review list", "",
              "These questions did not pass the automatic check. For each one, run",
              "`python3 -m triviabank decide <id> pass` or `python3 -m triviabank decide <id> drop`.",
-             "A question you pass still needs two source links.", ""]
+             "A question you pass needs at least one source link. If it has none, add one:",
+             "`python3 -m triviabank decide <id> pass --source https://...`", ""]
     if not records:
         lines.append("Nothing to review.")
     for r in records:
@@ -174,23 +179,33 @@ def review_markdown(records):
                   f"- Answer: {r['answer']}",
                   f"- Wrong: {'; '.join(r['wrong'])}",
                   f"- Checker: {r.get('note') or 'no note'}"]
-        lines += [f"- Source: [{s.get('title') or s['url']}]({s['url']})"
-                  for s in r.get("sources", [])]
+        lines += [f"- [{e['title']}]({e['url']}) says {e['says']}: “{e['quote']}”"
+                  for e in r.get("evidence", [])]
         lines.append("")
     return "\n".join(lines) + "\n"
 
 
-def decide(record_id, verdict, batch_dir=BATCH_DIR):
-    """Set a record to passed or dropped by hand. Return the record."""
+def decide(record_id, verdict, sources=(), batch_dir=BATCH_DIR):
+    """Set a record to passed or dropped by hand. Return the record.
+
+    `sources` are extra links that the person checked.
+    """
     if verdict not in ("pass", "drop"):
         raise ValueError("verdict must be pass or drop")
     for path in sorted(Path(batch_dir).glob("*.jsonl")):
         records = read_batch(path)
         for rec in records:
             if rec["id"] == record_id:
-                if verdict == "pass" and len(rec.get("sources", [])) != 2:
-                    raise ValueError(f"{record_id} has fewer than two sources, so it cannot pass")
-                rec["status"] = "passed" if verdict == "pass" else "dropped"
+                if verdict == "pass":
+                    links = [{"url": u, "title": u} for u in sources]
+                    new = {**rec, "status": "passed", "checked_by": "person",
+                           "sources": (links + rec.get("sources", []))[:2]}
+                    problems = validate(new, published=True)
+                    if problems:
+                        raise ValueError(f"{record_id} cannot pass: {'; '.join(problems)}")
+                    rec.update(new)
+                else:
+                    rec["status"] = "dropped"
                 rec["note"] = (rec.get("note", "") + " | decided by hand").strip(" |")
                 write_batch(path, records)
                 return rec

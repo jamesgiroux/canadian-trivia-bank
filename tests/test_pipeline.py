@@ -55,18 +55,17 @@ class DraftTest(unittest.TestCase):
     def test_generate_writes_from_wikipedia_articles(self):
         q = {"question": "What is Canada's national winter sport?", "answer": "Ice hockey",
              "wrong": ["Curling", "Skiing", "Lacrosse"], "category": "food",
-             "difficulty": "easy", "canadian": False}
+             "difficulty": "easy", "canadian": True}
+        foreign = {**q, "question": "Who painted the Mona Lisa?", "canadian": False}
         prompts = []
 
         def chat(system, user, schema, **kw):
             prompts.append(user)
             if "topics" in schema["properties"]:
                 return {"topics": ["Hockey", "Used", "Stub", "Missing"]}
-            return {"questions": [q, q, q]}
+            return {"questions": [q, foreign, q]}
 
         def get(url, params):
-            if params.get("generator") == "search":  # only reached for titles that are missing
-                return {"query": {"pages": [{"title": "Hockey", "index": 1}]}}
             if params["titles"] == "Missing":
                 return {"query": {"pages": [{"title": "Missing", "missing": True}]}}
             text = "Ice hockey is the national winter sport of Canada. " * (5 if params["titles"] == "Stub" else 50)
@@ -74,8 +73,9 @@ class DraftTest(unittest.TestCase):
 
         used = {"https://en.wikipedia.org/wiki/Used"}
         recs = draft.generate("sport", 5, used, chat, get=get)
-        # Two per article. Used is skipped, Stub is too short, Missing finds Hockey again.
-        self.assertEqual(len(recs), 2)
+        # Two per article. Used is skipped, Stub is too short, Missing has no article.
+        self.assertEqual([r["status"] for r in recs], ["draft", "dropped"])
+        self.assertIn("not about Canada", recs[1]["note"])
         r = recs[0]
         # The model said "food", a valid category, so it is kept over the requested "sport".
         self.assertEqual((r["category"], r["canadian"], r["origin"]["kind"]), ("food", True, "original"))
@@ -102,103 +102,160 @@ class WikidataValueTest(unittest.TestCase):
         self.assertEqual(wiki.snak_value(snak), ("42.195 Q828224", False))
 
 
-REC = bank.new_record("What is the capital of Canada?", "Ottawa",
-                      ["Toronto", "Montreal", "Vancouver"], "geography", "easy", True, "original")
-SOURCES = [
-    {"id": "S1", "title": "Ottawa", "url": "https://en.wikipedia.org/wiki/Ottawa",
-     "text": "Ottawa is the capital city of Canada."},
-    {"id": "S2", "title": "Wikidata: Canada", "url": "https://www.wikidata.org/wiki/Q16",
-     "text": "capital: Ottawa"},
-    {"id": "S3", "title": "Toronto", "url": "https://en.wikipedia.org/wiki/Toronto",
-     "text": "Toronto is the largest city."},
-]
-GOOD = {"answer_correct": True, "supporting_sources": ["S1", "S2"],
-        "wrong_options_wrong": True, "current": True, "note": "ok"}
-
-
-class JudgeTest(unittest.TestCase):
-    def test_two_agreeing_sources_pass(self):
-        status, kept, _ = check.judge(REC, SOURCES, GOOD)
-        self.assertEqual(status, "passed")
-        self.assertEqual([s["url"] for s in kept], [SOURCES[0]["url"], SOURCES[1]["url"]])
-
-    def test_each_failed_condition_sends_to_review(self):
-        for change in ({"supporting_sources": ["S1"]}, {"supporting_sources": ["S1", "S1"]},
-                       {"supporting_sources": ["S3", "S9"]}, {"answer_correct": False},
-                       {"wrong_options_wrong": False}, {"current": False}):
-            status, _, note = check.judge(REC, SOURCES, {**GOOD, **change})
-            self.assertEqual(status, "review", change)
-            self.assertTrue(note)
-
-    def test_cited_sources_must_name_the_answer(self):
-        status, _, note = check.judge(REC, SOURCES, {**GOOD, "supporting_sources": ["S3", "S2"]})
-        self.assertEqual(status, "passed")  # S2 names Ottawa
-        quiet = [dict(s, text="A city.") for s in SOURCES]
-        status, _, note = check.judge(REC, quiet, GOOD)
-        self.assertEqual(status, "review")
-        self.assertIn("names the answer", note)
-
-
-class SecondSearchTest(unittest.TestCase):
-    def test_one_agreeing_source_triggers_a_second_search(self):
-        calls = []
-
+class WikiTest(unittest.TestCase):
+    def test_statements_read_as_property_and_value(self):
         def get(url, params):
-            calls.append(params.get("gsrsearch") or params.get("titles") or params.get("ids"))
-            if params.get("generator") == "search":
-                title = "Hull City" if params["gsrsearch"].startswith('"') else "Tigers"
-                return {"query": {"pages": [{"title": title, "index": 1, "extract": "x"}]}}
-            text = {"Tigers": "The Tigers is a nickname used by many sports teams around the world.",
-                    "Hull City": "Hull City is an English football club nicknamed the Tigers."}[params["titles"]]
-            return {"query": {"pages": [{"title": params["titles"], "extract": text}]}}
+            if params["props"] == "labels":
+                names = {"P1376": "capital of", "Q16": "Canada"}
+                return {"entities": {i: {"labels": {"en": {"value": names[i]}}}
+                                     for i in params["ids"].split("|")}}
+            claim = {"mainsnak": {"datatype": "wikibase-item", "datavalue": {
+                "type": "wikibase-entityid", "value": {"id": "Q16"}}}}
+            return {"entities": {"Q1930": {"labels": {"en": {"value": "Ottawa"}},
+                                           "claims": {"P1376": [claim, {**claim, "rank": "deprecated"}]}}}}
 
-        verdicts = iter([{**GOOD, "supporting_sources": ["S1"]},
-                         {**GOOD, "supporting_sources": ["S1", "S2"]}])
-        rec = bank.new_record("Which English football club is nicknamed the Tigers?", "Hull City",
-                              ["Cardiff City", "Bristol City", "Stoke City"], "sport", "medium",
-                              False, "original")
-        out = check.check(rec, lambda *a, **k: next(verdicts), get=get)
-        self.assertEqual(out["status"], "passed")
-        self.assertEqual([s["title"] for s in out["sources"]], ["Tigers", "Hull City"])
-        self.assertTrue(any(c.startswith('"Hull City"') for c in calls))
+        self.assertEqual(wiki.wikidata("Q1930", set(), get=get)["text"], "Ottawa: \ncapital of: Canada")
 
-    def test_no_second_search_when_the_answer_is_disputed(self):
-        self.assertFalse(check.short_of_sources(SOURCES, {**GOOD, "answer_correct": False,
-                                                          "supporting_sources": ["S1"]}))
-        self.assertTrue(check.short_of_sources(SOURCES, {**GOOD, "supporting_sources": ["S1", "S1"]}))
-        self.assertFalse(check.short_of_sources(SOURCES, GOOD))
+    def test_search_skips_disambiguation_pages(self):
+        pages = [{"title": "Fork", "index": 1, "pageprops": {"disambiguation": ""}},
+                 {"title": "Ottawa", "index": 2}]
+        hits = wiki.search("x", get=lambda url, params: {"query": {"pages": pages}})
+        self.assertEqual([h["title"] for h in hits], ["Ottawa"])
 
 
-class CheckEndToEndTest(unittest.TestCase):
-    def fake_get(self, url, params):
-        if params.get("generator") == "search":
-            return {"query": {"pages": [{"title": "Ottawa", "index": 1, "extract": "Ottawa is a city.",
-                                         "pageprops": {"wikibase_item": "Q1930"}},
-                                        {"title": "Fork", "index": 2, "pageprops": {"disambiguation": ""}}]}}
-        if params.get("prop"):
-            return {"query": {"pages": [{"title": "Ottawa", "pageprops": {"wikibase_item": "Q1930"},
-                                         "extract": "Ottawa is the capital city of Canada, in Ontario."}]}}
-        if params.get("props") == "labels|descriptions|claims":
-            return {"entities": {"Q1930": {
-                "labels": {"en": {"value": "Ottawa"}}, "descriptions": {"en": {"value": "capital city of Canada"}},
-                "claims": {"P1376": [{"rank": "normal", "mainsnak": {"datatype": "wikibase-item",
-                           "datavalue": {"type": "wikibase-entityid", "value": {"id": "Q16"}}}}]}}}}
-        return {"entities": {"P1376": {"labels": {"en": {"value": "capital of"}}},
-                             "Q16": {"labels": {"en": {"value": "Canada"}}}}}
+REC = bank.new_record("What is the capital of Canada?", "Ottawa",
+                      ["Toronto", "Montreal", "Vancouver"], "geography", "easy", False, "original")
 
-    def test_check_saves_two_sources(self):
-        seen = {}
+
+def source(title, text):
+    return {"id": "S1", "title": title, "url": "https://en.wikipedia.org/wiki/" + title, "text": text}
+
+
+def reader(option, quote, proves=True):
+    def chat(system, user, schema, **kw):
+        if system == check.PROVE_SYSTEM:
+            return {"missing": "", "proves": proves}
+        return {"option": option, "quote": quote}
+    return chat
+
+
+class ReadSourceTest(unittest.TestCase):
+    TEXT = "Ottawa is the capital city of Canada. Toronto is larger."
+
+    def read(self, option, quote, rec=REC, text=TEXT):
+        return check.read_source(rec, source("X", text), reader(option, quote))["says"]
+
+    def test_real_quote_that_names_the_option_counts(self):
+        self.assertEqual(self.read("Ottawa", "Ottawa is the capital city of Canada."), "Ottawa")
+
+    def test_invented_quote_does_not_count(self):
+        self.assertEqual(self.read("Ottawa", "Ottawa has been the capital since 1857."), "not stated")
+
+    def test_quote_must_name_the_option(self):
+        self.assertEqual(self.read("Ottawa", "Toronto is larger."), "not stated")
+        self.assertEqual(self.read("Ottawa", ""), "not stated")
+
+    def test_quote_must_prove_the_answer(self):
+        quote = "Ottawa is the capital city of Canada."
+        out = check.read_source(REC, source("X", self.TEXT), reader("Ottawa", quote, proves=False))
+        self.assertEqual((out["says"], out["quote"]), ("not stated", ""))
+
+    def test_model_never_learns_which_option_is_right(self):
+        prompts = []
 
         def chat(system, user, schema, **kw):
-            seen["user"] = user
-            return GOOD
+            prompts.append(user)
+            return {"option": "not stated", "quote": ""}
 
-        out = check.check(REC, chat, get=self.fake_get)
-        self.assertEqual(out["status"], "passed")
+        check.read_source(REC, source("X", self.TEXT), chat)
+        self.assertIn('"options": ["Montreal", "Ottawa", "Toronto", "Vancouver"]', prompts[0])
+        self.assertNotIn("answer", prompts[0])
+
+    def test_units_and_number_words_match(self):
+        depth = bank.new_record("How deep is it?", "86 metres", ["1 metre", "2 metres", "3 metres"],
+                                "geography", "easy", False, "original")
+        text = "The basin is 282 feet (86 m) below sea level, the lowest point."
+        self.assertEqual(self.read("86 metres", text, depth, text), "86 metres")
+        planets = bank.new_record("How many planets?", "Eight", ["Seven", "Nine", "Ten"],
+                                  "science", "easy", False, "original")
+        text = "There are 8 planets in the Solar System."
+        self.assertEqual(self.read("Eight", text, planets, text), "Eight")
+
+
+GOOD_REVIEW = {"options": [{"option": w, "why": "", "also_correct": False} for w in REC["wrong"]],
+               "current": True, "about_canada": True, "note": "ok"}
+
+
+class CheckTest(unittest.TestCase):
+    """Runs check() with a fake model and fake Wikipedia. Each page says one city."""
+
+    def run_check(self, says, review=GOOD_REVIEW, extra=(), clear=True):
+        """`says` and `extra` list the city named by each page of the two searches."""
+        pages, searches = {}, []
+
+        def page(i, city):
+            pages[f"P{i}"] = f"{city} is the capital city of Canada, says page number {i}."
+            return {"title": f"P{i}", "index": i, "extract": pages[f"P{i}"]}
+
+        first = [page(i, c) for i, c in enumerate(says)]
+        second = [page(i, c) for i, c in enumerate(extra, 10)]
+
+        def get(url, params):
+            if params.get("generator") == "search":
+                searches.append(params["gsrsearch"])
+                hits = second if params["gsrsearch"].startswith('"') else first
+                return {"query": {"pages": hits}}
+            return {"query": {"pages": [{"title": params["titles"], "extract": pages[params["titles"]]}]}}
+
+        def chat(system, user, schema, **kw):
+            if system == check.REVIEW_SYSTEM:
+                return review
+            if system == check.WORDING_SYSTEM:
+                return {"missing": "the show", "mistakes": "none", "clear": clear}
+            if system == check.PROVE_SYSTEM:
+                return {"missing": "nothing", "proves": True}
+            text = user.split("\n\nText: ")[1].split("\n", 1)[1]
+            return {"option": text.split(" is the")[0], "quote": text}
+
+        return check.check(REC, chat, get=get), searches
+
+    def test_two_agreeing_sources_pass(self):
+        out, searches = self.run_check(["Ottawa", "Ottawa"])
+        self.assertEqual((out["status"], out["checked_by"], out["canadian"]), ("passed", "model", True))
         self.assertEqual(len(out["sources"]), 2)
-        self.assertIn("capital of: Canada", seen["user"])
-        self.assertNotIn("Fork", seen["user"])  # disambiguation pages are skipped
+        self.assertEqual(len(searches), 2)  # no second search needed
         self.assertEqual(bank.validate(out, published=True), [])
+
+    def test_one_agreeing_source_triggers_a_second_search(self):
+        out, searches = self.run_check(["Ottawa"], extra=["Ottawa"])
+        self.assertEqual(out["status"], "passed")
+        self.assertTrue(searches[-1].startswith('"Ottawa"'))
+        out, _ = self.run_check(["Ottawa"])
+        self.assertEqual(out["status"], "review")
+        self.assertIn("only 1 source(s) agree", out["note"])
+
+    def test_a_source_that_disagrees_sends_it_to_review(self):
+        out, _ = self.run_check(["Ottawa", "Ottawa", "Toronto"])
+        self.assertEqual((out["status"], out["checked_by"]), ("review", None))
+        self.assertIn("says Toronto", out["note"])
+        self.assertEqual(len(out["evidence"]), 3)
+
+    def test_last_check_can_reject(self):
+        also = [{**o, "also_correct": o["option"] == "Toronto"} for o in GOOD_REVIEW["options"]]
+        for change, reason in (({"options": also}, "Toronto"), ({"options": []}, "Vancouver"),
+                               ({"current": False}, "out of date")):
+            out, _ = self.run_check(["Ottawa", "Ottawa"], {**GOOD_REVIEW, **change})
+            self.assertEqual(out["status"], "review", change)
+            self.assertIn(reason, out["note"])
+
+    def test_unclear_question_is_dropped_before_any_search(self):
+        out, searches = self.run_check(["Ottawa", "Ottawa"], clear=False)
+        self.assertEqual((out["status"], searches), ("dropped", []))
+        self.assertIn("the show", out["note"])
+
+    def test_no_sources_goes_to_review(self):
+        out, _ = self.run_check([])
+        self.assertEqual((out["status"], out["sources"]), ("review", []))
 
 
 if __name__ == "__main__":

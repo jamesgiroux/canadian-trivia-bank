@@ -1,31 +1,187 @@
-"""Checks one question against Wikipedia and Wikidata with the local model."""
+"""Checks one question against Wikipedia and Wikidata with the local model.
+
+1. Wording: the model sees only the question and its options, like a player. A
+   question that does not make sense on its own is dropped.
+2. Sources: the model reads each source on its own and does not know which option
+   is marked correct. It picks the option the source states and copies the exact
+   sentence. Code confirms that the sentence is in the source and names the
+   option. A second call checks that the sentence alone proves the option.
+3. Two sources must agree with the answer, and none may disagree.
+4. A last call checks the wrong options and whether the fact is current.
+"""
 
 import json
 
 from . import bank, web, wiki
 
-JUDGE_SYSTEM = """You check one multiple-choice quiz question against numbered evidence \
-from Wikipedia and Wikidata. Judge from the evidence only, not from memory.
+NOT_STATED = "not stated"
 
-- answer_correct: true only if the evidence shows the given answer is correct.
-- supporting_sources: the ids (like "S2") of every source that states the fact \
-plainly. A source that only mentions the answer, without the fact, does not count.
-- wrong_options_wrong: true only if none of the three wrong options is also a correct \
-answer, as far as the evidence and plain common knowledge show.
-- current: true if the fact is still true today and will not change soon.
+READ_SYSTEM = """You get one quiz question, four options and one text. Use only the \
+text, never your own knowledge.
+
+- option: the option that the text states is the answer. Use "not stated" when the \
+text does not plainly state the fact that the question asks for. A text that only \
+mentions an option, or says something related, is "not stated".
+- quote: the sentence or line from the text that states the fact, copied exactly, \
+word for word. It must name the option. Leave it empty for "not stated"."""
+
+PROVE_SYSTEM = """You get a quiz question, an answer, and a quote from a page with its \
+title. Decide if the quote alone proves the answer. Use the title only to know what \
+words like "it" or "the club" mean. Do not use your own knowledge.
+
+- missing: each part of the fact that the question asks for and the quote does not \
+state, such as a name, date, place or link between two things. Write "nothing" if \
+the quote states all of it. Example: for "Which city hosted the 1988 Winter Olympics?", \
+the quote "Calgary is a city in Alberta" misses the link to the Olympics.
+- proves: true only if nothing is missing."""
+
+PROVE_SCHEMA = {"type": "object", "required": ["missing", "proves"], "properties": {
+    "missing": {"type": "string"}, "proves": {"type": "boolean"}}}
+
+WORDING_SYSTEM = """You are a player in a family pub quiz. You hear only this question and \
+its four options. You have no article or other context.
+
+- missing: what the question leaves out, so that you cannot tell which show, film, \
+event, team, person or place it is about. Write "nothing" if nothing is missing. \
+Example: "Who scored the winning goal in the final?" leaves out which final.
+- mistakes: mistakes in grammar or sense, or "none". Example: "What is the tallest \
+building, the CN Tower, in metres?" should be "How tall is the CN Tower?".
+- clear: true only if nothing is missing and there are no mistakes."""
+
+WORDING_SCHEMA = {"type": "object", "required": ["missing", "mistakes", "clear"], "properties": {
+    "missing": {"type": "string"}, "mistakes": {"type": "string"}, "clear": {"type": "boolean"}}}
+
+REVIEW_SYSTEM = """You review one multiple-choice quiz question for a family pub quiz. \
+The answer was checked already. Use the evidence and well-established knowledge.
+
+- options: for each of the three wrong options, say if it could also be a correct \
+answer to the question as it is worded. Think about older names, shared records, \
+other meanings and loose wording. If in doubt, set also_correct to true.
+- current: true if the fact is still true today and will not change soon. Records \
+that can be broken are not current.
+- about_canada: true if the question is about a Canadian place, person, event, \
+animal, food or thing.
 - note: one short sentence. Say what is wrong if anything is."""
 
-JUDGE_SCHEMA = {
+REVIEW_SCHEMA = {
     "type": "object",
     "properties": {
-        "answer_correct": {"type": "boolean"},
-        "supporting_sources": {"type": "array", "items": {"type": "string"}},
-        "wrong_options_wrong": {"type": "boolean"},
+        "options": {"type": "array", "minItems": 3, "maxItems": 3, "items": {
+            "type": "object",
+            "properties": {"option": {"type": "string"}, "why": {"type": "string"},
+                           "also_correct": {"type": "boolean"}},
+            "required": ["option", "why", "also_correct"]}},
         "current": {"type": "boolean"},
+        "about_canada": {"type": "boolean"},
         "note": {"type": "string"},
     },
-    "required": ["answer_correct", "supporting_sources", "wrong_options_wrong", "current", "note"],
+    "required": ["options", "current", "about_canada", "note"],
 }
+
+# Words in an answer that a source may write another way ("86 metres", "86 m").
+LOOSE = set("""sir dr the metre metres kilometre kilometres kilogram kilograms m km kg
+year years percent a an of and""".split())
+NUMBERS = {w: str(n) for n, w in enumerate("""zero one two three four five six seven
+eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen
+nineteen twenty""".split())}
+
+
+def key_words(text):
+    """Words that must match, with number words as digits."""
+    words = [NUMBERS.get(w, w) for w in bank.normalize(text).split()]
+    return {w for w in words if w not in LOOSE} or set(words)
+
+
+def read_source(rec, source, chat):
+    """Return {url, title, says, quote}: what one source says, read blind.
+
+    `says` is an option, or NOT_STATED when the quote cannot be confirmed.
+    """
+    options = sorted([rec["answer"], *rec["wrong"]])
+    schema = {"type": "object", "required": ["option", "quote"], "properties": {
+        "option": {"type": "string", "enum": [*options, NOT_STATED]},
+        "quote": {"type": "string"}}}
+    out = chat(READ_SYSTEM, json.dumps({"question": rec["question"], "options": options},
+                                       ensure_ascii=False)
+               + f"\n\nText: {source['title']}\n{source['text']}", schema, temperature=0)
+    says, quote = out.get("option", NOT_STATED), out.get("quote", "").strip()
+    real = (quote and bank.normalize(quote) in bank.normalize(source["text"])
+            and key_words(says) <= key_words(quote))
+    if says not in options or not real or not proves(rec, says, quote, source, chat):
+        says, quote = NOT_STATED, ""
+    return {"url": source["url"], "title": source["title"], "says": says, "quote": quote}
+
+
+def proves(rec, option, quote, source, chat):
+    out = chat(PROVE_SYSTEM, json.dumps({"question": rec["question"], "answer": option,
+                                         "page_title": source["title"], "quote": quote},
+                                        ensure_ascii=False), PROVE_SCHEMA, temperature=0)
+    return out.get("proves") is True
+
+
+def wording_problem(rec, chat):
+    """Why a player could not understand the question, or None."""
+    options = sorted([rec["answer"], *rec["wrong"]])
+    out = chat(WORDING_SYSTEM, json.dumps({"question": rec["question"], "options": options},
+                                          ensure_ascii=False), WORDING_SCHEMA, temperature=0)
+    if out.get("clear") is True:
+        return None
+    return f"missing: {out.get('missing')}; mistakes: {out.get('mistakes')}"
+
+
+def check(rec, chat, get=web.get_json):
+    """Return a copy of `rec` with status passed, review or dropped, sources and a note."""
+    unclear = wording_problem(rec, chat)
+    if unclear:
+        return {**rec, "status": "dropped",
+                "note": (rec.get("note", "") + " | unclear wording, " + unclear).strip(" |")}
+    sources = gather(rec, get=get)
+    readings = [read_source(rec, s, chat) for s in sources]
+    if sum(r["says"] == rec["answer"] for r in readings) == 1:
+        extra = more_sources(rec, sources, get=get)
+        sources += extra
+        readings += [read_source(rec, s, chat) for s in extra]
+    agree = [r for r in readings if r["says"] == rec["answer"]]
+    conflict = [r for r in readings if r["says"] not in (rec["answer"], NOT_STATED)]
+    failed = []
+    if len(agree) < 2:
+        failed.append(f"only {len(agree)} source(s) agree")
+    failed += [f"{r['title']} says {r['says']}" for r in conflict]
+
+    canadian, note = rec["canadian"], ""
+    if not failed:  # the last check only matters when the sources agree
+        review = chat(REVIEW_SYSTEM, review_prompt(rec, agree), REVIEW_SCHEMA,
+                      temperature=0, think="medium")
+        canadian, note = bool(review.get("about_canada")), review.get("note", "").strip()
+        failed += review_problems(rec, review)
+    text = "; ".join(failed) or "passed"
+    if note:
+        text += f". Model: {note}"
+    return {**rec, "status": "review" if failed else "passed", "canadian": canadian,
+            "checked_by": None if failed else "model",
+            "sources": [{"url": r["url"], "title": r["title"]} for r in agree[:2]],
+            "evidence": [r for r in readings if r["says"] != NOT_STATED],
+            "note": (rec.get("note", "") + " | check: " + text).strip(" |")}
+
+
+def review_prompt(rec, agree):
+    return json.dumps({"question": rec["question"], "answer": rec["answer"],
+                       "wrong_options": rec["wrong"],
+                       "evidence": [f"{r['title']}: {r['quote']}" for r in agree]},
+                      ensure_ascii=False)
+
+
+def review_problems(rec, review):
+    """Reasons the last check rejects the question. Missing fields count as problems."""
+    verdicts = {bank.normalize(o.get("option", "")): o for o in review.get("options", [])}
+    problems = []
+    for wrong in rec["wrong"]:
+        verdict = verdicts.get(bank.normalize(wrong))
+        if verdict is None or verdict.get("also_correct") is not False:
+            problems.append(f"wrong option may also be correct: {wrong}")
+    if not review.get("current"):
+        problems.append("the fact may be out of date")
+    return problems
 
 
 def gather(rec, get=web.get_json, max_articles=4):
@@ -84,61 +240,3 @@ def _number(sources, start=1):
     for i, s in enumerate(sources, start):
         s["id"] = f"S{i}"
     return sources
-
-
-def judge(rec, sources, verdict):
-    """Apply the pass rule to the model's verdict. Return (status, cited sources, note)."""
-    by_id = {s["id"]: s for s in sources}
-    cited = []
-    for sid in verdict.get("supporting_sources", []):
-        s = by_id.get(sid.strip())
-        if s and s["url"] not in {c["url"] for c in cited}:
-            cited.append(s)
-    answer = bank.normalize(rec["answer"])
-    answer_in_text = any(answer and answer in bank.normalize(s["text"]) for s in cited)
-    failed = [reason for ok, reason in (
-        (verdict.get("answer_correct"), "evidence does not show the answer is correct"),
-        (verdict.get("wrong_options_wrong"), "a wrong option may also be correct"),
-        (verdict.get("current"), "the fact may be out of date"),
-        (len(cited) >= 2, f"only {len(cited)} source(s) agree"),
-        (answer_in_text, "no cited source names the answer"),
-    ) if not ok]
-    note = verdict.get("note", "").strip()
-    if failed:
-        note = "; ".join(failed) + (f". Model: {note}" if note else "")
-    status = "review" if failed else "passed"
-    keep = (cited or sources)[:2]
-    return status, [{"url": s["url"], "title": s["title"]} for s in keep], note
-
-
-def check(rec, chat, get=web.get_json):
-    """Return a copy of `rec` with status passed or review, sources and a note."""
-    sources = gather(rec, get=get)
-    if not sources:
-        return {**rec, "status": "review", "sources": [], "note": "no evidence found"}
-    verdict = ask(rec, sources, chat)
-    status, kept, note = judge(rec, sources, verdict)
-    if status == "review" and short_of_sources(sources, verdict):
-        extra = more_sources(rec, sources, get=get)
-        if extra:
-            sources += extra
-            verdict = ask(rec, sources, chat)
-            status, kept, note = judge(rec, sources, verdict)
-    note = (rec.get("note", "") + " | check: " + note).strip(" |")
-    return {**rec, "status": status, "sources": kept, "note": note}
-
-
-def ask(rec, sources, chat):
-    user = json.dumps({"question": rec["question"], "answer": rec["answer"],
-                       "wrong_options": rec["wrong"]}, ensure_ascii=False)
-    user += "\n\nEvidence:\n" + "\n\n".join(
-        f"[{s['id']}] {s['title']} ({s['url']})\n{s['text']}" for s in sources)
-    return chat(JUDGE_SYSTEM, user, JUDGE_SCHEMA, temperature=0)
-
-
-def short_of_sources(sources, verdict):
-    """True when the model accepts the answer but fewer than two sources state it."""
-    urls = {s["id"]: s["url"] for s in sources}
-    cited = {urls[i.strip()] for i in verdict.get("supporting_sources", []) if i.strip() in urls}
-    return bool(verdict.get("answer_correct") and verdict.get("wrong_options_wrong")
-                and verdict.get("current") and len(cited) < 2)

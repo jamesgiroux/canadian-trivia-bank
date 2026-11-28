@@ -16,7 +16,7 @@
   "$defs": {
     "question": {
       "type": "object",
-      "required": ["id", "question", "answer", "wrong", "category", "difficulty", "canadian", "origin", "sources"],
+      "required": ["id", "question", "answer", "wrong", "category", "difficulty", "canadian", "origin", "checked_by", "sources"],
       "additionalProperties": false,
       "properties": {
         "id": {"type": "string", "pattern": "^q-[0-9a-f]{10}$"},
@@ -35,9 +35,10 @@
             "credit": {"type": ["string", "null"]}
           }
         },
+        "checked_by": {"enum": ["model", "person"]},
         "sources": {
           "type": "array",
-          "minItems": 2,
+          "minItems": 1,
           "maxItems": 2,
           "items": {
             "type": "object",

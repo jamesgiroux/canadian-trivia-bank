@@ -12,6 +12,7 @@ def rec(question="What is the capital of Canada?", answer="Ottawa",
     r = bank.new_record(question, answer, list(wrong), "geography", "easy", True, origin)
     r["status"] = status
     r["sources"] = list(sources)
+    r["checked_by"] = "model" if status == "passed" else None
     return r
 
 
@@ -61,9 +62,11 @@ class ValidateTest(unittest.TestCase):
         r["origin"]["credit"] = None
         self.assertIn("credit", " ".join(bank.validate(r)))
 
-    def test_published_needs_two_sources(self):
-        self.assertTrue(bank.validate(rec(sources=TWO[:1]), published=True))
-        self.assertEqual(bank.validate(rec(sources=TWO), published=True), [])
+    def test_model_needs_two_sources_and_a_person_needs_one(self):
+        for who, links, ok in (("model", TWO, True), ("model", TWO[:1], False),
+                               ("person", TWO[:1], True), ("person", [], False), (None, TWO, False)):
+            r = {**rec(sources=links), "checked_by": who}
+            self.assertEqual(bank.validate(r, published=True) == [], ok, (who, len(links)))
 
 
 class BuildTest(unittest.TestCase):
@@ -96,11 +99,14 @@ class BuildTest(unittest.TestCase):
     def test_decide(self):
         r = rec(status="review", sources=TWO)
         bank.write_batch(self.batches / "001.jsonl", [r, rec(question="No sources?", status="review")])
-        self.assertEqual(bank.decide(r["id"], "pass", self.batches)["status"], "passed")
+        self.assertEqual(bank.decide(r["id"], "pass", (), self.batches)["checked_by"], "person")
+        bare = bank.make_id("No sources?")
         with self.assertRaises(ValueError):
-            bank.decide(bank.make_id("No sources?"), "pass", self.batches)
+            bank.decide(bare, "pass", (), self.batches)
+        link = "https://en.wikipedia.org/wiki/Canada"
+        self.assertEqual(bank.decide(bare, "pass", [link], self.batches)["sources"][0]["url"], link)
         with self.assertRaises(KeyError):
-            bank.decide("q-0000000000", "drop", self.batches)
+            bank.decide("q-0000000000", "drop", (), self.batches)
 
 
 class PublishedBankTest(unittest.TestCase):

@@ -108,6 +108,7 @@ def main(argv=None):
     d = sub.add_parser("decide", help="pass or drop a question from the review list")
     d.add_argument("id")
     d.add_argument("verdict", choices=["pass", "drop"])
+    d.add_argument("--source", action="append", default=[], help="a link you checked (up to two)")
     args = p.parse_args(argv)
 
     if args.cmd == "batch":
@@ -118,7 +119,7 @@ def main(argv=None):
         log(f"Built {bank.BANK_FILE.relative_to(bank.ROOT)}: {bank.build()}")
     elif args.cmd == "decide":
         try:
-            rec = bank.decide(args.id, args.verdict)
+            rec = bank.decide(args.id, args.verdict, args.source)
         except (KeyError, ValueError) as e:
             sys.exit(f"error: {e}")
         log(f"{rec['id']} is now {rec['status']}")

@@ -15,7 +15,8 @@ Rules for every question:
 can be broken, "currently", "latest", "as of" or counts that grow.
 - Exactly one option is correct. The three wrong options are clearly wrong, but \
 plausible, and the same kind of thing as the answer.
-- The question makes sense read out loud. Do not list the options in the question. \
+- The question makes sense read out loud with no other context: name the film, \
+event, team or person it asks about. Do not list the options in the question. \
 No "all of the above", "none of these" or "which is NOT".
 - Plain words. The question has at most 25 words. Each option has at most 6 words.
 - Never use an em dash. Use a comma or a full stop.
@@ -89,7 +90,8 @@ subject whose answer the text states plainly. Ask about its best-known facts. Us
 own wording, do not copy sentences. Pick facts a Canadian family would find \
 interesting, not minor details or definitions. The wrong options are the same kind \
 of thing as the answer: if the answer is a city, the wrong options are cities. Make sure the text does not show any wrong option to \
-be correct. Mix the difficulty. Set the category that fits the question best. Set canadian to true."""
+be correct. Mix the difficulty. Set the category that fits the question best. Set canadian to true only when the \
+question is about a Canadian place, person, event, animal, food or thing."""
 
 
 def refine(item, category, chat):
@@ -120,10 +122,8 @@ def generate(category, count, used_urls, chat, get=web.get_json, per_article=2):
     for topic in topics:
         if len(recs) >= count:
             break
-        art = wiki.article(topic, get=get)  # the model gives exact titles; search if not
-        if not art:
-            hits = wiki.search(topic, 1, get=get)
-            art = wiki.article(hits[0]["title"], get=get) if hits else None
+        # No search here: for an unknown title it finds an unrelated article.
+        art = wiki.article(topic, get=get)
         if not art or art["url"] in used_urls or len(art["text"]) < 1500:
             continue
         used_urls.add(art["url"])
@@ -133,8 +133,11 @@ def generate(category, count, used_urls, chat, get=web.get_json, per_article=2):
         for q in out.get("questions", [])[:per_article]:
             # The model sees the article, so its category is kept when valid.
             cat = q.get("category") if q.get("category") in bank.CATEGORIES else category
-            recs.append(_record({**q, "category": cat, "canadian": True}, "original",
-                                "generated from " + art["url"]))
+            rec = _record({**q, "category": cat}, "original", "generated from " + art["url"])
+            if not rec["canadian"]:
+                rec["status"] = "dropped"
+                rec["note"] += " | not about Canada"
+            recs.append(rec)
     return recs[:count]
 
 
