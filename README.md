@@ -2,7 +2,7 @@
 
 Open multiple-choice trivia questions for Canadian families. Each question has four options, one correct answer, a category and a difficulty. The questions suit players aged 13 and older.
 
-A local AI model checks every question against Wikipedia and Wikidata. It passes a question only when two sources agree with the answer. Other questions go to a review list. A person can pass one of those with at least one source link. Each question lists its sources and says who passed it.
+A local AI model checks every question against free, public sources. It passes a question only when two sources agree with the answer. Almost every other question is dropped. A question goes to a short review list only when good sources disagree. A person can pass one of those with at least one source link. Each question lists its sources and says who passed it.
 
 The bank feeds the pub quiz in Girapp, a family iPhone app. Anyone can use it under the licence below.
 
@@ -17,13 +17,15 @@ The bank is one file: [`bank/questions.json`](bank/questions.json). Its schema i
  "license": "CC BY-SA 4.0",
  "credit": "Includes questions adapted from Open Trivia DB (https://opentdb.com), CC BY-SA 4.0",
  "count": 1,
+ "categories": [{"id": "canadian-history", "name": "Canadian history"}],
  "questions": [
   {
    "id": "q-1a2b3c4d5e",
    "question": "In what year did Canada become a country through Confederation?",
    "answer": "1867",
    "wrong": ["1812", "1885", "1931"],
-   "category": "history",
+   "category": "canadian-history",
+   "decade": null,
    "difficulty": "easy",
    "canadian": true,
    "origin": {"kind": "original", "credit": null},
@@ -43,7 +45,8 @@ The bank is one file: [`bank/questions.json`](bank/questions.json). Its schema i
 | `question` | The question, written to be read out loud. |
 | `answer` | The correct option. |
 | `wrong` | The three wrong options. Shuffle them with `answer` before you show them. |
-| `category` | One of `geography`, `history`, `science`, `nature`, `sport`, `arts`, `music`, `screen` (film and TV), `food`, `language`, `general`. |
+| `category` | The id of a category. The `categories` list at the top of the file gives the name of each one in use. |
+| `decade` | `80s`, `90s`, `00s`, `10s` or `20s` for a question in the decades category. Otherwise `null`. |
 | `difficulty` | `easy`, `medium` or `hard`. |
 | `canadian` | `true` when the question is about Canada. |
 | `origin.kind` | `opentdb` for a question adapted from Open Trivia DB, `original` for a question written for this bank. |
@@ -60,7 +63,13 @@ struct Bank: Decodable {
     let license: String
     let credit: String
     let count: Int
+    let categories: [Category]
     let questions: [Question]
+}
+
+struct Category: Decodable, Identifiable {
+    let id: String
+    let name: String
 }
 
 struct Question: Decodable, Identifiable {
@@ -71,6 +80,7 @@ struct Question: Decodable, Identifiable {
     let answer: String
     let wrong: [String]
     let category: String
+    let decade: String?
     let difficulty: String
     let canadian: Bool
     let origin: Origin
@@ -87,21 +97,33 @@ The bank is shared under [CC BY-SA 4.0](LICENSE). If you share it or a changed c
 
 Some questions are adapted from [Open Trivia DB](https://opentdb.com), which is also CC BY-SA 4.0. Each of those questions names Open Trivia DB in `origin.credit`. The other questions were written for this bank by a local AI model, from facts in Wikipedia articles (also CC BY-SA 4.0). No question is copied from a quiz website or book.
 
+## Categories
+
+[`categories.json`](categories.json) lists the categories. A new one needs no code change. The [plan](docs/plans/CTB-1-trivia-builder.md#data) explains each field. `core` categories get at least two places in every batch. The others take turns in the places that are left.
+
 ## How the bank is built
 
-The tool in [`triviabank/`](triviabank) builds the bank. It uses Python 3.11 or newer and no other packages. All AI work runs on your own computer with [Ollama](https://ollama.com) and the `gpt-oss:20b` model, so a run costs nothing.
+The tool in [`triviabank/`](triviabank) builds the bank. It uses Python 3.11 or newer on macOS or Linux, and no other packages. All AI work runs on your own computer with [Ollama](https://ollama.com) and the `gpt-oss:20b` model, so a run costs nothing. It needs no account or key.
 
-1. **Draft.** The tool fetches questions from Open Trivia DB. The model keeps each one, rewrites it, or drops it. It rewrites US spelling and units into Canadian spelling and metric units. It drops facts that only people in the United States know, niche facts, and facts that can go out of date. The model also writes new questions about Canada. For these, it picks well-known Canadian topics, and the tool fetches each topic's Wikipedia article. The model writes each question from the article text, in its own words, not from memory. The tool drops a question that the model says is not about Canada. The article link is kept in the question's `note`.
+1. **Draft.** The tool gets a question from Open Trivia DB, or writes a new one.
+   - The model keeps an Open Trivia DB question, rewrites it, or drops it. It changes US spelling and units to Canadian spelling and metric units. It drops niche facts, facts that go out of date, and most facts that only people in the United States know.
+   - For a new question, the model picks a well-known topic. The tool gets the Wikipedia article, and the model writes a question from its text, in its own words.
 2. **Check.** The checks run in this order:
-   - **Wording.** The model sees only the question and its options, like a player. If the question does not make sense on its own, the tool drops it.
-   - **Sources.** The tool searches Wikipedia twice: once for the question, and once for the answer with the question's key words. It takes matching paragraphs from up to four articles and the Wikidata statements of the best match. The model reads each source on its own. It does not know which option is marked correct. It picks the option that the source states and copies the exact sentence. The tool confirms that the sentence is in the source and names the option. A second model call checks that the sentence alone proves the option. When only one source agrees, the tool searches once more.
-   - **Options and date.** When two sources agree and none disagree, the model checks that each wrong option is wrong and that the fact is still current. It also sets `canadian`.
-3. **Decide.** A question passes only when every check passes. A question with unclear wording is dropped. Any other question goes on the review list, [`review.md`](review.md), with the quotes the tool found.
+   - **Wording.** The model sees only the question and its options, like a player. A question that is not clear is dropped.
+   - **Sources.** The model suggests articles to read, and the tool also searches Wikipedia. It reads up to five articles and up to two Wikidata records. The model reads each source on its own, and does not know which option is marked correct. It picks the option that the source states and copies the exact sentence. The tool confirms that the sentence is in the source. It also confirms that the sentence, or the title of the page, names the option. A second model call checks that the sentence proves the answer. If only one source agrees, the tool searches once more.
+   - **Last check.** If at least two sources agree, the model checks several things. Each wrong option is wrong. Every detail in the question is true. The fact is still current. The question fits its category, suits a family with teens, and is not about a private person. The model also sets `canadian`.
+3. **Decide.** A question passes only when every check passes and no source disagrees. If everything else passes but a source disagrees, the question goes on the review list, [`review.md`](review.md). Any other question is dropped.
 
-   The check cannot find a mistake that two sources share. For example, two Wikipedia articles can repeat the same simplified fact.
-4. **Build.** The tool writes the passed questions to `bank/questions.json`.
+   The check cannot find a mistake that two sources share.
+4. **Build.** The tool writes the passed questions to `bank/questions.json` and a readable report for each batch to [`reports/`](reports).
 
-Work in progress lives in [`data/batches/`](data/batches), one JSON Lines file per batch. Each line is one question with a `status` (`draft`, `passed`, `review` or `dropped`) and a `note` that says why. Dropped questions stay in the file, so the reason is on record.
+Some categories have extra sources:
+
+- **English and languages:** Wiktionary.
+- **Bible trivia:** the World English Bible (public domain), from bible-api.com. All of its verses together count as one source, so another kind of source must agree.
+- **Indigenous peoples and cultures:** a page that `categories.json` lists for the topic must agree. Most of these pages are from Indigenous organizations.
+
+Work in progress is in [`data/batches/`](data/batches), one JSON Lines file for each batch. Each line is one question, with its `status` (`draft`, `passed`, `review` or `dropped`) and a `note` that says why. Dropped questions stay in the file, so the reason is on record. A small file next to each batch counts how many questions were tried.
 
 ## Rebuild or grow the bank
 
@@ -111,34 +133,28 @@ Install Ollama and the model:
 ollama pull gpt-oss:20b
 ```
 
-Draft and check a new batch. Give each batch a new name:
+Fill a new batch. Give each batch a new name:
 
 ```sh
-python3 -m triviabank batch 002 --otdb 40 --new 24
+python3 -m triviabank run 002
 ```
 
-`--otdb` sets how many Open Trivia DB questions to fetch. `--new` sets how many new Canadian questions to write. `--otdb-categories` and `--new-categories` choose the categories. Questions already in any batch are skipped.
+A batch is 60 passed questions. `--size` sets another number for a new batch. A category stops after 20 tries. General knowledge then fills the gaps, with up to 10 tries for each gap. If a run stops, run the same command again, and it carries on. It stops by itself after repeated errors, for example when Ollama is off.
 
-If a run stops, check the drafts that are left:
-
-```sh
-python3 -m triviabank check 002
-```
-
-Write the bank and the review list:
+Write the bank, the review list and the reports:
 
 ```sh
 python3 -m triviabank build
 ```
 
-Pass or drop a question from the review list. A question needs at least one source link to pass. Add one with `--source` if it has none:
+Pass or drop a question from the review list. It needs at least one source link to pass. `--source` adds a link that you checked:
 
 ```sh
 python3 -m triviabank decide q-1a2b3c4d5e pass --source https://en.wikipedia.org/wiki/Ottawa
 python3 -m triviabank decide q-1a2b3c4d5e drop
 ```
 
-`decide` changes the batch file. Run `build` again after it.
+`decide` changes the batch file. Run `build` again after it. To check the drafts that are left in a batch, and add no new ones, run `python3 -m triviabank check 002`.
 
 Run the tests. They need no network and no model:
 
@@ -146,4 +162,4 @@ Run the tests. They need no network and no model:
 python3 -m unittest
 ```
 
-Set `TRIVIA_MODEL` to use another Ollama model, and `OLLAMA_HOST` if Ollama does not run on `http://localhost:11434`. Web replies and Wikidata labels are cached in `.cache/`, so a rerun does not ask for them again. The tool calls each site at most once per second, sends `maxlag`, and obeys `Retry-After`. Wikimedia often asks it to wait, which sets the speed of a run.
+Set `TRIVIA_MODEL` to use another Ollama model, and `OLLAMA_HOST` if Ollama does not run on `http://localhost:11434`. Web replies and Wikidata labels are cached in `.cache/`, so a rerun does not ask for them again. The tool calls each site at most once per second, and some sites less often. It sends `maxlag` to Wikimedia, obeys `Retry-After`, and follows `robots.txt` for listed pages. Wikimedia often asks it to wait, which sets the speed of a run.
