@@ -1,0 +1,1300 @@
+{
+ "schema_version": 1,
+ "generated": "2026-11-28",
+ "license": "CC BY-SA 4.0",
+ "credit": "Includes questions adapted from Open Trivia DB (https://opentdb.com), CC BY-SA 4.0",
+ "count": 41,
+ "categories": [
+  {
+   "id": "canadian-pop-culture",
+   "name": "Canadian pop culture"
+  },
+  {
+   "id": "decades",
+   "name": "Decades: the 80s, 90s, 00s, 10s and 20s"
+  },
+  {
+   "id": "canadian-history",
+   "name": "Canadian history"
+  },
+  {
+   "id": "world-history",
+   "name": "World history"
+  },
+  {
+   "id": "canadian-geography",
+   "name": "Geography of Canada"
+  },
+  {
+   "id": "world-geography",
+   "name": "World geography"
+  },
+  {
+   "id": "american-pop-culture",
+   "name": "American pop culture"
+  },
+  {
+   "id": "internet-memes",
+   "name": "Internet and internet memes"
+  },
+  {
+   "id": "youtube",
+   "name": "YouTube trends"
+  },
+  {
+   "id": "canadian-music",
+   "name": "Canadian music"
+  },
+  {
+   "id": "art",
+   "name": "Art and art history"
+  },
+  {
+   "id": "k-pop",
+   "name": "K-pop"
+  },
+  {
+   "id": "australia",
+   "name": "Australia"
+  },
+  {
+   "id": "europe",
+   "name": "Europe"
+  },
+  {
+   "id": "general",
+   "name": "General knowledge"
+  },
+  {
+   "id": "science",
+   "name": "Science"
+  },
+  {
+   "id": "bible",
+   "name": "Bible trivia"
+  },
+  {
+   "id": "hockey",
+   "name": "Hockey"
+  },
+  {
+   "id": "sports",
+   "name": "Sports"
+  },
+  {
+   "id": "olympics",
+   "name": "Olympics and Paralympics"
+  },
+  {
+   "id": "food",
+   "name": "Food and drink"
+  },
+  {
+   "id": "animals",
+   "name": "Animals"
+  },
+  {
+   "id": "film",
+   "name": "Films"
+  },
+  {
+   "id": "television",
+   "name": "Television"
+  },
+  {
+   "id": "books",
+   "name": "Books"
+  }
+ ],
+ "questions": [
+  {
+   "id": "q-49f6e677dd",
+   "question": "What is the setting of the show \"Parks and Recreation\"?",
+   "answer": "Pawnee, Indiana",
+   "wrong": [
+    "Eagleton, Indiana",
+    "Pasadena, California",
+    "London, England"
+   ],
+   "category": "american-pop-culture",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "opentdb",
+    "credit": "Open Trivia DB (https://opentdb.com), CC BY-SA 4.0"
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Parks_and_Recreation",
+     "title": "Parks and Recreation"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/List_of_Parks_and_Recreation_characters",
+     "title": "List of Parks and Recreation characters"
+    }
+   ]
+  },
+  {
+   "id": "q-927b92287e",
+   "question": "Which Batman villain is Mark Hamill known for having voiced?",
+   "answer": "The Joker",
+   "wrong": [
+    "Two-Face",
+    "Bane",
+    "Hush"
+   ],
+   "category": "american-pop-culture",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "opentdb",
+    "credit": "Open Trivia DB (https://opentdb.com), CC BY-SA 4.0"
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Mark_Hamill",
+     "title": "Mark Hamill"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Joker_%28character%29",
+     "title": "Joker (character)"
+    }
+   ]
+  },
+  {
+   "id": "q-63cda333b5",
+   "question": "What is the largest land-dwelling member of the Mustelidae family?",
+   "answer": "wolverine",
+   "wrong": [
+    "sea otter",
+    "giant otter",
+    "African clawless otter"
+   ],
+   "category": "animals",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Wolverine",
+     "title": "Wolverine"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q14334",
+     "title": "Wikidata: wolverine"
+    }
+   ]
+  },
+  {
+   "id": "q-a0e1659bde",
+   "question": "Who painted the ceiling of the Sistine Chapel?",
+   "answer": "Michelangelo",
+   "wrong": [
+    "Leonardo da Vinci",
+    "Pablo Picasso",
+    "Raphael"
+   ],
+   "category": "art",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "opentdb",
+    "credit": "Open Trivia DB (https://opentdb.com), CC BY-SA 4.0"
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Michelangelo",
+     "title": "Michelangelo"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Sistine_Chapel",
+     "title": "Sistine Chapel"
+    }
+   ]
+  },
+  {
+   "id": "q-c5bfd71394",
+   "question": "Where is Jan van Eyck's Arnolfini Portrait displayed today?",
+   "answer": "National Gallery, London",
+   "wrong": [
+    "National Gallery, Ottawa",
+    "Royal Ontario Museum, Toronto",
+    "Museum of Fine Arts, Boston"
+   ],
+   "category": "art",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Arnolfini_Portrait",
+     "title": "Arnolfini Portrait"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Portrait_of_a_Man_%28Self_Portrait%3F%29",
+     "title": "Portrait of a Man (Self Portrait?)"
+    }
+   ]
+  },
+  {
+   "id": "q-4a73272bb1",
+   "question": "Which Australian city is the largest inland city?",
+   "answer": "Canberra",
+   "wrong": [
+    "Sydney",
+    "Melbourne",
+    "Brisbane"
+   ],
+   "category": "australia",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Canberra",
+     "title": "Canberra"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Demographics_of_Canberra",
+     "title": "Demographics of Canberra"
+    }
+   ]
+  },
+  {
+   "id": "q-b4ff1dd7c3",
+   "question": "Broome is a town in which state of Australia?",
+   "answer": "Western Australia",
+   "wrong": [
+    "Northern Territory",
+    "South Australia",
+    "Tasmania"
+   ],
+   "category": "australia",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "opentdb",
+    "credit": "Open Trivia DB (https://opentdb.com), CC BY-SA 4.0"
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Attack_on_Broome",
+     "title": "Attack on Broome"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q3206",
+     "title": "Wikidata: Western Australia"
+    }
+   ]
+  },
+  {
+   "id": "q-3a6b78b14a",
+   "question": "According to Genesis 1:1, what did God do in the beginning?",
+   "answer": "created the heavens and the earth",
+   "wrong": [
+    "destroyed the heavens and the earth",
+    "took a long rest",
+    "began to write the book of Genesis"
+   ],
+   "category": "bible",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://bible-api.com/Genesis%201%3A1?translation=web",
+     "title": "Genesis 1:1 (World English Bible)"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Biblical_cosmology",
+     "title": "Biblical cosmology"
+    }
+   ]
+  },
+  {
+   "id": "q-e4787c8d5c",
+   "question": "At what age did Abraham leave Haran with his wife Sarah?",
+   "answer": "75",
+   "wrong": [
+    "50",
+    "60",
+    "85"
+   ],
+   "category": "bible",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Abraham",
+     "title": "Abraham"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q9181",
+     "title": "Wikidata: Abraham"
+    }
+   ]
+  },
+  {
+   "id": "q-12bca548e3",
+   "question": "Who is the author of The Handmaid's Tale?",
+   "answer": "Margaret Atwood",
+   "wrong": [
+    "J.K. Rowling",
+    "Stephen King",
+    "Alice Munro"
+   ],
+   "category": "books",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/The_Handmaid%27s_Tale",
+     "title": "The Handmaid's Tale"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/The_Handmaid%27s_Tale_%28TV_series%29",
+     "title": "The Handmaid's Tale (TV series)"
+    }
+   ]
+  },
+  {
+   "id": "q-153a5b2c61",
+   "question": "Which lake is the third-largest entirely in Ontario?",
+   "answer": "Lake Nipissing",
+   "wrong": [
+    "Lake Superior",
+    "Lake Huron",
+    "Lake Erie"
+   ],
+   "category": "canadian-geography",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Lake_Nipissing",
+     "title": "Lake Nipissing"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Lake_Simcoe",
+     "title": "Lake Simcoe"
+    }
+   ]
+  },
+  {
+   "id": "q-1cf516c651",
+   "question": "What year was Banff National Park established?",
+   "answer": "1885",
+   "wrong": [
+    "1875",
+    "1895",
+    "1905"
+   ],
+   "category": "canadian-geography",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Banff_National_Park",
+     "title": "Banff National Park"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/National_parks_of_Canada",
+     "title": "National parks of Canada"
+    }
+   ]
+  },
+  {
+   "id": "q-207e916699",
+   "question": "Which British fur company established Fort Vancouver in 1824–25?",
+   "answer": "Hudson's Bay Company",
+   "wrong": [
+    "North West Company",
+    "Pacific Fur Company",
+    "Columbia River Company"
+   ],
+   "category": "canadian-history",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Fort_Vancouver",
+     "title": "Fort Vancouver"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Columbia_District",
+     "title": "Columbia District"
+    }
+   ]
+  },
+  {
+   "id": "q-5749a91c98",
+   "question": "On what date did the Dominion of Canada first come into existence?",
+   "answer": "1 July 1867",
+   "wrong": [
+    "1 July 1866",
+    "1 July 1868",
+    "1 July 1870"
+   ],
+   "category": "canadian-history",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Name_of_Canada",
+     "title": "Name of Canada"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Proclamation_of_the_Constitution_Act%2C_1867",
+     "title": "Proclamation of the Constitution Act, 1867"
+    }
+   ]
+  },
+  {
+   "id": "q-7d81925d30",
+   "question": "Where was the Canadian rock band The Guess Who formed?",
+   "answer": "Winnipeg",
+   "wrong": [
+    "Toronto",
+    "Vancouver",
+    "Montreal"
+   ],
+   "category": "canadian-music",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/The_Guess_Who",
+     "title": "The Guess Who"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q1141238",
+     "title": "Wikidata: The Guess Who"
+    }
+   ]
+  },
+  {
+   "id": "q-7b4de45c7a",
+   "question": "In what year was Anne of Green Gables first published?",
+   "answer": "1908",
+   "wrong": [
+    "1912",
+    "1920",
+    "1935"
+   ],
+   "category": "canadian-pop-culture",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Anne_of_Green_Gables",
+     "title": "Anne of Green Gables"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Anne_of_Green_Gables_%281985_film%29",
+     "title": "Anne of Green Gables (1985 film)"
+    }
+   ]
+  },
+  {
+   "id": "q-f0c888cbeb",
+   "question": "Which award did The Sweet Hereafter win at the 1997 Cannes Film Festival?",
+   "answer": "Grand Prix",
+   "wrong": [
+    "Palme d'Or",
+    "Jury Prize",
+    "Best Actor"
+   ],
+   "category": "canadian-pop-culture",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/The_Sweet_Hereafter_%28film%29",
+     "title": "The Sweet Hereafter (film)"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q135315",
+     "title": "Wikidata: The Sweet Hereafter"
+    }
+   ]
+  },
+  {
+   "id": "q-432cd47fa4",
+   "question": "In what year did The Kids in the Hall first form as a troupe?",
+   "answer": "1984",
+   "wrong": [
+    "1982",
+    "1986",
+    "1988"
+   ],
+   "category": "decades",
+   "decade": "80s",
+   "difficulty": "easy",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/The_Kids_in_the_Hall",
+     "title": "The Kids in the Hall"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q64995229",
+     "title": "Wikidata: The Kids in the Hall"
+    }
+   ]
+  },
+  {
+   "id": "q-4724bdbdf1",
+   "question": "In which year did The Red Green Show first air on Canadian television?",
+   "answer": "1991",
+   "wrong": [
+    "1990",
+    "1992",
+    "1993"
+   ],
+   "category": "decades",
+   "decade": "90s",
+   "difficulty": "easy",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/The_Red_Green_Show",
+     "title": "The Red Green Show"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/List_of_The_Red_Green_Show_episodes",
+     "title": "List of The Red Green Show episodes"
+    }
+   ]
+  },
+  {
+   "id": "q-0a87c2b5bf",
+   "question": "Which church is the tallest in the world?",
+   "answer": "Sagrada Família",
+   "wrong": [
+    "Notre-Dame de Paris",
+    "St. Peter's Basilica",
+    "St. Basil's Cathedral"
+   ],
+   "category": "europe",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/List_of_tallest_church_buildings",
+     "title": "List of tallest church buildings"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Barcelona",
+     "title": "List of tallest buildings in Barcelona"
+    }
+   ]
+  },
+  {
+   "id": "q-c9a05f2d3b",
+   "question": "Who completed the Colosseum in AD 80?",
+   "answer": "Titus",
+   "wrong": [
+    "Vespasian",
+    "Domitian",
+    "Hadrian"
+   ],
+   "category": "europe",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Titus",
+     "title": "Titus"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Colosseum",
+     "title": "Colosseum"
+    }
+   ]
+  },
+  {
+   "id": "q-d1e276b94c",
+   "question": "What was the last Marx Brothers film to feature Zeppo?",
+   "answer": "Duck Soup",
+   "wrong": [
+    "A Night at the Opera",
+    "A Day at the Races",
+    "Monkey Business"
+   ],
+   "category": "film",
+   "decade": null,
+   "difficulty": "hard",
+   "canadian": false,
+   "origin": {
+    "kind": "opentdb",
+    "credit": "Open Trivia DB (https://opentdb.com), CC BY-SA 4.0"
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Marx_Brothers",
+     "title": "Marx Brothers"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Duck_Soup",
+     "title": "Duck Soup"
+    }
+   ]
+  },
+  {
+   "id": "q-a13cb5d1fd",
+   "question": "Which Canadian province produces about 72% of the world’s maple syrup?",
+   "answer": "Quebec",
+   "wrong": [
+    "Ontario",
+    "British Columbia",
+    "Nova Scotia"
+   ],
+   "category": "food",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Maple_syrup",
+     "title": "Maple syrup"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Cuisine_of_Quebec",
+     "title": "Cuisine of Quebec"
+    }
+   ]
+  },
+  {
+   "id": "q-d4fb0382f8",
+   "question": "When did the website \"Facebook\" launch?",
+   "answer": "2004",
+   "wrong": [
+    "2005",
+    "2003",
+    "2006"
+   ],
+   "category": "general",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "opentdb",
+    "credit": "Open Trivia DB (https://opentdb.com), CC BY-SA 4.0"
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Facebook",
+     "title": "Facebook"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/List_of_Facebook_features",
+     "title": "List of Facebook features"
+    }
+   ]
+  },
+  {
+   "id": "q-e28a4b650b",
+   "question": "Which mountain is the highest point in the Canadian Rockies?",
+   "answer": "Mount Robson",
+   "wrong": [
+    "Mount Waddington",
+    "Mount Everest",
+    "Mount Kilimanjaro"
+   ],
+   "category": "general",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Mount_Robson",
+     "title": "Mount Robson"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Canadian_Rockies",
+     "title": "Canadian Rockies"
+    }
+   ]
+  },
+  {
+   "id": "q-bc22acbb45",
+   "question": "Which NHL team has won the Stanley Cup the most times?",
+   "answer": "Montreal Canadiens",
+   "wrong": [
+    "Toronto Maple Leafs",
+    "Detroit Red Wings",
+    "Chicago Blackhawks"
+   ],
+   "category": "hockey",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Montreal_Canadiens",
+     "title": "Montreal Canadiens"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Stanley_Cup",
+     "title": "Stanley Cup"
+    }
+   ]
+  },
+  {
+   "id": "q-3dba985433",
+   "question": "When was Internet Explorer first released as part of the Microsoft Plus! pack for Windows 95?",
+   "answer": "1995",
+   "wrong": [
+    "1994",
+    "1996",
+    "1997"
+   ],
+   "category": "internet-memes",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Internet_Explorer",
+     "title": "Internet Explorer"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/History_of_Internet_Explorer",
+     "title": "History of Internet Explorer"
+    }
+   ]
+  },
+  {
+   "id": "q-b63b5e8f20",
+   "question": "Who invented the World Wide Web in 1989?",
+   "answer": "Tim Berners-Lee",
+   "wrong": [
+    "Tim Cook",
+    "Bill Gates",
+    "Steve Jobs"
+   ],
+   "category": "internet-memes",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Tim_Berners-Lee",
+     "title": "Tim Berners-Lee"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/World_Wide_Web",
+     "title": "World Wide Web"
+    }
+   ]
+  },
+  {
+   "id": "q-b7fe724be4",
+   "question": "Which album was Exo’s first studio album released in 2013?",
+   "answer": "XOXO",
+   "wrong": [
+    "Growl",
+    "Don't Mess Up My Tempo",
+    "Exist"
+   ],
+   "category": "k-pop",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Exo",
+     "title": "Exo"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/XOXO_%28Exo_album%29",
+     "title": "XOXO (Exo album)"
+    }
+   ]
+  },
+  {
+   "id": "q-e300696917",
+   "question": "What was the lead single from Mamamoo's debut extended play Hello?",
+   "answer": "Mr. Ambiguous",
+   "wrong": [
+    "Um Oh Ah Yeh",
+    "Yes I Am",
+    "Hip"
+   ],
+   "category": "k-pop",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Mamamoo",
+     "title": "Mamamoo"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Hello_%28Mamamoo_EP%29",
+     "title": "Hello (Mamamoo EP)"
+    }
+   ]
+  },
+  {
+   "id": "q-65523d3a41",
+   "question": "Which sport made its Olympic debut at the 1996 Atlanta Games?",
+   "answer": "beach volleyball",
+   "wrong": [
+    "rugby",
+    "handball",
+    "squash"
+   ],
+   "category": "olympics",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/1996_Summer_Olympics",
+     "title": "1996 Summer Olympics"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Beach_volleyball",
+     "title": "Beach volleyball"
+    }
+   ]
+  },
+  {
+   "id": "q-2e889f715f",
+   "question": "What is the molecular formula of Glucose?",
+   "answer": "C6H12O6",
+   "wrong": [
+    "C2H4O2",
+    "K+",
+    "CH4"
+   ],
+   "category": "science",
+   "decade": null,
+   "difficulty": "hard",
+   "canadian": false,
+   "origin": {
+    "kind": "opentdb",
+    "credit": "Open Trivia DB (https://opentdb.com), CC BY-SA 4.0"
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Glucose",
+     "title": "Glucose"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/C6H12O6",
+     "title": "C6H12O6"
+    }
+   ]
+  },
+  {
+   "id": "q-8897de8c7b",
+   "question": "What is the most famous equation developed by Albert Einstein?",
+   "answer": "E = mc2",
+   "wrong": [
+    "F = ma",
+    "V = IR",
+    "P = IV"
+   ],
+   "category": "science",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+     "title": "Albert Einstein"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Outline_of_Albert_Einstein",
+     "title": "Outline of Albert Einstein"
+    }
+   ]
+  },
+  {
+   "id": "q-8efecdf005",
+   "question": "Which country hosted the 2018 FIFA World Cup?",
+   "answer": "Russia",
+   "wrong": [
+    "Germany",
+    "United States",
+    "Saudi Arabia"
+   ],
+   "category": "sports",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "opentdb",
+    "credit": "Open Trivia DB (https://opentdb.com), CC BY-SA 4.0"
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup",
+     "title": "2018 FIFA World Cup"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Russia",
+     "title": "Russia"
+    }
+   ]
+  },
+  {
+   "id": "q-b3c5172266",
+   "question": "Who created the Canadian series Anne with an E?",
+   "answer": "Moira Walley-Beckett",
+   "wrong": [
+    "David Suzuki",
+    "Shannon Benson",
+    "Peter Mansbridge"
+   ],
+   "category": "television",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Moira_Walley-Beckett",
+     "title": "Moira Walley-Beckett"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Anne_with_an_E",
+     "title": "Anne with an E"
+    }
+   ]
+  },
+  {
+   "id": "q-009b4b9f1c",
+   "question": "In which Indian city can the Taj Mahal be found?",
+   "answer": "Agra",
+   "wrong": [
+    "Mumbai",
+    "Faridabad",
+    "Thane"
+   ],
+   "category": "world-geography",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "opentdb",
+    "credit": "Open Trivia DB (https://opentdb.com), CC BY-SA 4.0"
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Taj_Mahal",
+     "title": "Taj Mahal"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Agra",
+     "title": "Agra"
+    }
+   ]
+  },
+  {
+   "id": "q-a7aa2b8d3b",
+   "question": "Which of these countries is \"doubly landlocked\" (surrounded entirely by one or more landlocked countries)?",
+   "answer": "Uzbekistan",
+   "wrong": [
+    "Switzerland",
+    "Bolivia",
+    "Ethiopia"
+   ],
+   "category": "world-geography",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "opentdb",
+    "credit": "Open Trivia DB (https://opentdb.com), CC BY-SA 4.0"
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Uzbekistan",
+     "title": "Uzbekistan"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Landlocked_country",
+     "title": "Landlocked country"
+    }
+   ]
+  },
+  {
+   "id": "q-733879bc23",
+   "question": "Where was Portuguese explorer Ferdinand Magellan killed in 1521?",
+   "answer": "The Philippines",
+   "wrong": [
+    "Canary Islands",
+    "Guam",
+    "Argentina"
+   ],
+   "category": "world-history",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "opentdb",
+    "credit": "Open Trivia DB (https://opentdb.com), CC BY-SA 4.0"
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Ferdinand_Magellan",
+     "title": "Ferdinand Magellan"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Philippines",
+     "title": "Philippines"
+    }
+   ]
+  },
+  {
+   "id": "q-94d8821f90",
+   "question": "Which empire did Genghis Khan found?",
+   "answer": "Mongol Empire",
+   "wrong": [
+    "Ottoman Empire",
+    "Roman Empire",
+    "British Empire"
+   ],
+   "category": "world-history",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Genghis_Khan",
+     "title": "Genghis Khan"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Mongol_Empire",
+     "title": "Mongol Empire"
+    }
+   ]
+  },
+  {
+   "id": "q-802689594f",
+   "question": "When was YouTube's first video, \"Me at the zoo\", uploaded?",
+   "answer": "April 23, 2005",
+   "wrong": [
+    "June 1, 2005",
+    "March 15, 2005",
+    "July 4, 2005"
+   ],
+   "category": "youtube",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/YouTube",
+     "title": "YouTube"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Me_at_the_zoo",
+     "title": "Me at the zoo"
+    }
+   ]
+  },
+  {
+   "id": "q-ef94d936c5",
+   "question": "When was \"YouTube\" founded?",
+   "answer": "February 14, 2005",
+   "wrong": [
+    "May 22, 2004",
+    "September 12, 2005",
+    "July 19, 2009"
+   ],
+   "category": "youtube",
+   "decade": null,
+   "difficulty": "hard",
+   "canadian": false,
+   "origin": {
+    "kind": "opentdb",
+    "credit": "Open Trivia DB (https://opentdb.com), CC BY-SA 4.0"
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/YouTube",
+     "title": "YouTube"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/List_of_YouTube_features",
+     "title": "List of YouTube features"
+    }
+   ]
+  }
+ ]
+}
