@@ -64,11 +64,14 @@ is missing or contradicted, or "nothing" for an explicit denial. Set proves to
 true only if the quote proves the denial."""
 
 WORDING_SYSTEM = """You are a player in a family pub quiz. You hear only this question and \
-its four options. You have no article or other context.
+its four options. You have no article or other context. Judge only if you can \
+understand the question. Do not judge if it is true, and do not try to answer it.
 
-- missing: what the question leaves out, so that you cannot tell which show, film, \
-event, team, person or place it is about. Write "nothing" if nothing is missing. \
-Example: "Who scored the winning goal in the final?" leaves out which final.
+- missing: a name that the question refers to but does not give, such as "the show" \
+or "the final" with no name. Write "nothing" if there is none. The thing that the \
+question asks for is never missing. Examples: "Who scored the winning goal in the \
+final?" does not say which final. "In which year did the band Rush form?" and \
+"Which singer won the first Juno Award?" miss nothing.
 - mistakes: mistakes in grammar, sense or Canadian spelling (US "center" should be \
 "centre"), or "none". The spelling of a proper name or a title is not a mistake. Example: "What is the tallest \
 building, the CN Tower, in metres?" should be "How tall is the CN Tower?".

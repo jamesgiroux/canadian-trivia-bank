@@ -1,6 +1,7 @@
 """Refine Open Trivia DB questions and write original ones from sources."""
 
 import json
+import re
 import sys
 from collections import Counter
 
@@ -96,6 +97,22 @@ Canadian family would find interesting, not minor details or definitions. Do not
 put the answer, or most of it, in the question. The wrong options are the same kind \
 of thing as the answer: if the answer is a city, the wrong options are cities. Make \
 sure the text does not show any wrong option to be correct. Mix the difficulty. Follow the supplied category and decade."""
+
+
+SPELLING = dict(pair.split(":") for pair in """center:centre centers:centres centered:centred
+color:colour colors:colours colored:coloured colorful:colourful favorite:favourite favorites:favourites
+flavor:flavour flavors:flavours gray:grey harbor:harbour harbors:harbours honor:honour honors:honours
+honored:honoured humor:humour labor:labour neighbor:neighbour neighbors:neighbours
+neighborhood:neighbourhood rumor:rumour rumors:rumours theater:theatre theaters:theatres
+kilometer:kilometre kilometers:kilometres centimeter:centimetre centimeters:centimetres
+millimeter:millimetre millimeters:millimetres meters:metres liter:litre liters:litres
+traveled:travelled traveling:travelling traveler:traveller travelers:travellers
+defense:defence offense:offence jewelry:jewellery""".split())
+
+
+def canadian_spelling(text):
+    # Only lower-case words change, so names such as "Pearl Harbor" stay as they are.
+    return re.sub(r"\b[a-z]+\b", lambda m: SPELLING.get(m[0], m[0]), text)
 
 
 def choose_decade(cat, records):
@@ -201,8 +218,11 @@ def generate(category, count, used_urls, chat, get=web.get_json, per_article=2, 
 
 
 def _record(q, category, decade, origin, note):
-    return bank.new_record(q["question"], q["answer"], q["wrong"], category,
-                           q["difficulty"], False, origin, note, decade)
+    spell = canadian_spelling
+    if bank.category_info(category).get("extra") == "wiktionary":
+        spell = str  # a spelling question can be about the US spelling
+    return bank.new_record(spell(q["question"]), spell(q["answer"]), [spell(w) for w in q["wrong"]],
+                           category, q["difficulty"], False, origin, note, decade)
 
 
 def validated(rec):

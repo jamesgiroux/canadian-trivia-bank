@@ -31,6 +31,16 @@ def fake_chat(reply):
 
 
 class DraftTest(unittest.TestCase):
+    def test_us_spelling_becomes_canadian_except_in_names_and_spelling_questions(self):
+        reply = {"action": "keep", "reason": "", "question": "What color is the theater at Pearl Harbor?",
+                 "answer": "gray", "wrong": ["red", "blue", "green"], "difficulty": "easy"}
+        r = draft.refine(ITEM, "general", fake_chat(reply))
+        self.assertEqual((r["question"], r["answer"]),
+                         ("What colour is the theatre at Pearl Harbor?", "grey"))
+        self.assertEqual(r["status"], "draft")
+        r = draft.refine(ITEM, "english", fake_chat(reply))
+        self.assertEqual(r["question"], reply["question"])
+
     def test_validation_failure_is_not_a_bad_model_reply(self):
         chat = fake_chat({**REC, "action": "keep", "reason": "fits"})
         with mock.patch.object(bank, "validate", side_effect=ValueError("invalid category data")), \
