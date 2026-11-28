@@ -70,20 +70,25 @@ Examples:
 Give a short reason. Always fill every field; for drop, copy the original."""
 
 
-TOPICS_SYSTEM = """You suggest English Wikipedia article titles about Canada for a \
-family quiz. Pick well-known subjects that teens and adults in Canada have heard of: \
-places, people, events, animals, plants, foods, inventions, teams, books, films and \
-songs. Give exact article titles."""
+TOPICS_SYSTEM = """You suggest English Wikipedia article titles for a Canadian family \
+quiz. Each title is one specific, well-known Canadian subject that teens and adults in \
+Canada have heard of: a place, person, event, animal, food, invention, team, book, \
+film or song. Never suggest a broad subject or the category name itself.
+
+Good: "Bay of Fundy", "Terry Fox", "Nanaimo bar", "Canadarm", "Anne of Green Gables", \
+"Battle of Vimy Ridge", "Common loon", "Insulin", "Rideau Canal".
+Bad: "Geography", "History of Canada", "Sport", "Canadian cuisine", "Canada"."""
 
 TOPICS_SCHEMA = {"type": "object", "required": ["topics"],
                  "properties": {"topics": {"type": "array", "items": {"type": "string"}}}}
 
 GENERATE_SYSTEM = STYLE + """
 
-You get the text of one Wikipedia article. Write questions about Canada whose answer \
-the text states plainly. Use only facts from the text, not from memory. Write your \
+You get the text of one Wikipedia article. Write questions about the article's main \
+subject whose answer the text states plainly. Ask about its best-known facts. Use only facts from the text, not from memory. Write your \
 own wording, do not copy sentences. Pick facts a Canadian family would find \
-interesting, not minor details. Make sure the text does not show any wrong option to \
+interesting, not minor details or definitions. The wrong options are the same kind \
+of thing as the answer: if the answer is a city, the wrong options are cities. Make sure the text does not show any wrong option to \
 be correct. Mix the difficulty. Set canadian to true."""
 
 

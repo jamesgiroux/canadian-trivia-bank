@@ -40,7 +40,8 @@ def make_id(question):
 
 def clean(text):
     """Plain hyphens and single spaces. Models like non-breaking hyphens."""
-    return " ".join(re.sub("[\u2010\u2011\u2012]", "-", text).split())
+    text = re.sub("[\u2010\u2011\u2012]", "-", text).replace("*", "")
+    return " ".join(text.split())
 
 
 def new_record(question, answer, wrong, category, difficulty, canadian, origin,
