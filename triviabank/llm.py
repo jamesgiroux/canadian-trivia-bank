@@ -8,6 +8,10 @@ OLLAMA_URL = os.environ.get("OLLAMA_HOST", "http://localhost:11434").rstrip("/")
 MODEL = os.environ.get("TRIVIA_MODEL", "gpt-oss:20b")
 
 
+class BadReply(RuntimeError):
+    """The model answered, but not with usable JSON."""
+
+
 def matches(value, schema):
     types = {"object": dict, "array": list, "string": str, "boolean": bool}
     if "type" in schema and type(value) is not types[schema["type"]]:
@@ -29,8 +33,11 @@ def chat(system, user, schema, think="low", temperature=0.3, timeout=600, tries=
 
     `schema` is a JSON schema. Ollama uses it to force the shape of the reply.
     The model sometimes replies with nothing. At temperature 0 it would do so
-    again, so each new try is a little more random.
+    again, so each new try is a little more random. It can also copy the layout
+    of the prompt, so the prompt ends by asking for JSON.
     """
+    system += ("\n\nReply with one JSON object and nothing else. Its fields, in order: "
+               + ", ".join(schema.get("properties", {})) + ".")
     for attempt in range(tries):
         body = {
             "model": MODEL,
@@ -52,4 +59,4 @@ def chat(system, user, schema, think="low", temperature=0.3, timeout=600, tries=
             continue
         if matches(value, schema):
             return value
-    raise RuntimeError(f"{MODEL} gave no valid JSON in {tries} tries")
+    raise BadReply(f"{MODEL} gave no valid JSON in {tries} tries")

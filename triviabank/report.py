@@ -24,6 +24,11 @@ def link(source):
     return f"[{title}]({html.escape(url, quote=False)})"
 
 
+def duration(seconds):
+    minutes = round(seconds / 60)
+    return f"{minutes // 60} h {minutes % 60} min" if minutes >= 60 else f"{minutes} min"
+
+
 def markdown(path, records, passed, cats, counts):
     places = {c: len(slots) for c, slots in counts.items() if c != run.FALLBACK}
     tries = Counter({c: sum(slots) for c, slots in counts.items()})
@@ -36,7 +41,7 @@ def markdown(path, records, passed, cats, counts):
     per = f"{seconds / total:.1f} s" if total else "n/a"
     hours = f"{seconds / total * 1000 / 3600:.1f} h" if total else "n/a"
     lines = [f"# Batch {escape(path.stem)}", "", f"- Passed: {total}", f"- Tried: {tried}",
-             f"- Pass rate: {rate}", f"- Run time: {seconds:.1f} s",
+             f"- Pass rate: {rate}", f"- Run time: {duration(seconds)}",
              f"- Time per passed question: {per}", f"- Estimated time for 1,000 passed questions: {hours}",
              "", "| Category | Chosen by | Places | Tried | Passed |", "|---|---|---:|---:|---:|"]
     short, added = [], []
@@ -74,5 +79,5 @@ def markdown(path, records, passed, cats, counts):
             if r["origin"]["credit"]:
                 details.append("Credit: " + escape(r["origin"]["credit"]))
             details.append("ID: " + escape(r["id"]))
-            lines.extend(["", *(indent + detail for detail in details)])
+            lines.extend(["", indent + " · ".join(details)])
     return "\n".join(lines) + "\n"

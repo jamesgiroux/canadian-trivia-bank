@@ -39,11 +39,17 @@ PROVE_SYSTEM = """You get a quiz question, an answer, and a quote from a page wi
 title. Decide if the quote alone proves the answer. Use the title only to know what \
 words like "it" or "the club" mean. Do not use your own knowledge.
 
-- missing: each part of the fact that the question asks for and the quote does not \
-state, such as a name, date, place or link between two things. Write "nothing" if \
-the quote states all of it. Example: for "Which city hosted the 1988 Winter Olympics?", \
-the quote "Calgary is a city in Alberta" misses the link to the Olympics.
-- proves: true only if nothing is missing."""
+The main fact is the link between the answer and the thing that the question asks \
+about. Extra details that only help to identify it, such as a person's age or the \
+year of a film, are checked later and may be missing. If the quote contradicts a \
+detail, it does not prove the answer.
+
+- missing: each part of the main fact that the quote does not state. Write "nothing" \
+if it states all of it. Examples: for "Which city hosted the 1988 Winter Olympics?", \
+the quote "Calgary is a city in Alberta" misses the link to the Olympics. For "Which \
+Toronto tower, 553 metres tall, opened in 1976?", the quote "The CN Tower opened in \
+1976" misses nothing.
+- proves: true only if nothing is missing and nothing is contradicted."""
 
 PROVE_SCHEMA = {"type": "object", "required": ["missing", "proves"], "properties": {
     "missing": {"type": "string"}, "proves": {"type": "boolean"}}}
@@ -67,6 +73,8 @@ The answer was checked already. Use the evidence and well-established knowledge.
 - options: copy each wrong option exactly and say if it could also be a correct \
 answer to the question as it is worded. Think about older names, shared records, \
 other meanings and loose wording. If in doubt, set also_correct to true.
+- details_true: true only if every detail in the question is true, such as names, \
+ages, dates and places. If you are not sure, set it to false.
 - current: true if the fact is still true today and will not change soon. Records \
 that can be broken are not current.
 - about_canada: true if the question is about a Canadian place, person, event, \
@@ -85,6 +93,7 @@ REVIEW_SCHEMA = {
             "properties": {"option": {"type": "string"}, "why": {"type": "string"},
                            "also_correct": {"type": "boolean"}},
             "required": ["option", "why", "also_correct"]}},
+        "details_true": {"type": "boolean"},
         "current": {"type": "boolean"},
         "about_canada": {"type": "boolean"},
         "fits_category": {"type": "boolean"},
@@ -92,7 +101,7 @@ REVIEW_SCHEMA = {
         "private_person": {"type": "boolean"},
         "note": {"type": "string"},
     },
-    "required": ["options", "current", "about_canada", "fits_category", "family_safe", "private_person", "note"],
+    "required": ["options", "details_true", "current", "about_canada", "fits_category", "family_safe", "private_person", "note"],
 }
 
 # Words in an answer that a source may write another way ("86 metres", "86 m").
@@ -158,7 +167,7 @@ def read_source(rec, source, chat):
         "option": {"type": "string", "enum": [*options, bank.NOT_STATED, bank.ANOTHER_ANSWER]},
         "other_answer": {"type": "string"},
         "quote": {"type": "string"}}}
-    out = chat(READ_SYSTEM, json.dumps({**context(rec), "question": rec["question"], "options": options},
+    out = chat(READ_SYSTEM, json.dumps({"question": rec["question"], "options": options},
                                        ensure_ascii=False)
                + f"\n\nText: {source['title']}\n{source['text']}", schema, temperature=0)
     quote = matched_quote(source["text"], out["quote"],
@@ -191,7 +200,7 @@ def proven_answer(rec, source, reply, quote, chat):
 
 
 def proves(rec, option, quote, source, chat):
-    out = chat(PROVE_SYSTEM, json.dumps({**context(rec), "question": rec["question"], "answer": option,
+    out = chat(PROVE_SYSTEM, json.dumps({"question": rec["question"], "answer": option,
                                          "page_title": source["title"], "quote": quote},
                                         ensure_ascii=False), PROVE_SCHEMA, temperature=0)
     return out.get("proves") is True
@@ -200,7 +209,7 @@ def proves(rec, option, quote, source, chat):
 def wording_problem(rec, chat):
     """Why a player could not understand the question, or None."""
     options = sorted([rec["answer"], *rec["wrong"]])
-    out = chat(WORDING_SYSTEM, json.dumps({**context(rec), "question": rec["question"], "options": options},
+    out = chat(WORDING_SYSTEM, json.dumps({"question": rec["question"], "options": options},
                                           ensure_ascii=False), WORDING_SCHEMA, temperature=0)
     if out.get("clear") is True:
         return None
@@ -263,7 +272,7 @@ def review_problems(rec, review):
     """Reasons the final verdicts reject the question."""
     verdicts = review["options"]
     problems = []
-    for key, expected in (("fits_category", True), ("family_safe", True), ("private_person", False)):
+    for key, expected in (("details_true", True), ("fits_category", True), ("family_safe", True), ("private_person", False)):
         if review.get(key) is not expected:
             problems.append(f"failed final check: {key}")
     if type(review.get("about_canada")) is not bool:
@@ -296,8 +305,7 @@ def gather(rec, chat, get=web.get_json, max_articles=5):
         hits[0] = wiki.article(hits[0]["title"], get=get) or hits[0]
     pages = distinct_pages(pages + hits)[:max_articles]
     sources = page_sources(pages, wanted)
-    if pages and pages[0]["qid"]:
-        sources.append(wiki.wikidata(pages[0]["qid"], wanted, get=get))
+    sources += [wiki.wikidata(p["qid"], wanted, get=get) for p in pages[:2] if p["qid"]]
     cat = bank.category_info(rec["category"])
     if cat.get("extra") == "wiktionary":
         words = [rec["answer"], *(w for w in rec["wrong"] if len(w.split()) == 1)]

@@ -58,7 +58,7 @@ def _page(page, api=WIKIPEDIA_API):
             "qid": page.get("pageprops", {}).get("wikibase_item")}
 
 
-def passages(text, wanted, k=3, min_length=40):
+def passages(text, wanted, k=5, min_length=40):
     """The `k` paragraphs that share the most words with `wanted`, in page order."""
     paras = [p.strip() for p in re.split(r"\n+", text) if len(p.strip()) > min_length]
     scored = sorted(range(len(paras)), key=lambda i: -len(terms(paras[i]) & wanted))[:k]
@@ -99,7 +99,10 @@ def wikidata(qid, wanted, max_chars=1500, get=web.get_json):
             fields = claim_fields(pid, claim)
             if fields:
                 raw.append(fields)
-    raw = raw[:150]  # shortcut: big items (a country) have thousands of claims; raise if facts are missed.
+    # Big items, such as a country, have thousands of claims. Read the ones about the question first.
+    props = labels_for(sorted({fields[0][0] for fields in raw}), get)
+    raw.sort(key=lambda fields: -len(terms(props[fields[0][0]]) & wanted))
+    raw = raw[:150]
     ids = set()
     for fields in raw:
         for pid, value in fields:

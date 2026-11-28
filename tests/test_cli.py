@@ -74,7 +74,7 @@ class RunCheckTest(unittest.TestCase):
         reading = {"option": "Ottawa", "quote": quote, "other_answer": ""}
         proof = {"proves": True, "missing": "nothing"}
         review = {"fits_category": True, "family_safe": True, "private_person": False,
-                  "current": True, "about_canada": True, "note": "", "options": [
+                  "details_true": True, "current": True, "about_canada": True, "note": "", "options": [
             {"option": w, "also_correct": False, "why": ""} for w in draft["wrong"]]}
         common = [wording, reading, proof, reading, proof]
         replies = iter([*common, {}, {}, {}, *common,

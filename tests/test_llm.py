@@ -6,6 +6,23 @@ from unittest import mock
 from triviabank import llm
 
 
+class PromptTest(unittest.TestCase):
+    def test_prompt_asks_for_json_with_the_fields_in_order(self):
+        sent = []
+
+        def urlopen(req, timeout):
+            sent.append(json.loads(req.data))
+            return io.BytesIO(json.dumps({"message": {"content": '{"option": "A", "quote": ""}'}}).encode())
+
+        schema = {"type": "object", "properties": {"option": {"type": "string"}, "quote": {"type": "string"}}}
+        with mock.patch("urllib.request.urlopen", urlopen):
+            llm.chat("Rules.", "q", schema)
+        system = sent[0]["messages"][0]["content"]
+        self.assertTrue(system.startswith("Rules."))
+        self.assertIn("one JSON object", system)
+        self.assertTrue(system.endswith("option, quote."))
+
+
 class ChatRetryTest(unittest.TestCase):
     def run_chat(self, *contents, schema=None):
         replies, heats = list(contents), []

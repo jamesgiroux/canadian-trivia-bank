@@ -3,8 +3,9 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
+from urllib.error import HTTPError
 
-from triviabank import __main__ as cli, bank, check, draft, opentdb
+from triviabank import __main__ as cli, bank, check, draft, llm, opentdb, run
 from tests.test_bank import rec, TWO
 
 
@@ -87,7 +88,7 @@ class BatchTest(unittest.TestCase):
 
     def test_five_errors_keep_failed_draft_and_restart_checks_it_first(self):
         self.checked.side_effect = OSError("offline")
-        with self.assertRaisesRegex(SystemExit, "5 consecutive"):
+        with self.assertRaisesRegex(SystemExit, "repeated errors: offline"):
             self.run_batch(2)
         draft, = bank.read_batch(self.path)
         self.assertEqual((draft["status"], self.checked.call_count), ("draft", 5))
@@ -95,6 +96,32 @@ class BatchTest(unittest.TestCase):
         self.run_batch(2)
         self.assertEqual(len(bank.read_batch(self.path)), 2)
         self.assertEqual(self.checked.call_args_list[5].args[0]["id"], draft["id"])
+
+    def test_question_the_model_cannot_judge_is_dropped_and_the_run_goes_on(self):
+        self.cats("general")
+        self.checked.side_effect = lambda r, chat: (self.check(r, chat) if r["question"] != "Question 1?"
+                                                    else (_ for _ in ()).throw(llm.BadReply("no JSON")))
+        self.run_batch(2)
+        rows = bank.read_batch(self.path)
+        self.assertEqual([r["status"] for r in rows], ["dropped", "passed", "passed"])
+        self.assertIn("check failed: no JSON", rows[0]["note"])
+        self.assertEqual(self.checked.call_count, 3)  # llm.chat has its own tries
+
+    def test_five_bad_questions_in_a_row_stop_the_run(self):
+        self.checked.side_effect = llm.BadReply("no JSON")
+        with self.assertRaisesRegex(SystemExit, "repeated errors"):
+            self.run_batch(2)
+        self.assertEqual([r["status"] for r in bank.read_batch(self.path)], ["dropped"] * 4 + ["draft"])
+
+    def test_outage_is_not_blamed_on_the_question(self):
+        def http(code):
+            error = HTTPError("https://example.org", code, "", {}, None)
+            self.addCleanup(error.close)
+            return error
+
+        for exc, outage in ((OSError(), True), (http(429), True), (http(503), True),
+                            (http(404), False), (llm.BadReply(), False), (KeyError(), False)):
+            self.assertEqual(run.is_outage(exc), outage, exc)
 
     def test_exclusive_run_and_minimum_size(self):
         with self.assertRaisesRegex(SystemExit, "at least 2"):

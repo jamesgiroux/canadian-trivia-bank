@@ -221,7 +221,8 @@ class WikiTest(unittest.TestCase):
                 ents["Q1"]["claims"] = {"P1": [{"mainsnak": {"datavalue": {
                     "type": "wikibase-entityid", "value": {"id": "Q2"}}}}]}
             else:
-                ents["P1"]["labels"]["en"] = {"value": "English property"}
+                if "P1" in ents:
+                    ents["P1"]["labels"]["en"] = {"value": "English property"}
             return {"entities": ents}
 
         with tempfile.TemporaryDirectory() as tmp:
@@ -232,7 +233,21 @@ class WikiTest(unittest.TestCase):
                 out = wiki.wikidata("Q1", set(), get=get)
             self.assertEqual(out["text"], "Shared Q1: \nEnglish property: Shared Q2")
             self.assertEqual(json.loads(labels.read_text())["Q2"], "Shared Q2")
-        self.assertEqual(calls, [("Q1", "en|mul"), ("P1|Q2", "en|mul")])
+        self.assertEqual(calls, [("Q1", "en|mul"), ("P1", "en|mul"), ("Q2", "en|mul")])
+
+    def test_big_item_keeps_the_claims_about_the_question(self):
+        def get(url, params):
+            if params["props"] == "labels":
+                names = {"P999": "official language", "Q9": "Spanish"}
+                return {"entities": {i: {"labels": {"en": {"value": names.get(i, "other " + i)}}}
+                                     for i in params["ids"].split("|")}}
+            def claim(qid):
+                return {"mainsnak": {"datavalue": {"type": "wikibase-entityid", "value": {"id": qid}}}}
+            claims = {f"P{n}": [claim("Q1")] for n in range(1, 301)}
+            return {"entities": {"Q5": {"claims": {**claims, "P999": [claim("Q9")]}}}}
+
+        text = wiki.wikidata("Q5", {"official", "language"}, get=get)["text"]
+        self.assertIn("official language: Spanish", text)
 
     def test_ranked_passage_keeps_its_sentence_complete(self):
         paragraph = "Earlier events are recounted here. " * 20 + "The role went to Dr. Smith in Cuba."
@@ -409,7 +424,7 @@ class ReadSourceTest(unittest.TestCase):
 
 GOOD_REVIEW = {"options": [{"option": w, "why": "", "also_correct": False} for w in REC["wrong"]],
                "fits_category": True, "family_safe": True, "private_person": False,
-               "current": True, "about_canada": True, "note": "ok"}
+               "details_true": True, "current": True, "about_canada": True, "note": "ok"}
 
 
 class GatherTest(unittest.TestCase):
@@ -445,8 +460,8 @@ class GatherTest(unittest.TestCase):
         self.assertEqual(calls, ["suggest", "Cuba", "Missing", "Cuban Spanish", "search"])
         self.assertEqual([p["title"] for p in found], ["Cuba", "Cuban Spanish", "A", "B", "C", "WD"])
         self.assertIn("full article", found[1]["text"])
-        self.assertEqual(item.call_count, 1)
-        self.assertEqual(item.call_args.args[0], "QCuba")
+        self.assertEqual(item.call_count, 2)
+        self.assertEqual([c.args[0] for c in item.call_args_list], ["QCuba", "QCuban Spanish"])
 
     def test_redirected_fallback_and_intro_count_once(self):
         old, new = [{**source(t, "Intro"), "qid": None} for t in ("Old", "New")]

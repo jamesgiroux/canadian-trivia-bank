@@ -71,20 +71,27 @@ Examples:
 Give a short reason. Always fill every field; for drop, copy the original."""
 
 
-TOPICS_SYSTEM = """Suggest exact English Wikipedia titles for specific, well-known subjects
-in the requested category. Subjects may come from any country."""
+TOPICS_SYSTEM = """You suggest exact English Wikipedia article titles for a Canadian \
+family quiz. Each title is one specific, well-known subject in the requested category \
+that teens and adults in Canada have heard of: a place, person, event, animal, thing, \
+word or work. Mix famous subjects with some that people can work out. Never suggest \
+a broad subject or the category name itself.
+
+Good: "Bay of Fundy", "Terry Fox", "Canadarm", "Great Barrier Reef", "Rosetta Stone".
+Bad: "Geography", "History of Canada", "Sport", "Art", "Australia"."""
 
 TOPICS_SCHEMA = {"type": "object", "required": ["topics"],
                  "properties": {"topics": {"type": "array", "items": {"type": "string"}}}}
 
 GENERATE_SYSTEM = STYLE + """
 
-You get source text. Write questions about the article's main \
-subject whose answer the text states plainly. Ask about its best-known facts. Use only facts from the text, not from memory. Write your \
-own wording, do not copy sentences. Pick facts a Canadian family would find \
-interesting, not minor details or definitions. The wrong options are the same kind \
-of thing as the answer: if the answer is a city, the wrong options are cities. Make sure the text does not show any wrong option to \
-be correct. Mix the difficulty. Follow the supplied category and decade."""
+You get source text. Write questions about the article's main subject whose answer \
+the text states plainly. Ask about its best-known facts. Use only facts from the \
+text, not from memory. Write your own wording, do not copy sentences. Pick facts a \
+Canadian family would find interesting, not minor details or definitions. Do not \
+put the answer, or most of it, in the question. The wrong options are the same kind \
+of thing as the answer: if the answer is a city, the wrong options are cities. Make \
+sure the text does not show any wrong option to be correct. Mix the difficulty. Follow the supplied category and decade."""
 
 
 def choose_decade(cat, records):
@@ -134,7 +141,8 @@ def topic_titles(cat, count, used, prompt, chat):
         return
     prior = ", ".join(sorted(used.union(chosen))[-80:]) or "none"
     try:
-        reply = chat(TOPICS_SYSTEM, f"{prompt} Suggest {count} titles. Already used: {prior}",
+        # Ask for spare titles: some have no article, or were used before.
+        reply = chat(TOPICS_SYSTEM, f"{prompt} Suggest {count + 9} titles. Already used: {prior}",
                      TOPICS_SCHEMA, temperature=0.8)
         suggestions = list(reply["topics"])
     except (RuntimeError, KeyError, TypeError, ValueError) as exc:

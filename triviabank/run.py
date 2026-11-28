@@ -3,6 +3,7 @@
 import json
 import time
 from collections import Counter
+from urllib.error import HTTPError
 
 from . import bank, check, draft, llm, opentdb
 
@@ -55,6 +56,13 @@ def checked(record):
     return check.check(record, llm.chat)
 
 
+def is_outage(exc):
+    """True for a connection problem. False when one question or page is the cause."""
+    if isinstance(exc, HTTPError):
+        return exc.code in (408, 429) or exc.code >= 500
+    return isinstance(exc, OSError)
+
+
 def record_ids(rows):
     return {value for row in rows for value in (row["id"], row.get("original_id")) if value}
 
@@ -95,19 +103,34 @@ def fill(path, rows, size, log):
         tick = now
         bank.write_batch(path, rows)
 
-    def retry(operation):
+    strikes = Counter()  # drafting and checking count apart: each can fail alone
+
+    def retry(kind, operation, failed):
+        """Run `operation`. An outage stops the batch, and one bad question does not.
+
+        `failed(exc)` gives the result when the question itself is the cause. Five
+        of those in a row also stop the batch, because then the tool is the cause.
+        """
         for attempt in range(1, 6):
             try:
-                return operation()
+                result = operation()
+                strikes[kind] = 0
+                return result
             except (RuntimeError, OSError, ValueError, KeyError, TypeError) as exc:
                 log(f"Attempt {attempt} failed: {exc}")
-                if attempt == 5:
+                # llm.chat has already tried a bad reply three times.
+                if attempt < 5 and not isinstance(exc, llm.BadReply):
+                    continue
+                strikes[kind] += 1
+                if is_outage(exc) or strikes[kind] == 5:
                     if rows:
                         save(rows[-1])
-                    raise RuntimeError(f"{path.stem}: 5 consecutive errors: {exc}") from exc
+                    raise RuntimeError(f"{path.stem}: stopped after repeated errors: {exc}") from exc
+                return failed(exc)
 
     def finish(i):
-        r = retry(lambda: checked(rows[i]))
+        r = retry("check", lambda: checked(rows[i]), lambda exc: {
+            **rows[i], "status": "dropped", "note": f"{rows[i]['note']} | check failed: {exc}"})
         rows[i] = r
         save(r)
         if r["status"] == "passed":
@@ -150,7 +173,7 @@ def fill(path, rows, size, log):
 
     def turn(cid, key, slot):
         attempt = sum(counts[key])
-        r = retry(lambda: next_record(cats[cid], attempt))
+        r = retry("draft", lambda: next_record(cats[cid], attempt), lambda exc: None)
         counts[key][slot] += 1
         if r:
             r["try_number"] = attempt + 1
