@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jamesgiroux/canadian-trivia-bank/schema/bank.schema.json",
+  "title": "Canadian trivia bank",
+  "type": "object",
+  "required": ["schema_version", "generated", "license", "credit", "count", "questions"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": 1},
+    "generated": {"type": "string", "format": "date"},
+    "license": {"const": "CC BY-SA 4.0"},
+    "credit": {"type": "string"},
+    "count": {"type": "integer", "minimum": 0},
+    "questions": {"type": "array", "items": {"$ref": "#/$defs/question"}}
+  },
+  "$defs": {
+    "question": {
+      "type": "object",
+      "required": ["id", "question", "answer", "wrong", "category", "difficulty", "canadian", "origin", "sources"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^q-[0-9a-f]{10}$"},
+        "question": {"type": "string", "minLength": 1},
+        "answer": {"type": "string", "minLength": 1},
+        "wrong": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 3, "maxItems": 3},
+        "category": {"enum": ["geography", "history", "science", "nature", "sport", "arts", "music", "screen", "food", "language", "general"]},
+        "difficulty": {"enum": ["easy", "medium", "hard"]},
+        "canadian": {"type": "boolean"},
+        "origin": {
+          "type": "object",
+          "required": ["kind", "credit"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {"enum": ["opentdb", "original"]},
+            "credit": {"type": ["string", "null"]}
+          }
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "required": ["url", "title"],
+            "additionalProperties": false,
+            "properties": {
+              "url": {"type": "string", "pattern": "^https://"},
+              "title": {"type": "string"}
+            }
+          }
+        }
+      }
+    }
+  }
+}
