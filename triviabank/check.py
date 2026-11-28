@@ -28,14 +28,18 @@ JUDGE_SCHEMA = {
 }
 
 
-def gather(rec, get=web.get_json, max_articles=4, max_wikidata=2):
+def gather(rec, get=web.get_json, max_articles=4, max_wikidata=1):
     """Return numbered sources: [{id, title, url, text}]."""
     wanted = wiki.terms(rec["question"], rec["answer"])
+    # The answer alone finds the wrong page ("Eight" finds "8"), so pair it with
+    # the question's key words. Take hits from both searches in turn.
+    key = [w for w in bank.normalize(rec["question"]).split() if w in wanted][:6]
+    hits = [wiki.search(f'{rec["answer"]} {" ".join(key)}', 3, get=get),
+            wiki.search(rec["question"], 3, get=get)]
     titles = []
-    for query, limit in ((rec["answer"], 2), (rec["question"], 3)):
-        for t in wiki.search(query, limit, get=get):
-            if t not in titles:
-                titles.append(t)
+    for pair in zip(*hits, strict=False):
+        titles += [t for t in pair if t not in titles]
+    titles += [t for h in hits for t in h if t not in titles]
     sources, qids = [], []
     for t in titles:
         if len(sources) >= max_articles:

@@ -35,7 +35,7 @@ def article(title, get=web.get_json):
                                "explaintext": 1, "redirects": 1, "titles": title,
                                "format": "json", "formatversion": 2})
     page = data["query"]["pages"][0]
-    if page.get("missing"):
+    if page.get("missing") or "disambiguation" in page.get("pageprops", {}):
         return None
     name = page["title"]
     return {"title": name,
