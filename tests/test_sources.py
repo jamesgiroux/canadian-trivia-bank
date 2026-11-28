@@ -29,6 +29,19 @@ class SourceTest(unittest.TestCase):
             self.assertIn("en.wiktionary.org/wiki/", s["url"])
             self.assertEqual((s["text"], s["group"]), ("A small cat.", s["url"]))
 
+    def test_wiktionary_tries_a_small_first_letter_and_the_quoted_word(self):
+        calls = []
+
+        def get(url, params):
+            calls.append(params["titles"])
+            missing = {"missing": True} if params["titles"] == "french" else {"extract": "A word."}
+            return {"query": {"pages": [{"title": params["titles"], **missing}]}}
+
+        r = {**REC, "category": "english", "question": "Before it was a hint, what was a “clue”?",
+             "answer": "Asterisk", "wrong": ["French", "two words", "other words"]}
+        check.gather(r, fake_chat({"titles": []}), get)
+        self.assertEqual(calls, ["asterisk", "clue", "french", "French"])
+
     def test_wikiquote_reads_the_answer_and_the_suggested_titles(self):
         calls = []
 

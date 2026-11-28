@@ -375,9 +375,12 @@ def gather(rec, chat, get=web.get_json, max_articles=5):
     sources += [wiki.wikidata(p["qid"], wanted, get=get) for p in pages[:2] if p["qid"]]
     cat = bank.category_info(rec["category"])
     if cat.get("extra") == "wiktionary":
-        words = [rec["answer"], *(w for w in rec["wrong"] if len(w.split()) == 1)]
-        for word in dict.fromkeys(words):
-            page = wiki.article(word.translate(QUOTES), get=get, api=wiki.WIKTIONARY_API)
+        words = [rec["answer"], *re.findall(r"“([^”\s]+)”", rec["question"]),
+                 *(w for w in rec["wrong"] if len(w.split()) == 1)]
+        for word in dict.fromkeys(w.translate(QUOTES) for w in words):
+            # Wiktionary titles are case-sensitive: the word page is "asterisk", not "Asterisk".
+            page = (wiki.article(word[:1].lower() + word[1:], get=get, api=wiki.WIKTIONARY_API)
+                    or word[:1].isupper() and wiki.article(word, get=get, api=wiki.WIKTIONARY_API))
             if page:
                 sources.append({**page, "text": wiki.passages(page["text"], wanted, min_length=0)})
     if cat.get("extra") == "wikiquote":

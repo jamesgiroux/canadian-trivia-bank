@@ -6,7 +6,8 @@ Use this brief to write new questions for the Canadian trivia bank. The writer c
 
 1. Choose a category from `categories.json` and follow its brief. The question must be mainly about the category, not only something related to it.
 2. Choose one well-known Wikipedia article and one interesting fact from it. Choose a fact that at least one other Wikipedia article, the Wikidata record, or the category's extra source (`extra`) is also likely to state. Two sources must agree before a question can pass.
-3. Write the question about that fact, with the answer and three wrong options.
+3. Check that no question in `data/batches/`, `data/samples/` or `bank/questions.json` uses the same fact. If several writers work at once, give each one different categories.
+4. Write the question about that fact, with the answer and three wrong options.
 
 ## Rules
 
@@ -41,7 +42,7 @@ Write a JSON list. Each item looks like this:
 ```
 
 - `decade` is one of the category's `decades`. If it has none, use `null`.
-- `titles` holds 1 to 3 exact English Wikipedia titles that are likely to state the fact. Put the main one first. These tell the checker where to look. They do not prove the fact.
+- `titles` holds 1 to 3 exact English Wikipedia titles that are likely to state the fact. Put the main one first. For an English word question, put the word itself in quotation marks or make it the answer, so the checker can find its Wiktionary page. These titles tell the checker where to look. They do not prove the fact.
 - If the category has `needs_page`, add `topic` with the exact title of the listed topic.
 
 Then add the candidates to a batch and check them:

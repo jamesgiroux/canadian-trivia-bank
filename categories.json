@@ -147,13 +147,15 @@
   "id": "famous-quotes",
   "name": "Famous quotes",
   "core": true,
-  "brief": "Short, well-known lines from speeches, books, plays, scientists, athletes and leaders, with Canadians often. Ask who said or wrote the line, or where it comes from. Use only a line with a clear source, never one that is often credited to the wrong person. Keep each line to 12 words or fewer."
+  "brief": "Short, well-known lines from speeches, books, plays, scientists, athletes and leaders, with Canadians often. Ask who said or wrote the line, or where it comes from. Use only a line with a clear source, never one that is often credited to the wrong person. Keep each line to 12 words or fewer.",
+  "extra": "wikiquote"
  },
  {
   "id": "movie-quotes",
   "name": "Movie quotes",
   "core": true,
-  "brief": "Short, famous lines from films that are suitable for a family. Ask which film or character the line comes from. At least half are from films since 2000 that teens know, such as animated, superhero and fantasy films. The others are classics that parents and teens both know. The line does not name the film or character, and it is 12 words or fewer. Check the exact words."
+  "brief": "Short, famous lines from films that are suitable for a family. Ask which film or character the line comes from. At least half are from films since 2000 that teens know, such as animated, superhero and fantasy films. The others are classics that parents and teens both know. The line does not name the film or character, and it is 12 words or fewer. Check the exact words.",
+  "extra": "wikiquote"
  },
  {
   "id": "song-lyrics",

@@ -105,13 +105,13 @@ Some questions are adapted from [Open Trivia DB](https://opentdb.com), which is 
 
 The tool in [`triviabank/`](triviabank) builds the bank. It uses Python 3.11 or newer on macOS or Linux, and no other packages. All AI work runs on your own computer with [Ollama](https://ollama.com) and the `gpt-oss:20b` model, so a run costs nothing. It needs no account or key.
 
-1. **Draft.** The tool gets a question from Open Trivia DB, or writes a new one.
+1. **Draft.** The tool gets a question from Open Trivia DB, or writes a new one. You can also import questions that another writer, such as a person or a bigger AI model, wrote from the [candidate brief](docs/candidate-brief.md). The writer never checks its own questions.
    - The model keeps an Open Trivia DB question, rewrites it, or drops it. It changes US spelling and units to Canadian spelling and metric units. It drops niche facts, facts that go out of date, and most facts that only people in the United States know.
    - For a new question, the model picks a well-known topic. The tool gets the Wikipedia article, and the model writes a question from its text, in its own words.
 2. **Check.** The checks run in this order:
    - **Wording.** The model sees only the question and its options, like a player. A question that is not clear is dropped.
    - **Sources.** The model suggests articles to read, and the tool also searches Wikipedia. It reads up to five articles and up to two Wikidata records. The model reads each source on its own, and does not know which option is marked correct. It picks the option that the source states and copies the exact sentence. The tool confirms that the sentence is in the source. It also confirms that the sentence, or the title of the page, names the option. A second model call checks that the sentence proves the answer. If only one source agrees, the tool searches once more.
-   - **Last check.** If at least two sources agree, the model checks several things. Each wrong option is wrong. Every detail in the question is true. The fact is still current. The question fits its category, suits a family with teens, and is not about a private person. The model also sets `canadian`.
+   - **Last check.** If at least two sources agree, the model checks several things. Each wrong option is wrong. Every detail in the question is true. The fact is still current, and nobody could fairly argue for another answer. The wrong options are believable and of the same kind. The question is about its category, is fun, suits a family with teens, and is not about a private person. The model also sets `canadian` and the difficulty. At most 1 in 10 passed questions can ask for a date.
 3. **Decide.** A question passes only when every check passes and no source disagrees. If everything else passes but a source disagrees, the question goes on the review list, [`review.md`](review.md). Any other question is dropped.
 
    The check cannot find a mistake that two sources share.
@@ -141,6 +141,13 @@ python3 -m triviabank run 002
 ```
 
 A batch is 60 passed questions. `--size` sets another number for a new batch. A category stops after 20 tries. General knowledge then fills the gaps, with up to 10 tries for each gap. If a run stops, run the same command again, and it carries on. It stops by itself after repeated errors, for example when Ollama is off.
+
+Import questions from the candidate brief as drafts, then check them:
+
+```sh
+python3 -m triviabank import 002 candidates.json
+python3 -m triviabank check 002
+```
 
 Write the bank, the review list and the reports:
 

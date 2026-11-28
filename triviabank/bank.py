@@ -197,7 +197,7 @@ def validate(rec, published=False):
         problems.append("text holds an em dash")
     if not str(rec.get("question")).rstrip().endswith("?"):
         problems.append("question does not end with a question mark")
-    if BANNED.search(str(rec.get("question"))):
+    if BANNED.search(re.sub(r"“[^”]*”", "", str(rec.get("question")))):  # a quoted title can say "not"
         problems.append("question uses a banned pattern (NOT, all/none of the above, of the following)")
     sources = rec.get("sources")
     if not isinstance(sources, list) or len(sources) > 2 or not all(

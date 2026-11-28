@@ -103,6 +103,7 @@ class ValidateTest(unittest.TestCase):
         for q in ("Which of these is NOT a province?", "Which city is not in Ontario?",
                   "Which of the following is a lake?", "Pick one: all of the above?"):
             self.assertIn("banned", " ".join(bank.validate(rec(question=q))), q)
+        self.assertEqual(bank.validate(rec(question="Which film has the “One does not simply” line?")), [])
         self.assertEqual(bank.validate(rec(question="Which bird is nothing like a crow?")), [])
         self.assertIn("question mark", " ".join(bank.validate(rec(question="Ben Shapiro is not on NPR."))))
 
