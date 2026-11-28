@@ -1,0 +1,375 @@
+[
+ {
+  "id": "canadian-pop-culture",
+  "name": "Canadian pop culture",
+  "core": true,
+  "brief": "Canadian television, film, actors, comedians, books, brands and moments that Canadians know."
+ },
+ {
+  "id": "decades",
+  "name": "Decades: the 80s, 90s, 00s, 10s and 20s",
+  "core": true,
+  "brief": "Events, films, shows, songs, toys, inventions and fashion from one decade. The question names the year or the decade.",
+  "decades": [
+   "80s",
+   "90s",
+   "00s",
+   "10s",
+   "20s"
+  ]
+ },
+ {
+  "id": "canadian-history",
+  "name": "Canadian history",
+  "core": true,
+  "brief": "People, places, events, laws and firsts in the history of Canada."
+ },
+ {
+  "id": "world-history",
+  "name": "World history",
+  "core": true,
+  "brief": "Famous people, events, empires and discoveries outside Canada.",
+  "opentdb": [
+   23
+  ]
+ },
+ {
+  "id": "canadian-geography",
+  "name": "Geography of Canada",
+  "core": true,
+  "brief": "Provinces, territories, cities, lakes, rivers, mountains, parks and islands in Canada."
+ },
+ {
+  "id": "world-geography",
+  "name": "World geography",
+  "core": true,
+  "brief": "Countries, capitals, rivers, mountains, seas, deserts and flags around the world.",
+  "opentdb": [
+   22
+  ]
+ },
+ {
+  "id": "american-pop-culture",
+  "name": "American pop culture",
+  "core": true,
+  "brief": "American films, television, music, characters and stars that are famous in Canada too.",
+  "opentdb": [
+   11,
+   14
+  ]
+ },
+ {
+  "id": "internet-memes",
+  "name": "Internet and internet memes",
+  "core": true,
+  "brief": "How the internet works, famous websites, emoji, internet words and the history of well-known memes. Put a date in the question, or ask about a settled fact, such as who made something or the year it spread. Never ask what is newest, biggest or most popular. Keep it suitable for a family with teens. Never ask about a private person, such as someone known only from a meme or viral video, or about a child."
+ },
+ {
+  "id": "tiktok",
+  "name": "TikTok trends",
+  "core": true,
+  "brief": "TikTok as a company and app, and the songs, dances and challenges that it made famous. Never a dangerous challenge. Put a date in the question, or ask about a settled fact, such as who made something or the year it spread. Never ask what is newest, biggest or most popular. Keep it suitable for a family with teens. Never ask about a private person, such as someone known only from a meme or viral video, or about a child."
+ },
+ {
+  "id": "youtube",
+  "name": "YouTube trends",
+  "core": true,
+  "brief": "YouTube as a company and site, its first videos and records on a set date, and channels run by public figures. Put a date in the question, or ask about a settled fact, such as who made something or the year it spread. Never ask what is newest, biggest or most popular. Keep it suitable for a family with teens. Never ask about a private person, such as someone known only from a meme or viral video, or about a child."
+ },
+ {
+  "id": "canadian-music",
+  "name": "Canadian music",
+  "core": true,
+  "brief": "Canadian singers, bands, songs, albums, instruments and music awards."
+ },
+ {
+  "id": "art",
+  "name": "Art and art history",
+  "core": true,
+  "brief": "Famous paintings, sculptures, artists, styles and museums, in Canada and around the world.",
+  "opentdb": [
+   25
+  ]
+ },
+ {
+  "id": "k-pop",
+  "name": "K-pop",
+  "core": true,
+  "brief": "K-pop groups, members, songs, albums and companies. Ask about music and careers, never about private lives. Put a date on anything that can change."
+ },
+ {
+  "id": "australia",
+  "name": "Australia",
+  "core": true,
+  "brief": "Places, animals, history, food, sport, people and culture of Australia."
+ },
+ {
+  "id": "europe",
+  "name": "Europe",
+  "core": true,
+  "brief": "Places, history, food, people, landmarks and culture of countries in Europe."
+ },
+ {
+  "id": "general",
+  "name": "General knowledge",
+  "core": true,
+  "brief": "Any widely known fact that a family with teens can enjoy.",
+  "opentdb": [
+   9
+  ]
+ },
+ {
+  "id": "science",
+  "name": "Science",
+  "core": true,
+  "brief": "Physics, chemistry, biology, the Earth, mathematics, computers and famous scientists.",
+  "opentdb": [
+   17,
+   18,
+   19
+  ]
+ },
+ {
+  "id": "english",
+  "name": "English, grammar and spelling",
+  "core": true,
+  "brief": "Canadian spelling, parts of speech, punctuation, plurals, homophones, word meanings and word origins. Use Canadian spelling as the correct one.",
+  "extra": "wiktionary"
+ },
+ {
+  "id": "bible",
+  "name": "Bible trivia",
+  "core": true,
+  "brief": "People, places, events, books and well-known stories in the Bible. Ask what happens, in a neutral way. If the exact wording matters, name the World English Bible in the question.",
+  "extra": "bible"
+ },
+ {
+  "id": "hockey",
+  "name": "Hockey",
+  "core": false,
+  "brief": "NHL, PWHL, Olympic and world championship hockey: players, teams, trophies, rules and history. Use finished seasons, not current records."
+ },
+ {
+  "id": "sports",
+  "name": "Sports",
+  "core": false,
+  "brief": "Rules, equipment, events, teams and athletes in sports other than hockey. Use finished events, not current records.",
+  "opentdb": [
+   21
+  ]
+ },
+ {
+  "id": "olympics",
+  "name": "Olympics and Paralympics",
+  "core": false,
+  "brief": "Host cities, sports, symbols, medal winners and firsts at finished Games. Include Canadian athletes often."
+ },
+ {
+  "id": "food",
+  "name": "Food and drink",
+  "core": false,
+  "brief": "Dishes, ingredients, fruit, vegetables, spices and where foods come from. No alcohol."
+ },
+ {
+  "id": "animals",
+  "name": "Animals",
+  "core": false,
+  "brief": "Mammals, birds, fish, reptiles and insects: their groups, young, homes and habits.",
+  "opentdb": [
+   27
+  ]
+ },
+ {
+  "id": "nature",
+  "name": "Nature, weather and the environment",
+  "core": false,
+  "brief": "Trees, plants, weather, oceans, volcanoes, seasons and national parks."
+ },
+ {
+  "id": "film",
+  "name": "Films",
+  "core": false,
+  "brief": "Films that are suitable for a family: characters, directors, actors, stories and awards.",
+  "opentdb": [
+   11
+  ]
+ },
+ {
+  "id": "television",
+  "name": "Television",
+  "core": false,
+  "brief": "Shows that are suitable for a family: characters, actors, settings and creators.",
+  "opentdb": [
+   14,
+   32
+  ]
+ },
+ {
+  "id": "books",
+  "name": "Books",
+  "core": false,
+  "brief": "Well-known books, authors and characters, with novels for teens and Canadian authors.",
+  "opentdb": [
+   10
+  ]
+ },
+ {
+  "id": "video-games",
+  "name": "Video games",
+  "core": false,
+  "brief": "Famous games, characters, studios and consoles that are suitable for teens. No small details.",
+  "opentdb": [
+   15
+  ]
+ },
+ {
+  "id": "board-games",
+  "name": "Board games and toys",
+  "core": false,
+  "brief": "Famous board games, card games, puzzles and toys: rules, pieces and inventors.",
+  "opentdb": [
+   16
+  ]
+ },
+ {
+  "id": "space",
+  "name": "Space",
+  "core": false,
+  "brief": "Planets, moons, stars, missions and astronauts, with Canadian astronauts and space technology."
+ },
+ {
+  "id": "inventions",
+  "name": "Inventions",
+  "core": false,
+  "brief": "Who invented something, when and where. Include Canadian inventions.",
+  "opentdb": [
+   30
+  ]
+ },
+ {
+  "id": "mythology",
+  "name": "Mythology",
+  "core": false,
+  "brief": "Gods, heroes, creatures and stories of ancient Greece, Rome, Egypt and the Norse. Never a living religion.",
+  "opentdb": [
+   20
+  ]
+ },
+ {
+  "id": "languages",
+  "name": "Languages",
+  "core": false,
+  "brief": "Languages of the world, with French: alphabets, greetings, loan words, language families and where languages are spoken.",
+  "extra": "wiktionary"
+ },
+ {
+  "id": "holidays",
+  "name": "Holidays and celebrations",
+  "core": false,
+  "brief": "Holidays and festivals in Canada and around the world: dates, history, foods and customs. Be respectful."
+ },
+ {
+  "id": "indigenous-peoples",
+  "name": "Indigenous peoples and cultures in Canada",
+  "core": false,
+  "brief": "First Nations, Inuit and Métis homelands, languages, artists, leaders, athletes, inventions and achievements. Use the names that peoples use for themselves. Say which nation or people a fact is about. Write about living cultures in the present tense. Never use stereotypes, sacred or ceremonial knowledge, or trauma as trivia.",
+  "needs_page": true,
+  "topics": [
+   {
+    "title": "Inuit Nunangat",
+    "pages": [
+     "https://www.itk.ca/about-canadian-inuit/",
+     "https://indigenouspeoplesatlasofcanada.ca/section/inuit/"
+    ]
+   },
+   {
+    "title": "Inuit",
+    "pages": [
+     "https://www.itk.ca/about-canadian-inuit/",
+     "https://indigenouspeoplesatlasofcanada.ca/section/inuit/"
+    ]
+   },
+   {
+    "title": "Inuit Tapiriit Kanatami",
+    "pages": [
+     "https://www.itk.ca/about-canadian-inuit/",
+     "https://indigenouspeoplesatlasofcanada.ca/section/inuit/"
+    ]
+   },
+   {
+    "title": "Bill Reid",
+    "pages": [
+     "https://www.billreidgallery.ca/pages/about-bill-reid"
+    ]
+   },
+   {
+    "title": "Métis",
+    "pages": [
+     "https://www.metisnation.ca/about/about-us",
+     "https://indigenouspeoplesatlasofcanada.ca/section/metis/"
+    ]
+   },
+   {
+    "title": "Assembly of First Nations",
+    "pages": [
+     "https://www.afn.ca/about-us/",
+     "https://indigenouspeoplesatlasofcanada.ca/section/first-nations/"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "world-music",
+  "name": "Music from around the world",
+  "core": false,
+  "brief": "Famous songs, artists, composers, instruments and music words. Not Canadian music or K-pop, which have their own categories.",
+  "opentdb": [
+   12
+  ]
+ },
+ {
+  "id": "human-body",
+  "name": "The human body",
+  "core": false,
+  "brief": "Bones, muscles, organs, senses, blood and how the body works. Nothing sexual and no medical advice."
+ },
+ {
+  "id": "dinosaurs",
+  "name": "Dinosaurs and fossils",
+  "core": false,
+  "brief": "Dinosaurs, other extinct animals, fossils and the people who study them, with finds in Alberta."
+ },
+ {
+  "id": "landmarks",
+  "name": "Landmarks and buildings",
+  "core": false,
+  "brief": "Famous buildings, bridges, towers, monuments and wonders, in Canada and around the world."
+ },
+ {
+  "id": "transport",
+  "name": "Cars, trains, planes and ships",
+  "core": false,
+  "brief": "Vehicles, carmakers, railways, aircraft, ships and travel firsts, with Canadian ones.",
+  "opentdb": [
+   28
+  ]
+ },
+ {
+  "id": "comics",
+  "name": "Comics and superheroes",
+  "core": false,
+  "brief": "Comic books, superheroes, villains, cartoonists and their creators.",
+  "opentdb": [
+   29
+  ]
+ },
+ {
+  "id": "maths-puzzles",
+  "name": "Numbers and measures",
+  "core": false,
+  "brief": "Shapes, number words, Roman numerals, metric units, money and famous mathematicians. The answer comes from a source, not from a calculation.",
+  "opentdb": [
+   19
+  ]
+ }
+]
