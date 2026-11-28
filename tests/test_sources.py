@@ -29,6 +29,27 @@ class SourceTest(unittest.TestCase):
             self.assertIn("en.wiktionary.org/wiki/", s["url"])
             self.assertEqual((s["text"], s["group"]), ("A small cat.", s["url"]))
 
+    def test_wikiquote_reads_the_answer_and_the_suggested_titles(self):
+        calls = []
+
+        def get(url, params):
+            if params.get("generator") == "search":
+                return {"query": {"pages": []}}
+            calls.append((url, params["titles"]))
+            if "wikipedia" in url or params["titles"] == "Missing":
+                return {"query": {"pages": [{"title": params["titles"], "missing": True}]}}
+            return {"query": {"pages": [{"title": params["titles"], "extract": "Buzz: To infinity and beyond!"}]}}
+
+        quotes = {"id": "quotes", "name": "Quotes", "brief": "Film lines.", "core": True, "extra": "wikiquote"}
+        r = {**REC, "category": "quotes", "answer": "Buzz Lightyear"}
+        with mock.patch.object(bank, "category_info", return_value=quotes):
+            found = check.gather(r, fake_chat({"titles": ["Toy Story", "Missing"]}), get)
+        self.assertEqual([t for url, t in calls if url == wiki.WIKIQUOTE_API],
+                         ["Buzz Lightyear", "Toy Story", "Missing"])
+        self.assertEqual([s["url"] for s in found], ["https://en.wikiquote.org/wiki/Buzz_Lightyear",
+                                                     "https://en.wikiquote.org/wiki/Toy_Story"])
+        self.assertIn("To infinity", found[0]["text"])
+
     def test_bible_references_skip_missing_and_share_a_group(self):
         def get(url, params):
             self.assertEqual(params, {"translation": "web"})

@@ -58,7 +58,7 @@ def categories(path=None):
                 values = row[field]
                 if not isinstance(values, list) or not values or not all(map(valid, values)) or len(set(values)) != len(values):
                     raise ValueError(f"category {cid}: invalid {field}")
-        if "extra" in row and row["extra"] not in ("wiktionary", "bible"):
+        if "extra" in row and row["extra"] not in ("wiktionary", "wikiquote", "bible"):
             raise ValueError(f"category {cid}: invalid extra")
         if "topics" in row:
             topics = row["topics"]

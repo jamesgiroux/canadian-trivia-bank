@@ -124,7 +124,7 @@ def get_json(url, params=None, cache=True, retries=RETRIES):
     host = urllib.parse.urlsplit(url).hostname
     if not host:
         raise ValueError("request URL needs a host")
-    if host.endswith((".wikipedia.org", ".wikidata.org", ".wiktionary.org")):
+    if host.endswith((".wikipedia.org", ".wikidata.org", ".wiktionary.org", ".wikiquote.org")):
         url += ("&" if "?" in url else "?") + "maxlag=5"
     for attempt in range(1, retries + 1):
         try:

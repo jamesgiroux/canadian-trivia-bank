@@ -9,6 +9,7 @@ from . import bank, web
 WIKIPEDIA_API = "https://en.wikipedia.org/w/api.php"
 WIKIDATA_API = "https://www.wikidata.org/w/api.php"
 WIKTIONARY_API = "https://en.wiktionary.org/w/api.php"
+WIKIQUOTE_API = "https://en.wikiquote.org/w/api.php"
 STOPWORDS = set("""a an the of in on at to for by with from and or is are was were be
 been which what who whom whose where when how why this that these those it its as
 into than then there their they them his her he she you your our we i do does did

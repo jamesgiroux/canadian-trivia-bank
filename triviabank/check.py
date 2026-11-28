@@ -213,7 +213,8 @@ def read_source(rec, source, chat):
                                        ensure_ascii=False)
                + f"\n\nText: {source['title']}\n{source['text']}", schema, temperature=0)
     line = "listed_url" in source or source["url"].startswith(
-        ("https://www.wikidata.org/wiki/", "https://en.wiktionary.org/wiki/"))
+        ("https://www.wikidata.org/wiki/", "https://en.wiktionary.org/wiki/",
+         "https://en.wikiquote.org/wiki/"))
     quote = matched_quote(source["text"], out["quote"], whole_line=line)
     link = {k: source[k] for k in ("url", "title", "listed_url") if k in source}
     choices = {o.translate(QUOTES): o for o in options}
@@ -377,6 +378,12 @@ def gather(rec, chat, get=web.get_json, max_articles=5):
         words = [rec["answer"], *(w for w in rec["wrong"] if len(w.split()) == 1)]
         for word in dict.fromkeys(words):
             page = wiki.article(word.translate(QUOTES), get=get, api=wiki.WIKTIONARY_API)
+            if page:
+                sources.append({**page, "text": wiki.passages(page["text"], wanted, min_length=0)})
+    if cat.get("extra") == "wikiquote":
+        # The answer can be the speaker or the work. The titles usually name the other one.
+        for title in dict.fromkeys([rec["answer"], *titles]):
+            page = wiki.article(title.translate(QUOTES), get=get, api=wiki.WIKIQUOTE_API)
             if page:
                 sources.append({**page, "text": wiki.passages(page["text"], wanted, min_length=0)})
     if cat.get("extra") == "bible":

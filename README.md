@@ -120,6 +120,7 @@ The tool in [`triviabank/`](triviabank) builds the bank. It uses Python 3.11 or 
 Some categories have extra sources:
 
 - **English and languages:** Wiktionary.
+- **Famous quotes and movie quotes:** Wikiquote.
 - **Bible trivia:** the World English Bible (public domain), from bible-api.com. All of its verses together count as one source, so another kind of source must agree.
 - **Indigenous peoples and cultures:** a page that `categories.json` lists for the topic must agree. Most of these pages are from Indigenous organizations.
 

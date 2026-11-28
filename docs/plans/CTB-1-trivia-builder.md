@@ -8,7 +8,7 @@
 
 Decisions from James, 28 Nov 2026:
 
-- Wikipedia and Wikidata are the main sources. Wiktionary and a public-domain Bible text are allowed where those are weak. No keys, no accounts, no change to Ollama.
+- Wikipedia and Wikidata are the main sources. Wiktionary, Wikiquote (for quotes) and a public-domain Bible text are allowed where those are weak. No keys, no accounts, no change to Ollama.
 - A question passes only when two sources agree. A question that fails a check is dropped. The review list holds only questions where a person's judgement would settle it, at most about 20 per 1,000.
 - A batch is 60 passed questions. Each core category gets at least 2. The added categories rotate through the other places. General knowledge fills gaps. A category that has too few passing facts is reported, and the rule stays the same.
 - Categories are data. A new one needs no code change.
@@ -26,7 +26,7 @@ Decisions from James, 28 Nov 2026:
 | `brief` | What the questions are about. It goes into the model's prompts. |
 | `opentdb` | Optional. Open Trivia DB category ids to take questions from. |
 | `decades` | Optional. The decades to rotate through. |
-| `extra` | Optional. `wiktionary` or `bible`: one more kind of source. |
+| `extra` | Optional. `wiktionary`, `wikiquote` or `bible`: one more kind of source. |
 | `topics` | Optional. Chosen Wikipedia titles to use first, each with `pages`: links to trusted pages on that topic. |
 | `needs_page` | Optional. When `true`, use only the chosen `topics`. A question passes only when one of its topic's `pages` agrees. |
 
@@ -82,6 +82,7 @@ Evidence: the GitHub Actions run.
 ### U7. More sources
 
 - `wiktionary`: the check reads the Wiktionary page of the answer, and of each wrong option if it is one word. It uses the TextExtracts API, like Wikipedia. Keep short lines: a definition is often under 40 characters. Each page is one source.
+- `wikiquote`: the check reads the Wikiquote pages of the answer and of the suggested titles. Each page is one source.
 - `bible`: the check asks the model for 1 to 3 verse references, such as `Genesis 6:14-16`. It reads them from `https://bible-api.com/<reference>?translation=web` (World English Bible, public domain). It saves that link, and the title is the reference plus "(World English Bible)". All Bible links together count as one source, also in published-record validation. Skip a reference that is not found. Wait at least 2.5 seconds between calls to that site.
 - Topic `pages`: fetch the HTML, take its visible text with `html.parser`, and cache it. Obey each site's `robots.txt` with `urllib.robotparser`, also cached. If `robots.txt` cannot be read, skip the page, except when the site answers 404 for it. Each page is one source. `generate` also gets the text of the topic's pages.
 - Evidence: red-first unit tests with fake replies.
