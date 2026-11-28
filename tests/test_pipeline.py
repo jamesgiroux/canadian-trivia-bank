@@ -52,13 +52,34 @@ class DraftTest(unittest.TestCase):
         self.assertEqual(r["status"], "dropped")
         self.assertIn("invalid", r["note"])
 
-    def test_generate_marks_original_canadian_questions(self):
+    def test_generate_writes_from_wikipedia_articles(self):
         q = {"question": "What is Canada's national winter sport?", "answer": "Ice hockey",
              "wrong": ["Curling", "Skiing", "Lacrosse"], "category": "food",
              "difficulty": "easy", "canadian": False}
-        [r] = draft.generate("sport", 1, [], fake_chat({"questions": [q, q]}))
+        prompts = []
+
+        def chat(system, user, schema, **kw):
+            prompts.append(user)
+            if "topics" in schema["properties"]:
+                return {"topics": ["Hockey", "Used", "Stub"]}
+            return {"questions": [q, q, q]}
+
+        def get(url, params):
+            if params.get("list") == "search":
+                return {"query": {"search": [{"title": params["srsearch"]}]}}
+            text = "Ice hockey is the national winter sport of Canada. " * (5 if params["titles"] == "Stub" else 50)
+            return {"query": {"pages": [{"title": params["titles"], "extract": text}]}}
+
+        used = {"https://en.wikipedia.org/wiki/Used"}
+        recs = draft.generate("sport", 5, used, chat, get=get)
+        self.assertEqual(len(recs), 2)  # two per article; Used is skipped, Stub is too short
+        r = recs[0]
         self.assertEqual((r["category"], r["canadian"], r["origin"]["kind"]), ("sport", True, "original"))
         self.assertIsNone(r["origin"]["credit"])
+        self.assertEqual(r["note"], "generated from https://en.wikipedia.org/wiki/Hockey")
+        self.assertIn("Used", prompts[0])
+        self.assertIn("national winter sport", prompts[1])
+        self.assertIn("https://en.wikipedia.org/wiki/Hockey", used)
 
 
 class WikidataValueTest(unittest.TestCase):

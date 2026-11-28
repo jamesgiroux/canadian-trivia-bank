@@ -2,7 +2,7 @@
 
 import json
 
-from . import bank
+from . import bank, web, wiki
 
 STYLE = """The questions are for a Canadian family pub quiz. Players are 13 or older, \
 so pitch them at teens and adults. One person reads each question out loud, then \
@@ -70,13 +70,21 @@ Examples:
 Give a short reason. Always fill every field; for drop, copy the original."""
 
 
+TOPICS_SYSTEM = """You suggest English Wikipedia article titles about Canada for a \
+family quiz. Pick well-known subjects that teens and adults in Canada have heard of: \
+places, people, events, animals, plants, foods, inventions, teams, books, films and \
+songs. Give exact article titles."""
+
+TOPICS_SCHEMA = {"type": "object", "required": ["topics"],
+                 "properties": {"topics": {"type": "array", "items": {"type": "string"}}}}
+
 GENERATE_SYSTEM = STYLE + """
 
-Write new questions about Canada: its places, history, people, nature, science, \
-sport, arts, food and language. Use only facts you are sure of and that a Wikipedia \
-article states plainly. Write your own wording. Do not copy questions from quiz \
-sites, books or games. Mix the difficulty: about a third easy, a third medium and a \
-third hard. Set canadian to true."""
+You get the text of one Wikipedia article. Write questions about Canada whose answer \
+the text states plainly. Use only facts from the text, not from memory. Write your \
+own wording, do not copy sentences. Pick facts a Canadian family would find \
+interesting, not minor details. Make sure the text does not show any wrong option to \
+be correct. Mix the difficulty. Set canadian to true."""
 
 
 def refine(item, category, chat):
@@ -92,18 +100,33 @@ def refine(item, category, chat):
     return _record(out, "opentdb", f"refine {out.get('action')}: {out.get('reason', '')}")
 
 
-def generate(category, count, existing, chat):
-    """Write up to `count` new Canadian questions in one category."""
-    user = (f"Category: {category}. Write {count} questions.\n"
-            "Do not repeat any of these existing questions:\n"
-            + "\n".join("- " + q for q in existing[-60:]))
-    out = chat(GENERATE_SYSTEM, user, GENERATE_SCHEMA, temperature=0.7)
+def generate(category, count, used_urls, chat, get=web.get_json, per_article=2):
+    """Write up to `count` new Canadian questions in one category.
+
+    The model picks well-known topics, then writes each question from the text of
+    one Wikipedia article, so the facts come from the article and not from memory.
+    `used_urls` holds articles already used; new ones are added to it.
+    """
+    used = ", ".join(sorted(wiki.title_of(u) for u in used_urls)[-80:]) or "none"
+    topics = chat(TOPICS_SYSTEM, f"Category: {category}. Suggest {count} titles. "
+                  f"Do not suggest these, they are used already: {used}",
+                  TOPICS_SCHEMA, temperature=0.8)["topics"]
     recs = []
-    for q in out.get("questions", [])[:count]:
-        q["category"] = category
-        q["canadian"] = True
-        recs.append(_record(q, "original", "generated"))
-    return recs
+    for topic in topics:
+        if len(recs) >= count:
+            break
+        hits = wiki.search(topic, 1, get=get)
+        art = wiki.article(hits[0], get=get) if hits else None
+        if not art or art["url"] in used_urls or len(art["text"]) < 1500:
+            continue
+        used_urls.add(art["url"])
+        out = chat(GENERATE_SYSTEM, f"Category: {category}. Write {per_article} questions.\n"
+                   f"Article: {art['title']}\n\n{art['text'][:6000]}",
+                   GENERATE_SCHEMA, temperature=0.5)
+        for q in out.get("questions", [])[:per_article]:
+            recs.append(_record({**q, "category": category, "canadian": True}, "original",
+                                "generated from " + art["url"]))
+    return recs[:count]
 
 
 def _record(q, origin, note):

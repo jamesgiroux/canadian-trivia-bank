@@ -19,6 +19,10 @@ def terms(*texts):
     return {w for w in words if w not in STOPWORDS and len(w) > 1}
 
 
+def title_of(url):
+    return urllib.parse.unquote(url.rsplit("/", 1)[-1]).replace("_", " ")
+
+
 def search(query, limit=3, get=web.get_json):
     data = get(WIKIPEDIA_API, {"action": "query", "list": "search", "srsearch": query,
                                "srlimit": limit, "format": "json", "formatversion": 2})

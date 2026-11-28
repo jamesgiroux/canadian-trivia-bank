@@ -44,11 +44,13 @@ def cmd_batch(args):
     new_cats = args.new_categories.split(",") if args.new else []
     if new_cats:
         per = math.ceil(args.new / len(new_cats))
+        used = {r["note"].split("generated from ")[1].split(" ")[0]
+                for r in records + [r for _, r in bank.all_records()]
+                if "generated from https://" in r.get("note", "")}
         for cat in new_cats:
             log(f"New Canadian questions: {cat}")
-            existing = [r["question"] for _, r in bank.all_records() if r["category"] == cat]
             try:
-                for rec in draft.generate(cat, per, existing, llm.chat):
+                for rec in draft.generate(cat, per, used, llm.chat):
                     add(rec)
             except Exception as e:
                 log(f"  error: {e}")
