@@ -47,6 +47,24 @@ class BatchTest(unittest.TestCase):
     def run_batch(self, size):
         cli.main(["run", "one", "--size", str(size)])
 
+    def test_run_checks_only_one_date_in_ten_planned_places(self):
+        questions = [("When did the festival begin?", "Last spring"),
+                     ("In what year did the club form?", "Last year"),
+                     ("On what date was the park opened?", "Opening day"),
+                     ("In which month did the tour end?", "Last month"),
+                     ("What was the anniversary?", "July 1, 1867"),
+                     ("Which inscription gives the founding year?", "1867"),
+                     ("How old was the singer when she won?", "19"),
+                     ("How many seats were there?", "1999")]
+        bank.write_batch(self.path, [self.question(q, answer=a) for q, a in questions])
+        self.run_batch(10)
+        rows = bank.read_batch(self.path)
+        self.assertEqual([r["status"] for r in rows[:8]], ["passed", *(["dropped"] * 5), "passed", "passed"])
+        checked = [c.args[0]["question"] for c in self.checked.call_args_list]
+        for r in rows[1:6]:
+            self.assertIn("enough date questions", r["note"])
+            self.assertNotIn(r["question"], checked)
+
     def test_places_rotate_by_other_batches_and_fill_only_remaining_seats(self):
         bank.write_batch(self.path.parent / "old.jsonl", [
             self.question("Old?", "alpha", status="passed", checked_by="model", sources=TWO),

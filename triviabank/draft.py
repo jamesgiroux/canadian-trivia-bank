@@ -12,6 +12,10 @@ so pitch them at teens and adults. One person reads each question out loud, then
 each player picks one of four options on a phone.
 
 Rules for every question:
+- The question is mainly about its category, not only something related to it.
+- The fact is fun to know, guess or talk about. Avoid dates. Ask for one only when the date itself is surprising.
+- Nobody could fairly argue for another answer. Give a date or place if the answer needs one.
+- Each wrong option fits every limit in the question and would fool someone who does not know the answer. Never use a person who is not a public figure.
 - Suitable for a family with teens of 13 and up. Never ask about a private person,
   someone known only from a meme or a viral video, or any child.
 - Canadian spelling: colour, centre, metre, favourite, defence, travelled.

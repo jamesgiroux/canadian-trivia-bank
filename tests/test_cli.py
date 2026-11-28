@@ -9,6 +9,45 @@ from triviabank import __main__ as cli, bank, check as checker
 from tests.test_bank import rec, TWO
 
 
+class ImportTest(unittest.TestCase):
+    def setUp(self):
+        self.root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.enterContext(mock.patch.object(bank, "BATCH_DIR", self.root))
+        self.file = self.root / "candidates.json"
+        self.row = {**rec(), "fact": "Ottawa is the capital.", "titles": ["Ottawa", "Canada"]}
+
+    def load(self, rows):
+        self.file.write_text(json.dumps(rows))
+        with mock.patch("sys.stdout", new_callable=io.StringIO) as output:
+            cli.main(["import", "new", str(self.file)])
+        return output.getvalue()
+
+    def test_import_skips_duplicates_and_bad_rows_then_adds_a_draft(self):
+        old = rec("Already tried?", status="dropped")
+        bank.write_batch(self.root / "old.jsonl", [old])
+        output = self.load([{**self.row, "question": old["question"]}, None,
+                            {**self.row, "question": "Wrong options?", "wrong": "ABC"},
+                            {**self.row, "question": "Bad titles?", "titles": []},
+                            {**self.row, "question": "Bad fact?", "fact": " "},
+                            {**self.row, "question": "Bad difficulty?", "difficulty": "expert"},
+                            self.row, self.row])
+        for message in ("Already tried?: duplicate", "Invalid row 2", "Wrong options?: wrong",
+                        "Bad titles?: titles", "Bad fact?: fact", "Bad difficulty?: unknown difficulty",
+                        self.row["question"] + ": duplicate", "Added 1"):
+            self.assertIn(message, output)
+        draft, = bank.read_batch(self.root / "new.jsonl")
+        self.assertEqual((draft["status"], draft["origin"], draft["note"], draft["titles"]),
+                         ("draft", {"kind": "original", "credit": None},
+                          "candidate: Ottawa is the capital.", ["Ottawa", "Canada"]))
+
+    def test_import_requires_a_configured_topic_for_a_listed_page(self):
+        row = {**self.row, "category": "indigenous-peoples"}
+        output = self.load([row, {**row, "topic": "Unknown"}, {**row, "topic": "Bill Reid"}])
+        self.assertEqual(output.count("topic must name a listed topic"), 2)
+        draft, = bank.read_batch(self.root / "new.jsonl")
+        self.assertEqual(draft["topic"], "Bill Reid")
+
+
 class RunCheckTest(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
@@ -65,6 +104,22 @@ class RunCheckTest(unittest.TestCase):
         cli.run_check(self.path)
         self.assertIn("Seconds per passed question: n/a", self.log.call_args.args[0])
 
+    def test_check_date_limit_uses_passes_plus_remaining_drafts_up_to_sixty(self):
+        for total, limit in ((9, 0), (10, 1), (70, 6)):
+            with self.subTest(total=total):
+                rows = [rec(f"When was event {i}?", answer="July 1") for i in range(limit)]
+                for row in rows:
+                    row.update(status="passed", checked_by="model", sources=TWO)
+                rows += [rec("What is the anniversary?", answer="1 July 1867"),
+                         rec("How tall was the tower?", answer="1234")]
+                rows += [rec(f"How many seats in section {i}?", answer="1867") for i in range(total - len(rows))]
+                bank.write_batch(self.path, rows)
+                with mock.patch.object(checker, "check", side_effect=lambda r, chat: {**r, "status": "dropped"}) as check:
+                    cli.run_check(self.path)
+                saved = bank.read_batch(self.path)
+                self.assertIn("enough date questions", saved[limit]["note"])
+                self.assertEqual(check.call_count, total - limit - 1)
+
     def test_malformed_third_reader_leaves_draft_for_next_run(self):
         draft = rec()
         bank.write_batch(self.path, [draft])
@@ -74,6 +129,7 @@ class RunCheckTest(unittest.TestCase):
         reading = {"option": "Ottawa", "quote": quote, "other_answer": ""}
         proof = {"proves": True, "missing": "nothing"}
         review = {"fits_category": True, "family_safe": True, "private_person": False,
+                  "options_good": True, "arguable": False, "fun": True, "difficulty": "easy",
                   "details_true": True, "current": True, "about_canada": True, "note": "", "options": [
             {"option": w, "also_correct": False, "why": ""} for w in draft["wrong"]]}
         common = [wording, reading, proof, reading, proof]

@@ -62,19 +62,19 @@
   "id": "internet-memes",
   "name": "Internet and internet memes",
   "core": true,
-  "brief": "How the internet works, famous websites, emoji, internet words and the history of well-known memes. Put a date in the question, or ask about a settled fact, such as who made something or the year it spread. Never ask what is newest, biggest or most popular. Keep it suitable for a family with teens. Never ask about a private person, such as someone known only from a meme or viral video, or about a child."
+  "brief": "Well-known memes, emoji, internet slang and online jokes: what they show, what they mean, and the film, song, game or animal behind them. Not the history of computers, browsers or websites. Put a date in the question, or ask about a settled fact. Never ask what is newest, biggest or most popular. Never ask about a private person, such as someone known only from a meme or viral video, or about a child."
  },
  {
   "id": "tiktok",
   "name": "TikTok trends",
   "core": true,
-  "brief": "TikTok as a company and app, and the songs, dances and challenges that it made famous. Never a dangerous challenge. Put a date in the question, or ask about a settled fact, such as who made something or the year it spread. Never ask what is newest, biggest or most popular. Keep it suitable for a family with teens. Never ask about a private person, such as someone known only from a meme or viral video, or about a child."
+  "brief": "Songs, dances, sea shanties, recipes, books and events that became famous on TikTok and have their own well-known Wikipedia articles. Ask about the song, artist, book or event and its link to TikTok. Not release dates or download numbers, and never a dangerous challenge. Put a date in the question, or ask about a settled fact. Never ask what is newest, biggest or most popular. Never ask about a private person, such as someone known only from a meme or viral video, or about a child."
  },
  {
   "id": "youtube",
   "name": "YouTube trends",
   "core": true,
-  "brief": "YouTube as a company and site, its first videos and records on a set date, and channels run by public figures. Put a date in the question, or ask about a settled fact, such as who made something or the year it spread. Never ask what is newest, biggest or most popular. Keep it suitable for a family with teens. Never ask about a private person, such as someone known only from a meme or viral video, or about a child."
+  "brief": "Famous YouTube videos, music videos, challenges, formats and channels run by public figures. Ask what happened, who took part, or what made it famous. Not when YouTube was founded or when a video was uploaded. Put a date in the question, or ask about a settled fact. Never ask what is newest, biggest or most popular. Never ask about a private person, such as someone known only from a meme or viral video, or about a child."
  },
  {
   "id": "canadian-music",
@@ -133,7 +133,7 @@
   "id": "english",
   "name": "English, grammar and spelling",
   "core": true,
-  "brief": "Canadian spelling, parts of speech, punctuation, plurals, homophones, word meanings and word origins. Use Canadian spelling as the correct one.",
+  "brief": "English words: Canadian spelling, plurals, homophones, parts of speech, punctuation, word meanings and surprising word origins. The question is about the word itself, never about the thing it names. The answer is a word, or a short fact that its Wiktionary page states. Use Canadian spelling as the correct one, with real words as the wrong options.",
   "extra": "wiktionary"
  },
  {

@@ -31,6 +31,13 @@ def fake_chat(reply):
 
 
 class DraftTest(unittest.TestCase):
+    def test_generation_and_refinement_include_the_new_style_rules(self):
+        for prompt in (draft.GENERATE_SYSTEM, draft.REFINE_SYSTEM):
+            for rule in ("mainly about its category", "fun to know, guess or talk about",
+                         "only when the date itself is surprising", "Nobody could fairly argue",
+                         "fits every limit", "Never use a person who is not a public figure"):
+                self.assertIn(rule, prompt)
+
     def test_us_spelling_becomes_canadian_except_in_names_and_spelling_questions(self):
         reply = {"action": "keep", "reason": "", "question": "What color is the theater at Pearl Harbor?",
                  "answer": "gray", "wrong": ["red", "blue", "green"], "difficulty": "easy"}
@@ -324,6 +331,12 @@ def reader(option, quote, proves=True, other_answer=""):
 class ReadSourceTest(unittest.TestCase):
     TEXT = "Ottawa is the capital city of Canada. Toronto is larger."
 
+    def test_straight_and_curly_source_quotes_match_in_either_direction(self):
+        for answer, printed in (("St. John’s", "St. John's"), ("St. John's", "St. John’s")):
+            quote = f"The city is {answer}."
+            text = f"The city is {printed}."
+            self.assertEqual(self.read(printed, quote, {**REC, "answer": answer}, text), answer)
+
     def test_proof_evidence_and_last_check_keep_the_containing_sentence(self):
         sentence = "Dr. Smith denied that I. M. Pei called Ottawa the U.S. capital."
         text = "The account survived. " + sentence + " It was published later."
@@ -485,11 +498,24 @@ class ReadSourceTest(unittest.TestCase):
 
 
 GOOD_REVIEW = {"options": [{"option": w, "why": "", "also_correct": False} for w in REC["wrong"]],
+               "options_good": True, "arguable": False, "fun": True, "difficulty": "medium",
                "fits_category": True, "family_safe": True, "private_person": False,
                "details_true": True, "current": True, "about_canada": True, "note": "ok"}
 
 
 class GatherTest(unittest.TestCase):
+    def test_supplied_titles_are_read_and_search_still_runs(self):
+        rec = {**REC, "titles": ["Ottawa", "Canada"]}
+        pages = [{**source(t, "Page text"), "qid": None} for t in [*rec["titles"], "Search hit"]]
+        chat = mock.Mock()
+        with mock.patch.object(wiki, "article", side_effect=pages[:2]) as article, \
+                mock.patch.object(wiki, "search", return_value=pages[2:]) as search:
+            found = check.gather(rec, chat)
+        chat.assert_not_called()
+        self.assertEqual([c.args[0] for c in article.call_args_list], rec["titles"])
+        search.assert_called_once()
+        self.assertEqual([p["title"] for p in found], ["Ottawa", "Canada", "Search hit"])
+
     def test_suggested_full_articles_precede_one_search_and_first_item(self):
         rec = {**REC, "question": "What is Cuba's official language?", "answer": "Spanish"}
         calls = []
@@ -536,6 +562,21 @@ class GatherTest(unittest.TestCase):
 
 class CheckTest(unittest.TestCase):
     """Runs check() with a fake model and fake Wikipedia. Each page says one city."""
+
+    def test_quality_verdicts_require_strict_booleans(self):
+        for field in ("options_good", "arguable", "fun"):
+            for value in (not GOOD_REVIEW[field], int(GOOD_REVIEW[field]), None):
+                with self.subTest(field=field, value=value):
+                    out, _ = self.run_check(["Ottawa", "Ottawa"], {**GOOD_REVIEW, field: value})
+                    self.assertEqual(out["status"], "dropped")
+                    self.assertIn(field, out["note"])
+
+    def test_last_check_sets_difficulty_and_drops_an_invalid_rating(self):
+        for rating, status in (("medium", "passed"), ("hard", "passed"), ("expert", "dropped")):
+            out, _ = self.run_check(["Ottawa", "Ottawa"], {**GOOD_REVIEW, "difficulty": rating})
+            self.assertEqual(out["status"], status)
+            if status == "passed":
+                self.assertEqual(out["difficulty"], rating)
 
     def test_only_a_verified_denial_of_the_marked_option_conflicts(self):
         for option, quote, verdicts, status in (

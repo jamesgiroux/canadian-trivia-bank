@@ -110,6 +110,13 @@ class ValidateTest(unittest.TestCase):
         r = rec(question="Which  fast\u2011food chain began in Canada?")
         self.assertEqual(r["question"], "Which fast-food chain began in Canada?")
 
+    def test_curly_quotes_in_questions_and_options_preserve_the_original_id(self):
+        question = """Who sang "Don't" in the '80s?"""
+        r = rec(question, "'Hey Jude'", ['"Help!"', "It's My Life", "Girls' Night"])
+        self.assertEqual(r["question"], "Who sang “Don’t” in the ’80s?")
+        self.assertEqual([r["answer"], *r["wrong"]], ["‘Hey Jude’", "“Help!”", "It’s My Life", "Girls’ Night"])
+        self.assertEqual(r["id"], bank.make_id(question))
+
     def test_opentdb_question_must_credit_opentdb(self):
         r = rec(origin="opentdb")
         self.assertEqual(bank.validate(r), [])

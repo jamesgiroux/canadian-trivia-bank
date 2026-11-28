@@ -95,8 +95,11 @@ def make_id(question):
 
 
 def clean(text):
-    """Plain hyphens and single spaces. Models like non-breaking hyphens."""
+    """Use curly quotes, plain hyphens and single spaces."""
     text = re.sub("[\u2010\u2011\u2012]", "-", text)
+    text = re.sub(r"'(?=\d{2}s\b)", "’", text)
+    text = re.sub(r"""(^|[\s(\["“])'(?=\w)""", r"\1‘", text).replace("'", "’")
+    text = re.sub(r'(^|[\s(\[‘])"(?=\S)', r"\1“", text).replace('"', '”')
     return " ".join(text.split())
 
 

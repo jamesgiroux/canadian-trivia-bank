@@ -1,6 +1,7 @@
 """Fill the places in a batch, resuming from its records and try counts."""
 
 import json
+import re
 import time
 from collections import Counter
 from http.client import IncompleteRead
@@ -10,6 +11,31 @@ from .web import is_outage
 
 FALLBACK = "+general"
 VACANCIES = "+vacancies"
+MONTH = (r"(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|"
+         r"Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.?")
+DAY = r"\d{1,2}(?:st|nd|rd|th)?"
+DATE_ANSWER = re.compile(rf"(?:{MONTH}(?: {DAY})?(?:,? \d{{4}})?|{DAY} {MONTH}(?: \d{{4}})?|"
+                         r"\d{4}[-/]\d{1,2}[-/]\d{1,2}|\d{1,2}[-/]\d{1,2}[-/]\d{2,4})", re.I)
+
+
+def date_question(rec):
+    question, answer = rec.get("question"), rec.get("answer")
+    if not isinstance(question, str) or not isinstance(answer, str):
+        return False
+    if re.search(r"\b(?:what|which) (?:year|date|month)\b|"
+                 r"\bwhen (?:did|does|do|was|were|is|are|has|have|will|would)\b", question, re.I):
+        return True
+    if DATE_ANSWER.fullmatch(answer):
+        return True
+    # A four-digit quantity can look like a year.
+    return bool(re.fullmatch(r"\d{4}", answer) and not re.search(
+        r"\b(?:how (?:many|much|old|tall|high|long)|age|height|count|number|population)\b", question, re.I))
+
+
+def date_drop(rec, rows, size):
+    if date_question(rec) and sum(date_question(r) for r in rows if r["status"] == "passed") >= size // 10:
+        return {**rec, "status": "dropped",
+                "note": (rec.get("note", "") + " | enough date questions").strip(" |")}
 
 
 def planned_size(counts):
@@ -183,7 +209,7 @@ def fill(path, rows, size, log):
             raise RuntimeError(f"{path.stem}: stopped after repeated errors during {kind}")
 
     def finish(i):
-        r = retry("check", lambda chat: checked(rows[i], chat), lambda exc: {
+        r = date_drop(rows[i], rows, size) or retry("check", lambda chat: checked(rows[i], chat), lambda exc: {
             **rows[i], "status": "dropped", "note": f"{rows[i]['note']} | check failed: {exc}"})
         rows[i] = r
         save(r)

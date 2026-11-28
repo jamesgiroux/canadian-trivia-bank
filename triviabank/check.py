@@ -92,7 +92,11 @@ ages, dates and places. If you are not sure, set it to false.
 that can be broken are not current.
 - about_canada: true if the question is about a Canadian place, person, event, \
 animal, food or thing.
-- fits_category: true when the question fits the category brief and supplied decade.
+- fits_category: true only when the question is mainly about the category itself, as its brief says, and not only about something related to it.
+- options_good: true only if each wrong option is the same kind of thing as the answer, fits every limit in the question (such as place, period or type), and is believable to someone who does not know the answer. False if an option is silly or gives the answer away, or if an option is a person who is not a public figure.
+- arguable: true if a well-informed person could fairly give another answer, or if the answer depends on a definition or can change and the question has no date for it.
+- fun: true only if a Canadian family with teens would enjoy knowing, guessing or talking about the fact. False for a dull date, number, definition or school formula, for a question that gives away its own answer, or for a detail that only experts know.
+- difficulty: easy, medium or hard for a Canadian family with teens. Easy: most of them know it. Medium: some know it or can work it out. Hard: few know it.
 - family_safe: suitable for a family with teens of 13 and up.
 - private_person: about a private person, including someone known only from a meme
   or a viral video, or any child.
@@ -110,11 +114,16 @@ REVIEW_SCHEMA = {
         "current": {"type": "boolean"},
         "about_canada": {"type": "boolean"},
         "fits_category": {"type": "boolean"},
+        "options_good": {"type": "boolean"},
+        "arguable": {"type": "boolean"},
+        "fun": {"type": "boolean"},
+        "difficulty": {"type": "string", "enum": list(bank.DIFFICULTIES)},
         "family_safe": {"type": "boolean"},
         "private_person": {"type": "boolean"},
         "note": {"type": "string"},
     },
-    "required": ["options", "details_true", "current", "about_canada", "fits_category", "family_safe", "private_person", "note"],
+    "required": ["options", "details_true", "current", "about_canada", "fits_category",
+                 "options_good", "arguable", "fun", "difficulty", "family_safe", "private_person", "note"],
 }
 
 # Words in an answer that a source may write another way ("86 metres", "86 m").
@@ -124,8 +133,8 @@ UNITS = {"metre": "m", "metres": "m", "kilometre": "km", "kilometres": "km",
 NUMBERS = {w: str(n) for n, w in enumerate("""zero one two three four five six seven
 eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen
 nineteen twenty""".split())}
-PUNCTUATION = str.maketrans({**dict.fromkeys("‐‑‒–\u2014―−", "-"),
-                             **dict.fromkeys("‘’‚‛", "'"), **dict.fromkeys("“”„‟", '"')})
+QUOTES = str.maketrans({**dict.fromkeys("‘’‚‛", "'"), **dict.fromkeys("“”„‟", '"')})
+PUNCTUATION = QUOTES | str.maketrans(dict.fromkeys("‐‑‒–\u2014―−", "-"))
 ABBREVIATIONS = set("mr mrs ms dr st sr jr prof rev gen capt lieut vs etc approx dept fig no inc ltd".split())
 SENTENCE_BREAK = re.compile(r"([\w.]+)([.!?])\s+(?=[A-Z])")
 
@@ -207,14 +216,16 @@ def read_source(rec, source, chat):
         ("https://www.wikidata.org/wiki/", "https://en.wiktionary.org/wiki/"))
     quote = matched_quote(source["text"], out["quote"], whole_line=line)
     link = {k: source[k] for k in ("url", "title", "listed_url") if k in source}
+    choices = {o.translate(QUOTES): o for o in options}
     if out["option"] == bank.RULED_OUT:
-        option = out["other_answer"]
+        option = choices.get(out["other_answer"].translate(QUOTES))
         says = None
-        if quote and option in options and proves(rec, option, quote, source, chat, DENIAL_SYSTEM):
+        if quote and option and proves(rec, option, quote, source, chat, DENIAL_SYSTEM):
             if option == rec["answer"]:
                 link["denies"] = option
     else:
-        says = proven_answer(rec, source, out, quote, chat)
+        choice = choices.get(out["option"].translate(QUOTES), out["option"])
+        says = proven_answer(rec, source, {**out, "option": choice}, quote, chat)
     return {**link, "group": bank.source_group(link["url"]), "says": says,
             "quote": quote if says or "denies" in link else ""}
 
@@ -285,6 +296,7 @@ def check(rec, chat, get=web.get_json):
         failed.append("no listed page of this topic agrees")
 
     canadian, note = rec["canadian"], ""
+    difficulty = rec["difficulty"]
     if not failed:
         try:
             review = chat(REVIEW_SYSTEM, review_prompt(rec, evidence), REVIEW_SCHEMA,
@@ -293,13 +305,17 @@ def check(rec, chat, get=web.get_json):
             failed.append(f"invalid final check: {exc}")
         else:
             canadian, note = review.get("about_canada") is True, review["note"].strip()
+            if review.get("difficulty") in bank.DIFFICULTIES:
+                difficulty = review["difficulty"]
+            else:
+                failed.append("invalid final difficulty")
             failed += review_problems(rec, review)
     status = "dropped" if failed else "review" if conflict else "passed"
     failed += [f"{r['title']} {reading_verdict(r)}" for r in conflict]
     text = "; ".join(failed) or "passed"
     if note:
         text += f". Model: {note}"
-    return {**rec, "status": status, "canadian": canadian,
+    return {**rec, "status": status, "canadian": canadian, "difficulty": difficulty,
             "checked_by": "model" if status == "passed" else None,
             "sources": [{k: v for k, v in r.items() if k not in ("says", "quote")} for r in selected],
             "evidence": evidence,
@@ -321,13 +337,14 @@ def review_problems(rec, review):
     """Reasons the final verdicts reject the question."""
     verdicts = review["options"]
     problems = []
-    for key, expected in (("details_true", True), ("fits_category", True), ("family_safe", True), ("private_person", False)):
+    for key, expected in (("details_true", True), ("fits_category", True), ("family_safe", True),
+                          ("private_person", False), ("options_good", True), ("arguable", False), ("fun", True)):
         if review.get(key) is not expected:
             problems.append(f"failed final check: {key}")
     if type(review.get("about_canada")) is not bool:
         problems.append("missing Canadian verdict")
     for wrong in rec["wrong"]:
-        matches = [v for v in verdicts if v["option"] == wrong]
+        matches = [v for v in verdicts if v["option"].translate(QUOTES) == wrong.translate(QUOTES)]
         if len(matches) != 1:
             problems.append(f"expected one exact verdict for {wrong}")
         elif matches[0]["also_correct"] is not False:
@@ -343,13 +360,13 @@ def gather(rec, chat, get=web.get_json, max_articles=5):
     """Read likely articles in full, then fill the remaining places with search intros."""
     wanted, key = _words(rec)
     prompt = json.dumps({**context(rec), "question": rec["question"], "answer": rec["answer"]}, ensure_ascii=False)
-    titles = chat(TITLES_SYSTEM, prompt, TITLES_SCHEMA, temperature=0)["titles"]
+    titles = rec.get("titles") or chat(TITLES_SYSTEM, prompt, TITLES_SCHEMA, temperature=0)["titles"]
     pages = []
     for title in dict.fromkeys(titles):
         page = wiki.article(title, get=get)
         if page:
             pages.append(page)
-    hits = wiki.search(f'{rec["answer"]} {key}', max_articles, get=get)
+    hits = wiki.search(f'{rec["answer"].translate(QUOTES)} {key}', max_articles, get=get)
     if not pages and hits:
         hits[0] = wiki.article(hits[0]["title"], get=get) or hits[0]
     pages = distinct_pages(pages + hits)[:max_articles]
@@ -359,7 +376,7 @@ def gather(rec, chat, get=web.get_json, max_articles=5):
     if cat.get("extra") == "wiktionary":
         words = [rec["answer"], *(w for w in rec["wrong"] if len(w.split()) == 1)]
         for word in dict.fromkeys(words):
-            page = wiki.article(word, get=get, api=wiki.WIKTIONARY_API)
+            page = wiki.article(word.translate(QUOTES), get=get, api=wiki.WIKTIONARY_API)
             if page:
                 sources.append({**page, "text": wiki.passages(page["text"], wanted, min_length=0)})
     if cat.get("extra") == "bible":
@@ -399,7 +416,7 @@ def more_sources(rec, sources, get=web.get_json):
     """
     wanted, key = _words(rec)
     seen = {s["url"] for s in sources}
-    pages = [p for p in wiki.search(f'"{rec["answer"]}" {key}', 3, get=get) if p["url"] not in seen]
+    pages = [p for p in wiki.search(f'"{rec["answer"].translate(QUOTES)}" {key}', 3, get=get) if p["url"] not in seen]
     if pages:
         pages[0] = wiki.article(pages[0]["title"], get=get) or pages[0]
     extra = page_sources(distinct_pages(pages, seen), wanted)

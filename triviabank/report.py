@@ -11,7 +11,7 @@ from . import bank, run
 
 def escape(value):
     text = " ".join(str(value).replace("\u2014", "-").split())
-    text = re.sub(r"([\\`*_\[\]|~#!$])", r"\\\1", html.escape(text, quote=False))
+    text = re.sub(r"([\\`*_\[\]|~#$])", r"\\\1", html.escape(text, quote=False))
     return re.sub(r"^(\d+)([.)])(?= )|^([-+])(?= )",
                   lambda m: (m[1] or "") + "\\" + (m[2] or m[3]), text)
 

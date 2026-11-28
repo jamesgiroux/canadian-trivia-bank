@@ -9,6 +9,14 @@ from tests.test_bank import rec, TWO
 
 
 class ReportTest(unittest.TestCase):
+    def test_report_and_review_show_literal_exclamation_marks(self):
+        rows = [{**rec(f"Who sang hit {i}?", answer="Help!", status=status, sources=TWO),
+                 "category": "art"} for i, status in enumerate(("passed", "review"))]
+        bank.write_batch(self.batches / "tiny.jsonl", rows)
+        self.build()
+        for path in (self.report, self.review):
+            self.assertIn("Help!", path.read_text())
+
     def test_report_and_review_escape_literal_dollars(self):
         rows = [{**rec(f"What does $x^{i}$ mean?", answer="$a$", status=status, sources=TWO),
                  "category": "art"} for i, status in enumerate(("passed", "review"))]
