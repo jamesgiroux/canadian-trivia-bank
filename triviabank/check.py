@@ -28,30 +28,30 @@ JUDGE_SCHEMA = {
 }
 
 
-def gather(rec, get=web.get_json, max_articles=4, max_wikidata=1):
-    """Return numbered sources: [{id, title, url, text}]."""
+def gather(rec, get=web.get_json, max_articles=4):
+    """Return numbered sources: [{id, title, url, text}].
+
+    Calls: two searches that return intros, the full text of the best article,
+    and its Wikidata item (plus labels not seen before).
+    """
     wanted = wiki.terms(rec["question"], rec["answer"])
     # The answer alone finds the wrong page ("Eight" finds "8"), so pair it with
     # the question's key words. Take hits from both searches in turn.
     key = [w for w in bank.normalize(rec["question"]).split() if w in wanted][:6]
     hits = [wiki.search(f'{rec["answer"]} {" ".join(key)}', 3, get=get),
             wiki.search(rec["question"], 3, get=get)]
-    titles = []
-    for pair in zip(*hits, strict=False):
-        titles += [t for t in pair if t not in titles]
-    titles += [t for h in hits for t in h if t not in titles]
-    sources, qids = [], []
-    for t in titles:
-        if len(sources) >= max_articles:
-            break
-        art = wiki.article(t, get=get)
-        if not art or any(s["url"] == art["url"] for s in sources):
-            continue
-        sources.append({"title": art["title"], "url": art["url"],
-                        "text": wiki.passages(art["text"], wanted)})
-        if art["qid"] and len(qids) < max_wikidata:
-            qids.append(art["qid"])
-    sources += [wiki.wikidata(q, wanted, get=get) for q in qids]
+    pages = []
+    for page in [p for pair in zip(*hits) for p in pair] + hits[0] + hits[1]:
+        if page["url"] not in {p["url"] for p in pages}:
+            pages.append(page)
+    pages = pages[:max_articles]
+    if not pages:
+        return []
+    pages[0] = wiki.article(pages[0]["title"], get=get) or pages[0]
+    sources = [{"title": p["title"], "url": p["url"], "text": wiki.passages(p["text"], wanted)}
+               for p in pages]
+    if pages[0]["qid"]:
+        sources.append(wiki.wikidata(pages[0]["qid"], wanted, get=get))
     for i, s in enumerate(sources, 1):
         s["id"] = f"S{i}"
     return sources

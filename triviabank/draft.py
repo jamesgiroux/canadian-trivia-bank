@@ -120,8 +120,10 @@ def generate(category, count, used_urls, chat, get=web.get_json, per_article=2):
     for topic in topics:
         if len(recs) >= count:
             break
-        hits = wiki.search(topic, 1, get=get)
-        art = wiki.article(hits[0], get=get) if hits else None
+        art = wiki.article(topic, get=get)  # the model gives exact titles; search if not
+        if not art:
+            hits = wiki.search(topic, 1, get=get)
+            art = wiki.article(hits[0]["title"], get=get) if hits else None
         if not art or art["url"] in used_urls or len(art["text"]) < 1500:
             continue
         used_urls.add(art["url"])

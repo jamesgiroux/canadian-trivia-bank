@@ -61,18 +61,21 @@ class DraftTest(unittest.TestCase):
         def chat(system, user, schema, **kw):
             prompts.append(user)
             if "topics" in schema["properties"]:
-                return {"topics": ["Hockey", "Used", "Stub"]}
+                return {"topics": ["Hockey", "Used", "Stub", "Missing"]}
             return {"questions": [q, q, q]}
 
         def get(url, params):
-            if params.get("list") == "search":
-                return {"query": {"search": [{"title": params["srsearch"]}]}}
+            if params.get("generator") == "search":  # only reached for titles that are missing
+                return {"query": {"pages": [{"title": "Hockey", "index": 1}]}}
+            if params["titles"] == "Missing":
+                return {"query": {"pages": [{"title": "Missing", "missing": True}]}}
             text = "Ice hockey is the national winter sport of Canada. " * (5 if params["titles"] == "Stub" else 50)
             return {"query": {"pages": [{"title": params["titles"], "extract": text}]}}
 
         used = {"https://en.wikipedia.org/wiki/Used"}
         recs = draft.generate("sport", 5, used, chat, get=get)
-        self.assertEqual(len(recs), 2)  # two per article; Used is skipped, Stub is too short
+        # Two per article. Used is skipped, Stub is too short, Missing finds Hockey again.
+        self.assertEqual(len(recs), 2)
         r = recs[0]
         self.assertEqual((r["category"], r["canadian"], r["origin"]["kind"]), ("sport", True, "original"))
         self.assertIsNone(r["origin"]["credit"])
@@ -137,8 +140,10 @@ class JudgeTest(unittest.TestCase):
 
 class CheckEndToEndTest(unittest.TestCase):
     def fake_get(self, url, params):
-        if params.get("list") == "search":
-            return {"query": {"search": [{"title": "Ottawa"}]}}
+        if params.get("generator") == "search":
+            return {"query": {"pages": [{"title": "Ottawa", "index": 1, "extract": "Ottawa is a city.",
+                                         "pageprops": {"wikibase_item": "Q1930"}},
+                                        {"title": "Fork", "index": 2, "pageprops": {"disambiguation": ""}}]}}
         if params.get("prop"):
             return {"query": {"pages": [{"title": "Ottawa", "pageprops": {"wikibase_item": "Q1930"},
                                          "extract": "Ottawa is the capital city of Canada, in Ontario."}]}}
@@ -161,6 +166,7 @@ class CheckEndToEndTest(unittest.TestCase):
         self.assertEqual(out["status"], "passed")
         self.assertEqual(len(out["sources"]), 2)
         self.assertIn("capital of: Canada", seen["user"])
+        self.assertNotIn("Fork", seen["user"])  # disambiguation pages are skipped
         self.assertEqual(bank.validate(out, published=True), [])
 
 
