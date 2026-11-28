@@ -139,6 +139,36 @@ class JudgeTest(unittest.TestCase):
         self.assertIn("names the answer", note)
 
 
+class SecondSearchTest(unittest.TestCase):
+    def test_one_agreeing_source_triggers_a_second_search(self):
+        calls = []
+
+        def get(url, params):
+            calls.append(params.get("gsrsearch") or params.get("titles") or params.get("ids"))
+            if params.get("generator") == "search":
+                title = "Hull City" if params["gsrsearch"].startswith('"') else "Tigers"
+                return {"query": {"pages": [{"title": title, "index": 1, "extract": "x"}]}}
+            text = {"Tigers": "The Tigers is a nickname used by many sports teams around the world.",
+                    "Hull City": "Hull City is an English football club nicknamed the Tigers."}[params["titles"]]
+            return {"query": {"pages": [{"title": params["titles"], "extract": text}]}}
+
+        verdicts = iter([{**GOOD, "supporting_sources": ["S1"]},
+                         {**GOOD, "supporting_sources": ["S1", "S2"]}])
+        rec = bank.new_record("Which English football club is nicknamed the Tigers?", "Hull City",
+                              ["Cardiff City", "Bristol City", "Stoke City"], "sport", "medium",
+                              False, "original")
+        out = check.check(rec, lambda *a, **k: next(verdicts), get=get)
+        self.assertEqual(out["status"], "passed")
+        self.assertEqual([s["title"] for s in out["sources"]], ["Tigers", "Hull City"])
+        self.assertTrue(any(c.startswith('"Hull City"') for c in calls))
+
+    def test_no_second_search_when_the_answer_is_disputed(self):
+        self.assertFalse(check.short_of_sources(SOURCES, {**GOOD, "answer_correct": False,
+                                                          "supporting_sources": ["S1"]}))
+        self.assertTrue(check.short_of_sources(SOURCES, {**GOOD, "supporting_sources": ["S1", "S1"]}))
+        self.assertFalse(check.short_of_sources(SOURCES, GOOD))
+
+
 class CheckEndToEndTest(unittest.TestCase):
     def fake_get(self, url, params):
         if params.get("generator") == "search":

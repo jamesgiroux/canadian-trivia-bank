@@ -34,11 +34,10 @@ def gather(rec, get=web.get_json, max_articles=4):
     Calls: two searches that return intros, the full text of the best article,
     and its Wikidata item (plus labels not seen before).
     """
-    wanted = wiki.terms(rec["question"], rec["answer"])
+    wanted, key = _words(rec)
     # The answer alone finds the wrong page ("Eight" finds "8"), so pair it with
     # the question's key words. Take hits from both searches in turn.
-    key = [w for w in bank.normalize(rec["question"]).split() if w in wanted][:6]
-    hits = [wiki.search(f'{rec["answer"]} {" ".join(key)}', 3, get=get),
+    hits = [wiki.search(f'{rec["answer"]} {key}', 3, get=get),
             wiki.search(rec["question"], 3, get=get)]
     pages = []
     for page in [p for pair in zip(*hits) for p in pair] + hits[0] + hits[1]:
@@ -47,12 +46,42 @@ def gather(rec, get=web.get_json, max_articles=4):
     pages = pages[:max_articles]
     if not pages:
         return []
-    pages[0] = wiki.article(pages[0]["title"], get=get) or pages[0]
+    return _number(_sources(pages, wanted, get))
+
+
+def more_sources(rec, sources, get=web.get_json):
+    """A second search, for a question where only one source agreed.
+
+    It searches the answer as an exact phrase with the question's key words,
+    and returns new sources numbered after `sources`.
+    """
+    wanted, key = _words(rec)
+    seen = {s["url"] for s in sources}
+    pages = [p for p in wiki.search(f'"{rec["answer"]}" {key}', 3, get=get) if p["url"] not in seen]
+    extra = [s for s in _sources(pages, wanted, get) if s["url"] not in seen]
+    return _number(extra, start=len(sources) + 1)
+
+
+def _words(rec):
+    wanted = wiki.terms(rec["question"], rec["answer"])
+    key = [w for w in bank.normalize(rec["question"]).split() if w in wanted][:6]
+    return wanted, " ".join(key)
+
+
+def _sources(pages, wanted, get):
+    """Full text for the first page, intros for the rest, and the first page's Wikidata."""
+    if not pages:
+        return []
+    pages = [wiki.article(pages[0]["title"], get=get) or pages[0], *pages[1:]]
     sources = [{"title": p["title"], "url": p["url"], "text": wiki.passages(p["text"], wanted)}
                for p in pages]
     if pages[0]["qid"]:
         sources.append(wiki.wikidata(pages[0]["qid"], wanted, get=get))
-    for i, s in enumerate(sources, 1):
+    return sources
+
+
+def _number(sources, start=1):
+    for i, s in enumerate(sources, start):
         s["id"] = f"S{i}"
     return sources
 
@@ -87,11 +116,29 @@ def check(rec, chat, get=web.get_json):
     sources = gather(rec, get=get)
     if not sources:
         return {**rec, "status": "review", "sources": [], "note": "no evidence found"}
+    verdict = ask(rec, sources, chat)
+    status, kept, note = judge(rec, sources, verdict)
+    if status == "review" and short_of_sources(sources, verdict):
+        extra = more_sources(rec, sources, get=get)
+        if extra:
+            sources += extra
+            verdict = ask(rec, sources, chat)
+            status, kept, note = judge(rec, sources, verdict)
+    note = (rec.get("note", "") + " | check: " + note).strip(" |")
+    return {**rec, "status": status, "sources": kept, "note": note}
+
+
+def ask(rec, sources, chat):
     user = json.dumps({"question": rec["question"], "answer": rec["answer"],
                        "wrong_options": rec["wrong"]}, ensure_ascii=False)
     user += "\n\nEvidence:\n" + "\n\n".join(
         f"[{s['id']}] {s['title']} ({s['url']})\n{s['text']}" for s in sources)
-    verdict = chat(JUDGE_SYSTEM, user, JUDGE_SCHEMA, temperature=0)
-    status, kept, note = judge(rec, sources, verdict)
-    note = (rec.get("note", "") + " | check: " + note).strip(" |")
-    return {**rec, "status": status, "sources": kept, "note": note}
+    return chat(JUDGE_SYSTEM, user, JUDGE_SCHEMA, temperature=0)
+
+
+def short_of_sources(sources, verdict):
+    """True when the model accepts the answer but fewer than two sources state it."""
+    urls = {s["id"]: s["url"] for s in sources}
+    cited = {urls[i.strip()] for i in verdict.get("supporting_sources", []) if i.strip() in urls}
+    return bool(verdict.get("answer_correct") and verdict.get("wrong_options_wrong")
+                and verdict.get("current") and len(cited) < 2)
