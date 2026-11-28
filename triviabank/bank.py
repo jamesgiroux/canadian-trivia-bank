@@ -18,20 +18,68 @@ BATCH_DIR = ROOT / "data" / "batches"
 BANK_FILE = ROOT / "bank" / "questions.json"
 REVIEW_FILE = ROOT / "review.md"
 
-CATEGORIES = ("geography", "history", "science", "nature", "sport", "arts",
-              "music", "screen", "food", "language", "general")
+CATEGORY_FILE = ROOT / "categories.json"
 DIFFICULTIES = ("easy", "medium", "hard")
 STATUSES = ("draft", "passed", "review", "dropped")
 ORIGINS = ("opentdb", "original")
 NOT_STATED = "not stated"
 ANOTHER_ANSWER = "another answer"
 OPENTDB_CREDIT = "Open Trivia DB (https://opentdb.com), CC BY-SA 4.0"
-PUBLIC_FIELDS = ("id", "question", "answer", "wrong", "category", "difficulty",
+PUBLIC_FIELDS = ("id", "question", "answer", "wrong", "category", "decade", "difficulty",
                  "canadian", "origin", "checked_by", "sources")
 SCHEMA_VERSION = 1
 # Patterns that do not work read out loud, or that invite trick questions.
 BANNED = re.compile(r"(?-i:\bNOT\b)|\bwhich\b[^?]*\b(is|was|are|were|does|did) not\b"
                     r"|\b(all|none) of (the above|these)\b|\bof the following\b", re.I)
+
+
+def categories(path=None):
+    rows = json.loads(Path(path or CATEGORY_FILE).read_text(encoding="utf-8"))
+    if not isinstance(rows, list) or not rows:
+        raise ValueError("categories.json needs a non-empty list")
+    result = {}
+
+    def text(value):
+        return isinstance(value, str) and bool(value.strip())
+
+    for index, row in enumerate(rows, 1):
+        if not isinstance(row, dict):
+            raise ValueError(f"category {index} needs an object")
+        cid = row.get("id")
+        if not text(cid) or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", cid) or cid in result:
+            raise ValueError(f"category {row.get('name', index)} has invalid or duplicate id {cid!r}")
+        for field in ("name", "brief", "core"):
+            valid = type(row.get(field)) is bool if field == "core" else text(row.get(field))
+            if not valid:
+                raise ValueError(f"category {cid}: missing or invalid {field}")
+        for field, valid in (("decades", text), ("opentdb", lambda x: type(x) is int and x > 0)):
+            if field in row:
+                values = row[field]
+                if not isinstance(values, list) or not values or not all(map(valid, values)) or len(set(values)) != len(values):
+                    raise ValueError(f"category {cid}: invalid {field}")
+        if "extra" in row and row["extra"] not in ("wiktionary", "bible"):
+            raise ValueError(f"category {cid}: invalid extra")
+        if "topics" in row:
+            topics = row["topics"]
+            if not isinstance(topics, list) or not topics or not all(
+                    isinstance(t, dict) and text(t.get("title")) and isinstance(t.get("pages"), list)
+                    and t["pages"] and all(map(valid_link, t["pages"])) for t in topics):
+                raise ValueError(f"category {cid}: invalid topics (each needs title and pages)")
+        if type(row.get("needs_page", False)) is not bool or row.get("needs_page") and not row.get("topics"):
+            raise ValueError(f"category {cid}: needs_page requires topics with pages")
+        result[cid] = row
+    return result
+
+
+def category_info(cid):
+    try:
+        return categories()[cid]
+    except KeyError:
+        raise ValueError(f"unknown category {cid!r}") from None
+
+
+def topic_pages(category, title):
+    return next((t["pages"] for t in category.get("topics", []) if t["title"] == title), [])
 
 
 def normalize(text):
@@ -47,12 +95,12 @@ def make_id(question):
 
 def clean(text):
     """Plain hyphens and single spaces. Models like non-breaking hyphens."""
-    text = re.sub("[\u2010\u2011\u2012]", "-", text).replace("*", "")
+    text = re.sub("[\u2010\u2011\u2012]", "-", text)
     return " ".join(text.split())
 
 
 def new_record(question, answer, wrong, category, difficulty, canadian, origin,
-               note=""):
+               note="", decade=None):
     question, answer, wrong = clean(question), clean(answer), [clean(w) for w in wrong]
     return {
         "id": make_id(question),
@@ -60,6 +108,7 @@ def new_record(question, answer, wrong, category, difficulty, canadian, origin,
         "answer": answer.strip(),
         "wrong": [w.strip() for w in wrong],
         "category": category,
+        "decade": decade,
         "difficulty": difficulty,
         "canadian": bool(canadian),
         "origin": {"kind": origin,
@@ -68,6 +117,22 @@ def new_record(question, answer, wrong, category, difficulty, canadian, origin,
         "sources": [],
         "note": note,
     }
+
+
+def source_group(url):
+    return "bible" if urlsplit(url).hostname.rstrip(".").lower() == "bible-api.com" else url
+
+
+def listed(source, pages):
+    return source["url"] in pages or source.get("listed_url") in pages
+
+
+def select_sources(sources, pages=()):
+    selected = {}
+    for source in sorted(sources, key=lambda s: not listed(s, pages)):
+        group = source_group(source["url"])
+        selected.setdefault(group, {**source, "group": group})
+    return list(selected.values())[:2]
 
 
 def validate(rec, published=False):
@@ -88,8 +153,12 @@ def validate(rec, published=False):
             problems.append("an option is a reserved reader choice")
     if not isinstance(rec.get("question"), str) or rec.get("id") != make_id(rec["question"]):
         problems.append("id does not match the question")
-    if rec.get("category") not in CATEGORIES:
+    cid = rec.get("category")
+    category = categories().get(cid) if isinstance(cid, str) else None
+    if not category:
         problems.append(f"unknown category {rec.get('category')!r}")
+    elif "decade" not in rec or rec["decade"] not in category.get("decades", [None]):
+        problems.append("decade must match the category")
     if rec.get("difficulty") not in DIFFICULTIES:
         problems.append(f"unknown difficulty {rec.get('difficulty')!r}")
     if not isinstance(rec.get("canadian"), bool):
@@ -113,12 +182,19 @@ def validate(rec, published=False):
         problems.append("question uses a banned pattern (NOT, all/none of the above, of the following)")
     sources = rec.get("sources")
     if not isinstance(sources, list) or len(sources) > 2 or not all(
-            isinstance(s, dict) and set(s) == {"url", "title"}
-            and isinstance(s["title"], str) and valid_link(s["url"])
+            isinstance(s, dict) and set(s) <= {"url", "title", "group", "listed_url"}
+            and isinstance(s.get("title"), str) and valid_link(s.get("url"))
+            and ("group" not in s or s["group"] == source_group(s["url"]))
+            and ("listed_url" not in s or valid_link(s["listed_url"]))
             for s in sources):
         problems.append("sources must be at most two titled HTTPS links")
-    elif published and len({s["url"] for s in sources}) != len(sources):
-        problems.append("published sources must have distinct URLs")
+    elif published:
+        if len({source_group(s["url"]) for s in sources}) != len(sources):
+            problems.append("published sources must have distinct groups")
+        if category and category.get("needs_page") and ("status" in rec or "topic" in rec):
+            pages = topic_pages(category, rec.get("topic"))
+            if not any(listed(s, pages) for s in sources):
+                problems.append("a listed page of this topic must agree")
     if published:
         # The model needs two agreeing sources. A person can pass a question with one.
         if rec.get("checked_by") not in ("model", "person"):
@@ -152,7 +228,7 @@ def valid_link(url):
 
 def read_batch(path):
     with open(path, encoding="utf-8") as f:
-        return [json.loads(line) for line in f if line.strip()]
+        return [{"decade": None, **json.loads(line)} for line in f if line.strip()]
 
 
 def atomic_write(path, text):
@@ -175,11 +251,20 @@ def write_batch(path, records):
 
 
 @contextmanager
-def locked_batch(path):
+def file_lock(path, *, blocking=True):
     path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | (0 if blocking else fcntl.LOCK_NB))
+        except BlockingIOError:
+            raise RuntimeError(f"batch {path.stem} is already locked by another command") from None
+        yield
+
+
+@contextmanager
+def locked_batch(path, *, blocking=True):
     # Replacing the batch changes its inode, so lock a stable sibling.
-    with path.with_suffix(".lock").open("a") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX)
+    with file_lock(path.with_suffix(".lock"), blocking=blocking):
         yield read_batch(path) if path.exists() else []
 
 
@@ -190,33 +275,50 @@ def all_records(batch_dir=BATCH_DIR):
 
 
 def build(batch_dir=BATCH_DIR, bank_file=BANK_FILE, review_file=REVIEW_FILE,
-          today=None):
+          today=None, reports_dir=None):
     """Write the bank (passed records only) and the review list. Return counts."""
+    from . import report, run
+
+    batches = {p: read_batch(p) for p in sorted(Path(batch_dir).glob("*.jsonl"))}
+    cats = categories()
+    exported = {p: [] for p in batches}
     seen, passed, review, counts = set(), [], [], {s: 0 for s in STATUSES}
-    for _, rec in all_records(batch_dir):
+    for path, rec in ((p, r) for p, rows in batches.items() for r in rows):
         counts[rec["status"]] += 1
         if rec["id"] in seen:
             continue
         seen.add(rec["id"])
         if rec["status"] == "passed" and not validate(rec, published=True):
-            passed.append({k: rec[k] for k in PUBLIC_FIELDS})
+            question = {k: rec[k] for k in PUBLIC_FIELDS}
+            question["sources"] = [{k: s[k] for k in ("url", "title")} for s in rec["sources"]]
+            passed.append(question)
+            exported[path].append(question)
         elif rec["status"] == "review" and not validate(rec):
             review.append(rec)
     passed.sort(key=lambda r: (r["category"], r["id"]))
+    in_use = {r["category"] for r in passed}
     bank = {
         "schema_version": SCHEMA_VERSION,
         "generated": (today or datetime.date.today()).isoformat(),
         "license": "CC BY-SA 4.0",
         "credit": "Includes questions adapted from " + OPENTDB_CREDIT,
         "count": len(passed),
+        "categories": [{"id": c["id"], "name": c["name"]} for c in cats.values() if c["id"] in in_use],
         "questions": passed,
     }
     atomic_write(bank_file, json.dumps(bank, ensure_ascii=False, indent=1) + "\n")
     atomic_write(review_file, review_markdown(review))
+    directory = Path(reports_dir) if reports_dir else Path(review_file).parent / "reports"
+    for path, rows in batches.items():
+        others = (r for p, batch in batches.items() if p != path for r in batch)
+        tries = run.try_counts(path, rows, cats, others)
+        atomic_write(directory / (path.stem + ".md"), report.markdown(path, rows, exported[path], cats, tries))
     return counts
 
 
 def review_markdown(records):
+    from .report import escape, link
+
     lines = ["# Review list", "",
              "These questions did not pass the automatic check. For each one, run",
              "`python3 -m triviabank decide <id> pass` or `python3 -m triviabank decide <id> drop`.",
@@ -225,12 +327,12 @@ def review_markdown(records):
     if not records:
         lines.append("Nothing to review.")
     for r in records:
-        lines += [f"## {r['id']} ({r['category']}, {r['difficulty']})", "",
-                  r["question"], "",
-                  f"- Answer: {r['answer']}",
-                  f"- Wrong: {'; '.join(r['wrong'])}",
-                  f"- Checker: {r.get('note') or 'no note'}"]
-        lines += [f"- [{e['title']}]({e['url']}) says {e['says']}: “{e['quote']}”"
+        lines += [f"## {escape(r['id'])} ({escape(r['category'])}, {escape(r['difficulty'])})", "",
+                  escape(r["question"]), "",
+                  f"- Answer: {escape(r['answer'])}",
+                  f"- Wrong: {', '.join(map(escape, r['wrong']))}",
+                  f"- Checker: {escape(r.get('note') or 'no note')}"]
+        lines += [f"- {link(e)} says {escape(e['says'])}: “{escape(e['quote'])}”"
                   for e in r.get("evidence", [])]
         lines.append("")
     return "\n".join(lines) + "\n"
@@ -254,8 +356,9 @@ def decide(record_id, verdict, sources=(), batch_dir=BATCH_DIR):
                     raise ValueError(f"{record_id} is {rec['status']}, only review items can be decided")
                 if verdict == "pass":
                     links = [{"url": u, "title": u} for u in sources]
+                    pages = topic_pages(category_info(rec["category"]), rec.get("topic"))
                     new = {**rec, "status": "passed", "checked_by": "person",
-                           "sources": (links + rec.get("sources", []))[:2]}
+                           "sources": select_sources(links + rec.get("sources", []), pages)}
                     problems = validate(new, published=True)
                     if problems:
                         raise ValueError(f"{record_id} cannot pass: {'; '.join(problems)}")

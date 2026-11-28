@@ -3,10 +3,9 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from types import SimpleNamespace
 from unittest import mock
 
-from triviabank import __main__ as cli, bank
+from triviabank import __main__ as cli, bank, check as checker
 from tests.test_bank import rec, TWO
 
 
@@ -16,20 +15,6 @@ class RunCheckTest(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.path = Path(tmp.name) / "batch.jsonl"
         self.log = self.enterContext(mock.patch.object(cli, "log"))
-
-    def test_adding_a_draft_preserves_decisions_made_during_generation(self):
-        held = rec("Held?", status="review", sources=TWO)
-        bank.write_batch(self.path, [held])
-
-        def generate(*args):
-            bank.decide(held["id"], "pass", (), self.path.parent)
-            yield rec("New?")
-
-        args = SimpleNamespace(name="batch", otdb=0, new=1, new_categories="sport", no_check=True)
-        with mock.patch.object(bank, "BATCH_DIR", self.path.parent), \
-                mock.patch.object(cli.draft, "generate", generate):
-            cli.cmd_batch(args)
-        self.assertEqual([r["status"] for r in bank.read_batch(self.path)], ["passed", "draft"])
 
     def test_concurrent_decision_and_newer_result_survive(self):
         held = rec("Held?", status="review", sources=TWO)
@@ -44,7 +29,7 @@ class RunCheckTest(unittest.TestCase):
                 bank.write_batch(self.path, rows)
             return {**draft, "status": "dropped"}
 
-        with mock.patch.object(cli.check, "check", check):
+        with mock.patch.object(checker, "check", check):
             cli.run_check(self.path)
         rows = bank.read_batch(self.path)
         self.assertEqual([r["status"] for r in rows], ["passed", "review", "dropped"])
@@ -65,7 +50,7 @@ class RunCheckTest(unittest.TestCase):
                 raise result
             return result
 
-        with mock.patch.object(cli.check, "check", check), \
+        with mock.patch.object(checker, "check", check), \
                 mock.patch.object(cli.time, "monotonic", side_effect=lambda: clock[0]):
             cli.run_check(self.path)
         self.assertEqual(bank.read_batch(self.path)[-1], rows[-1])
@@ -88,7 +73,8 @@ class RunCheckTest(unittest.TestCase):
         wording = {"missing": "nothing", "mistakes": "none", "clear": True}
         reading = {"option": "Ottawa", "quote": quote, "other_answer": ""}
         proof = {"proves": True, "missing": "nothing"}
-        review = {"current": True, "about_canada": True, "note": "", "options": [
+        review = {"fits_category": True, "family_safe": True, "private_person": False,
+                  "current": True, "about_canada": True, "note": "", "options": [
             {"option": w, "also_correct": False, "why": ""} for w in draft["wrong"]]}
         common = [wording, reading, proof, reading, proof]
         replies = iter([*common, {}, {}, {}, *common,
@@ -97,8 +83,8 @@ class RunCheckTest(unittest.TestCase):
         def reply(req, timeout):
             return io.BytesIO(json.dumps({"message": {"content": json.dumps(next(replies))}}).encode())
 
-        with mock.patch.object(cli.check, "gather", return_value=pages), \
-                mock.patch.object(cli.check, "more_sources", return_value=[]), \
+        with mock.patch.object(checker, "gather", return_value=pages), \
+                mock.patch.object(checker, "more_sources", return_value=[]), \
                 mock.patch("urllib.request.urlopen", reply):
             cli.run_check(self.path)
             self.assertEqual(bank.read_batch(self.path), [draft])

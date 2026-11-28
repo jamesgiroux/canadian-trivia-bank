@@ -13,6 +13,8 @@
 import json
 import re
 import unicodedata
+from urllib.error import HTTPError
+from urllib.parse import quote as urlquote
 
 from . import bank, web, wiki
 
@@ -69,6 +71,10 @@ other meanings and loose wording. If in doubt, set also_correct to true.
 that can be broken are not current.
 - about_canada: true if the question is about a Canadian place, person, event, \
 animal, food or thing.
+- fits_category: true when the question fits the category brief and supplied decade.
+- family_safe: suitable for a family with teens of 13 and up.
+- private_person: about a private person, including someone known only from a meme
+  or a viral video, or any child.
 - note: one short sentence. Say what is wrong if anything is."""
 
 REVIEW_SCHEMA = {
@@ -81,9 +87,12 @@ REVIEW_SCHEMA = {
             "required": ["option", "why", "also_correct"]}},
         "current": {"type": "boolean"},
         "about_canada": {"type": "boolean"},
+        "fits_category": {"type": "boolean"},
+        "family_safe": {"type": "boolean"},
+        "private_person": {"type": "boolean"},
         "note": {"type": "string"},
     },
-    "required": ["options", "current", "about_canada", "note"],
+    "required": ["options", "current", "about_canada", "fits_category", "family_safe", "private_person", "note"],
 }
 
 # Words in an answer that a source may write another way ("86 metres", "86 m").
@@ -134,6 +143,11 @@ def matched_quote(text, quote, whole_line=False):
     return ""
 
 
+def context(rec):
+    cat = bank.category_info(rec["category"])
+    return {"category": cat["name"], "brief": cat["brief"], "decade": rec.get("decade")}
+
+
 def read_source(rec, source, chat):
     """Return {url, title, says, quote}: what one source says, read blind.
 
@@ -144,13 +158,14 @@ def read_source(rec, source, chat):
         "option": {"type": "string", "enum": [*options, bank.NOT_STATED, bank.ANOTHER_ANSWER]},
         "other_answer": {"type": "string"},
         "quote": {"type": "string"}}}
-    out = chat(READ_SYSTEM, json.dumps({"question": rec["question"], "options": options},
+    out = chat(READ_SYSTEM, json.dumps({**context(rec), "question": rec["question"], "options": options},
                                        ensure_ascii=False)
                + f"\n\nText: {source['title']}\n{source['text']}", schema, temperature=0)
     quote = matched_quote(source["text"], out["quote"],
                           whole_line=source["url"].startswith("https://www.wikidata.org/wiki/"))
     says = proven_answer(rec, source, out, quote, chat)
-    return {"url": source["url"], "title": source["title"], "says": says, "quote": quote if says else ""}
+    link = {k: source[k] for k in ("url", "title", "listed_url") if k in source}
+    return {**link, "group": bank.source_group(link["url"]), "says": says, "quote": quote if says else ""}
 
 
 def proven_answer(rec, source, reply, quote, chat):
@@ -176,7 +191,7 @@ def proven_answer(rec, source, reply, quote, chat):
 
 
 def proves(rec, option, quote, source, chat):
-    out = chat(PROVE_SYSTEM, json.dumps({"question": rec["question"], "answer": option,
+    out = chat(PROVE_SYSTEM, json.dumps({**context(rec), "question": rec["question"], "answer": option,
                                          "page_title": source["title"], "quote": quote},
                                         ensure_ascii=False), PROVE_SCHEMA, temperature=0)
     return out.get("proves") is True
@@ -185,7 +200,7 @@ def proves(rec, option, quote, source, chat):
 def wording_problem(rec, chat):
     """Why a player could not understand the question, or None."""
     options = sorted([rec["answer"], *rec["wrong"]])
-    out = chat(WORDING_SYSTEM, json.dumps({"question": rec["question"], "options": options},
+    out = chat(WORDING_SYSTEM, json.dumps({**context(rec), "question": rec["question"], "options": options},
                                           ensure_ascii=False), WORDING_SCHEMA, temperature=0)
     if out.get("clear") is True:
         return None
@@ -200,22 +215,31 @@ def check(rec, chat, get=web.get_json):
                 "note": (rec.get("note", "") + " | unclear wording, " + unclear).strip(" |")}
     sources = gather(rec, chat, get=get)
     readings = [read_source(rec, s, chat) for s in sources]
-    if sum(r["says"] == rec["answer"] for r in readings) == 1:
+    if len({r["group"] for r in readings if r["says"] == rec["answer"]}) == 1:
         extra = more_sources(rec, sources, get=get)
         readings += [read_source(rec, s, chat) for s in extra]
     evidence = [r for r in readings if r["quote"]]
     agree = [r for r in evidence if r["says"] == rec["answer"]]
     conflict = [r for r in evidence if r["says"] != rec["answer"]]
     failed = []
-    if len(agree) < 2:
-        failed.append(f"only {len(agree)} source(s) agree")
+    cat = bank.category_info(rec["category"])
+    pages = bank.topic_pages(cat, rec.get("topic"))
+    selected = bank.select_sources(agree, pages)
+    if len(selected) < 2:
+        failed.append(f"only {len(selected)} source(s) agree")
+    if cat.get("needs_page") and not any(bank.listed(r, pages) for r in selected):
+        failed.append("no listed page of this topic agrees")
 
     canadian, note = rec["canadian"], ""
     if not failed:
-        review = chat(REVIEW_SYSTEM, review_prompt(rec, evidence), REVIEW_SCHEMA,
-                      temperature=0, think="medium")
-        canadian, note = review["about_canada"], review["note"].strip()
-        failed += review_problems(rec, review)
+        try:
+            review = chat(REVIEW_SYSTEM, review_prompt(rec, evidence), REVIEW_SCHEMA,
+                          temperature=0, think="medium")
+        except RuntimeError as exc:
+            failed.append(f"invalid final check: {exc}")
+        else:
+            canadian, note = review.get("about_canada") is True, review["note"].strip()
+            failed += review_problems(rec, review)
     status = "dropped" if failed else "review" if conflict else "passed"
     failed += [f"{r['title']} says {r['says']}" for r in conflict]
     text = "; ".join(failed) or "passed"
@@ -223,13 +247,13 @@ def check(rec, chat, get=web.get_json):
         text += f". Model: {note}"
     return {**rec, "status": status, "canadian": canadian,
             "checked_by": "model" if status == "passed" else None,
-            "sources": [{"url": r["url"], "title": r["title"]} for r in agree[:2]],
+            "sources": [{k: v for k, v in r.items() if k not in ("says", "quote")} for r in selected],
             "evidence": evidence,
             "note": (rec.get("note", "") + " | check: " + text).strip(" |")}
 
 
 def review_prompt(rec, evidence):
-    return json.dumps({"question": rec["question"], "answer": rec["answer"],
+    return json.dumps({**context(rec), "question": rec["question"], "answer": rec["answer"],
                        "wrong_options": rec["wrong"],
                        "evidence": [f"{r['title']}: {r['quote']}" for r in evidence]},
                       ensure_ascii=False)
@@ -239,6 +263,11 @@ def review_problems(rec, review):
     """Reasons the final verdicts reject the question."""
     verdicts = review["options"]
     problems = []
+    for key, expected in (("fits_category", True), ("family_safe", True), ("private_person", False)):
+        if review.get(key) is not expected:
+            problems.append(f"failed final check: {key}")
+    if type(review.get("about_canada")) is not bool:
+        problems.append("missing Canadian verdict")
     for wrong in rec["wrong"]:
         matches = [v for v in verdicts if v["option"] == wrong]
         if len(matches) != 1:
@@ -255,7 +284,7 @@ def review_problems(rec, review):
 def gather(rec, chat, get=web.get_json, max_articles=5):
     """Read likely articles in full, then fill the remaining places with search intros."""
     wanted, key = _words(rec)
-    prompt = json.dumps({"question": rec["question"], "answer": rec["answer"]}, ensure_ascii=False)
+    prompt = json.dumps({**context(rec), "question": rec["question"], "answer": rec["answer"]}, ensure_ascii=False)
     titles = chat(TITLES_SYSTEM, prompt, TITLES_SCHEMA, temperature=0)["titles"]
     pages = []
     for title in dict.fromkeys(titles):
@@ -269,7 +298,39 @@ def gather(rec, chat, get=web.get_json, max_articles=5):
     sources = page_sources(pages, wanted)
     if pages and pages[0]["qid"]:
         sources.append(wiki.wikidata(pages[0]["qid"], wanted, get=get))
-    return _number(sources)
+    cat = bank.category_info(rec["category"])
+    if cat.get("extra") == "wiktionary":
+        words = [rec["answer"], *(w for w in rec["wrong"] if len(w.split()) == 1)]
+        for word in dict.fromkeys(words):
+            page = wiki.article(word, get=get, api=wiki.WIKTIONARY_API)
+            if page:
+                sources.append({**page, "text": wiki.passages(page["text"], wanted, min_length=0)})
+    if cat.get("extra") == "bible":
+        sources.extend(bible_sources(prompt, chat, get))
+    for url in bank.topic_pages(cat, rec.get("topic")):
+        page = web.page(url)
+        if page:
+            sources.insert(0, {**page, "text": wiki.passages(page["text"], wanted, min_length=0)})
+    return _number(distinct_pages(sources))
+
+
+def bible_sources(prompt, chat, get):
+    refs = chat("Suggest one to three relevant Bible verse references, such as Genesis 6:14-16.",
+                prompt, {"type": "object", "required": ["references"], "properties": {
+                    "references": {"type": "array", "items": {"type": "string"},
+                                   "minItems": 1, "maxItems": 3}}}, temperature=0)
+    for ref in dict.fromkeys(refs["references"][:3]):
+        url = "https://bible-api.com/" + urlquote(ref, safe="")
+        try:
+            verse = get(url, {"translation": "web"})
+        except HTTPError as exc:
+            if exc.code != 404:
+                raise
+            exc.close()
+            continue
+        if verse.get("text"):
+            yield {"url": url + "?translation=web", "group": "bible", "text": verse["text"],
+                   "title": verse.get("reference", ref) + " (World English Bible)"}
 
 
 def more_sources(rec, sources, get=web.get_json):
@@ -311,4 +372,5 @@ def page_sources(pages, wanted):
 def _number(sources, start=1):
     for i, s in enumerate(sources, start):
         s["id"] = f"S{i}"
+        s["group"] = bank.source_group(s["url"])
     return sources

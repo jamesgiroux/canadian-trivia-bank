@@ -8,6 +8,7 @@ from . import bank, web
 
 WIKIPEDIA_API = "https://en.wikipedia.org/w/api.php"
 WIKIDATA_API = "https://www.wikidata.org/w/api.php"
+WIKTIONARY_API = "https://en.wiktionary.org/w/api.php"
 STOPWORDS = set("""a an the of in on at to for by with from and or is are was were be
 been which what who whom whose where when how why this that these those it its as
 into than then there their they them his her he she you your our we i do does did
@@ -38,28 +39,28 @@ def search(query, limit=3, get=web.get_json):
     return [pg for pg in map(_page, pages) if pg]
 
 
-def article(title, get=web.get_json):
+def article(title, get=web.get_json, api=WIKIPEDIA_API):
     """Return {title, url, text, qid} for one article with its full text, or None."""
-    data = get(WIKIPEDIA_API, {"action": "query", "prop": "extracts|pageprops",
+    data = get(api, {"action": "query", "prop": "extracts|pageprops",
                                "explaintext": 1, "redirects": 1, "titles": title,
                                "ppprop": "wikibase_item|disambiguation",
                                "format": "json", "formatversion": 2})
-    return _page(data["query"]["pages"][0])
+    return _page(data["query"]["pages"][0], api)
 
 
-def _page(page):
+def _page(page, api=WIKIPEDIA_API):
     if page.get("missing") or "disambiguation" in page.get("pageprops", {}):
         return None
     name = page["title"]
-    return {"title": name,
-            "url": "https://en.wikipedia.org/wiki/" + urllib.parse.quote(name.replace(" ", "_")),
+    url = api.split("/w/")[0] + "/wiki/" + urllib.parse.quote(name.replace(" ", "_"))
+    return {"title": name, "url": url, "group": url,
             "text": page.get("extract", ""),
             "qid": page.get("pageprops", {}).get("wikibase_item")}
 
 
-def passages(text, wanted, k=3, size=700):
+def passages(text, wanted, k=3, min_length=40):
     """The `k` paragraphs that share the most words with `wanted`, in page order."""
-    paras = [p.strip() for p in re.split(r"\n+", text) if len(p.strip()) > 40]
+    paras = [p.strip() for p in re.split(r"\n+", text) if len(p.strip()) > min_length]
     scored = sorted(range(len(paras)), key=lambda i: -len(terms(paras[i]) & wanted))[:k]
     # Keep whole paragraphs: initials and abbreviations also end in full stops.
     return "\n".join(paras[i] for i in sorted(scored))
@@ -123,7 +124,8 @@ def wikidata(qid, wanted, max_chars=1500, get=web.get_json):
             break
         text += "\n" + line
         used += len(line)
-    return {"title": f"Wikidata: {label}", "url": f"https://www.wikidata.org/wiki/{qid}",
+    url = f"https://www.wikidata.org/wiki/{qid}"
+    return {"title": f"Wikidata: {label}", "url": url, "group": url,
             "text": text}
 
 
@@ -138,8 +140,10 @@ def labels_for(ids, get=web.get_json):
     label store saves most label calls. It is saved to disk only for real calls.
     """
     real = get is web.get_json
-    if real and not _labels and LABELS_FILE.exists():
-        _labels.update(json.loads(LABELS_FILE.read_text(encoding="utf-8")))
+    if real and not _labels:
+        cached = web.read_cache(LABELS_FILE)
+        if isinstance(cached, dict):
+            _labels.update(cached)
     store = _labels if real else {}
     missing = [i for i in ids if store.get(i, i) == i]
     for i in range(0, len(missing), 50):
@@ -149,8 +153,7 @@ def labels_for(ids, get=web.get_json):
             ent = part.get("entities", {}).get(eid, {})
             store[eid] = label_of(ent, eid)
     if real and missing:
-        LABELS_FILE.parent.mkdir(parents=True, exist_ok=True)
-        LABELS_FILE.write_text(json.dumps(_labels, ensure_ascii=False), encoding="utf-8")
+        bank.atomic_write(LABELS_FILE, json.dumps(_labels, ensure_ascii=False))
     return {i: store[i] for i in ids}
 
 

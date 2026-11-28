@@ -10,7 +10,7 @@ from triviabank import bank
 def rec(question="What is the capital of Canada?", answer="Ottawa",
         wrong=("Toronto", "Montreal", "Vancouver"), status="draft", origin="original",
         sources=()):
-    r = bank.new_record(question, answer, list(wrong), "geography", "easy", True, origin)
+    r = bank.new_record(question, answer, list(wrong), "canadian-geography", "easy", True, origin)
     r["status"] = status
     r["sources"] = list(sources)
     r["checked_by"] = "model" if status == "passed" else None
@@ -30,6 +30,22 @@ class IdTest(unittest.TestCase):
 
 
 class ValidateTest(unittest.TestCase):
+    def test_category_file_drives_validation_and_names_bad_fields(self):
+        cat = dict(id="new-game", name="New game", core=False, brief="New games.")
+        path = Path(self.enterContext(tempfile.TemporaryDirectory())) / "categories.json"
+        self.enterContext(mock.patch.object(bank, "CATEGORY_FILE", path, create=True))
+        path.write_text(json.dumps([cat]))
+        self.assertEqual(bank.validate({**rec(), "category": "new-game"}), [])
+        for key, value in (("brief", None), ("core", 1), ("decades", []),
+                           ("extra", "unknown"), ("topics", [{"title": "Game"}]),
+                           ("opentdb", [True]), ("needs_page", True)):
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, f"new-game.*{key}"):
+                invalid = {**cat, key: value}
+                if value is None:
+                    del invalid[key]
+                path.write_text(json.dumps([invalid]))
+                bank.categories()
+
     def test_options_cannot_use_reader_choices(self):
         for choice in ("not stated", "another answer"):
             self.assertTrue(bank.validate(rec(answer=choice)))
@@ -52,6 +68,10 @@ class ValidateTest(unittest.TestCase):
 
     def test_good_record_is_valid(self):
         self.assertEqual(bank.validate(rec()), [])
+
+    def test_invalid_category_types_are_validation_errors(self):
+        for category in ([], {}, None):
+            self.assertIn("unknown category", " ".join(bank.validate({**rec(), "category": category})))
 
     def test_needs_three_distinct_wrong_options(self):
         self.assertTrue(bank.validate(rec(wrong=("Toronto", "Montreal"))))
@@ -109,6 +129,8 @@ class BuildTest(unittest.TestCase):
         counts, out = self.build(good, thin, held, rec(question="Dropped?", status="dropped"))
         self.assertEqual([q["id"] for q in out["questions"]], [good["id"]])
         self.assertEqual(out["count"], 1)
+        self.assertEqual(out["categories"], [{"id": "canadian-geography", "name": "Geography of Canada"}])
+        self.assertIsNone(out["questions"][0]["decade"])
         self.assertNotIn("status", out["questions"][0])
         self.assertEqual(counts["review"], 1)
         self.assertIn(held["question"], (self.dir / "review.md").read_text())
@@ -188,7 +210,9 @@ class PublishedBankTest(unittest.TestCase):
     def test_schema_file_matches_the_code(self):
         schema = json.loads((bank.ROOT / "schema" / "bank.schema.json").read_text())
         q = schema["$defs"]["question"]
-        self.assertEqual(tuple(q["properties"]["category"]["enum"]), bank.CATEGORIES)
+        self.assertIn("pattern", q["properties"]["category"])
+        self.assertIn("categories", schema["required"])
+        self.assertEqual(set(q["properties"]["decade"]["type"]), {"string", "null"})
         self.assertEqual(tuple(q["properties"]["difficulty"]["enum"]), bank.DIFFICULTIES)
         self.assertEqual(set(q["required"]), set(bank.PUBLIC_FIELDS))
         self.assertEqual(schema["properties"]["schema_version"]["const"], bank.SCHEMA_VERSION)

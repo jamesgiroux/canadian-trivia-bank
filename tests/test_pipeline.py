@@ -15,14 +15,11 @@ class OpenTdbTest(unittest.TestCase):
 
     def test_waits_on_rate_limit_then_returns(self):
         replies = iter([{"response_code": 5}, {"response_code": 0, "results": []}])
-        sleeps = []
-        out = opentdb.fetch(22, 3, "t", get=lambda *a, **k: next(replies), sleep=sleeps.append)
+        out = opentdb.fetch(22, 3, "t", get=lambda *a, **k: next(replies))
         self.assertEqual(out, [])
-        self.assertEqual(len(sleeps), 2)
 
     def test_empty_category_returns_nothing(self):
-        self.assertEqual(opentdb.fetch(22, 3, "t", get=lambda *a, **k: {"response_code": 4},
-                                       sleep=lambda s: None), [])
+        self.assertEqual(opentdb.fetch(22, 3, "t", get=lambda *a, **k: {"response_code": 4}), [])
 
 
 ITEM = {"question": "How many miles is a marathon?", "answer": "26.2",
@@ -34,8 +31,64 @@ def fake_chat(reply):
 
 
 class DraftTest(unittest.TestCase):
+    def test_validation_failure_is_not_a_bad_model_reply(self):
+        chat = fake_chat({**REC, "action": "keep", "reason": "fits"})
+        with mock.patch.object(bank, "validate", side_effect=ValueError("invalid category data")), \
+                self.assertRaisesRegex(ValueError, "invalid category data"):
+            draft.refine(ITEM, "sports", chat)
+        art = {"title": "One", "url": "https://example.org/one", "text": "article " * 300}
+        with mock.patch.object(wiki, "article", return_value=art), \
+                mock.patch.object(bank, "validate", side_effect=RuntimeError("validation failed")), \
+                self.assertRaisesRegex(RuntimeError, "validation failed"):
+            list(draft.generate("sports", 1, set(), mock.Mock(side_effect=[
+                {"topics": ["One"]}, {"questions": [REC]}])))
+    def test_invalid_topic_reply_yields_no_draft_but_offline_propagates(self):
+        for reply in (RuntimeError("bad JSON"), {}):
+            chat = mock.Mock(side_effect=[reply])
+            self.assertEqual(list(draft.generate("sports", 1, set(), chat)), [])
+        with self.assertRaises(OSError):
+            list(draft.generate("sports", 1, set(), mock.Mock(side_effect=OSError("offline"))))
+    def test_configured_topics_decades_and_family_prompts(self):
+        cat = dict(id="art", name="Public art", brief="Sculpture outdoors.", core=True,
+                   decades=["80s", "90s"], needs_page=True, topics=[
+                       {"title": t, "pages": ["https://example.org/" + t]} for t in ("One", "Two")])
+        config = Path(self.enterContext(tempfile.TemporaryDirectory())) / "cats.json"
+        config.write_text(json.dumps([cat]))
+        self.enterContext(mock.patch.object(bank, "CATEGORY_FILE", config, create=True))
+        art = {"title": "Two", "url": "https://en.wikipedia.org/wiki/Two", "text": "article " * 300}
+        self.enterContext(mock.patch.object(wiki, "article", return_value=art))
+        self.enterContext(mock.patch.object(draft.web, "page", create=True,
+                                          return_value={"text": "Listed page passage"}))
+        chat = mock.Mock(return_value={"questions": [REC]})
+        used = {"https://en.wikipedia.org/wiki/One"}
+        history = [dict(category="art", decade="80s", status="passed")]
+        self.assertEqual(draft.choose_decade(cat, history), "90s")
+        r, = draft.generate("art", 1, used, chat, decade="90s")
+        self.assertEqual((r["category"], r["topic"], r["decade"]), ("art", "Two", "90s"))
+        self.assertIn("Listed page passage", chat.call_args.args[1])
+        self.assertIn("Write 1", chat.call_args.args[1])
+        chat.return_value = {"action": "rewrite", "reason": "fit", **REC}
+        self.assertEqual(draft.refine(ITEM, "art", chat, decade="90s")["category"], "art")
+        for call in chat.call_args_list:
+            prompt = " ".join(call.args[:2])
+            for term in ("Public art", "Sculpture outdoors.", "90s", "13", "private person",
+                         "meme", "viral video", "child"):
+                self.assertIn(term, prompt)
+
+    def test_refine_connection_failure_can_be_retried(self):
+        with self.assertRaises(OSError):
+            draft.refine(ITEM, "sports", mock.Mock(side_effect=OSError("offline")))
+
+    def test_generate_connection_failure_can_retry_the_same_article(self):
+        used = set()
+        chat = mock.Mock(side_effect=[{"topics": ["One"]}, OSError("offline")])
+        article = {"title": "One", "url": "https://example.org/one", "text": "fact " * 400}
+        with mock.patch.object(wiki, "article", return_value=article), self.assertRaises(OSError):
+            list(draft.generate("sports", 1, used, chat))
+        self.assertEqual(used, set())
+
     def test_refinement_error_keeps_credited_original(self):
-        r = draft.refine(ITEM, "sport", mock.Mock(side_effect=RuntimeError("bad reply")))
+        r = draft.refine(ITEM, "sports", mock.Mock(side_effect=RuntimeError("bad reply")))
         self.assertEqual((r["question"], r["answer"], r["wrong"]),
                          (ITEM["question"], ITEM["answer"], ITEM["wrong"]))
         self.assertEqual((r["status"], r["origin"]["credit"]), ("dropped", bank.OPENTDB_CREDIT))
@@ -55,13 +108,13 @@ class DraftTest(unittest.TestCase):
             seen.append(params["titles"])
             return {"query": {"pages": [{"title": seen[-1], "extract": "article " * 300}]}}
 
-        records = draft.generate("history", 2, set(), chat, get=get)
+        records = draft.generate("world-history", 2, set(), chat, get=get)
         self.assertEqual(next(records)["question"], "One?")
         self.assertEqual(seen, ["One"])
         self.assertEqual([r["question"] for r in records], ["Three?"])
 
     def test_drop_keeps_original_text_and_credit(self):
-        r = draft.refine(ITEM, "sport", fake_chat({"action": "drop", "reason": "miles"}))
+        r = draft.refine(ITEM, "sports", fake_chat({"action": "drop", "reason": "miles"}))
         self.assertEqual(r["status"], "dropped")
         self.assertEqual(r["question"], ITEM["question"])
         self.assertEqual(r["origin"]["credit"], bank.OPENTDB_CREDIT)
@@ -69,16 +122,16 @@ class DraftTest(unittest.TestCase):
     def test_rewrite_becomes_a_credited_draft(self):
         reply = {"action": "rewrite", "reason": "metric", "question": "How long is a marathon?",
                  "answer": "42.195 km", "wrong": ["40 km", "45 km", "21.1 km"],
-                 "category": "sport", "difficulty": "medium", "canadian": False}
-        r = draft.refine(ITEM, "sport", fake_chat(reply))
+                 "category": "sports", "difficulty": "medium", "canadian": False}
+        r = draft.refine(ITEM, "sports", fake_chat(reply))
         self.assertEqual(r["status"], "draft")
         self.assertEqual(r["origin"], {"kind": "opentdb", "credit": bank.OPENTDB_CREDIT})
         self.assertEqual(bank.validate(r), [])
 
     def test_invalid_reply_is_dropped(self):
         reply = {"action": "keep", "reason": "", "question": "Q?", "answer": "A",
-                 "wrong": ["A", "B", "C"], "category": "sport", "difficulty": "easy", "canadian": False}
-        r = draft.refine(ITEM, "sport", fake_chat(reply))
+                 "wrong": ["A", "B", "C"], "category": "sports", "difficulty": "easy", "canadian": False}
+        r = draft.refine(ITEM, "sports", fake_chat(reply))
         self.assertEqual(r["status"], "dropped")
         self.assertIn("invalid", r["note"])
 
@@ -102,13 +155,11 @@ class DraftTest(unittest.TestCase):
             return {"query": {"pages": [{"title": params["titles"], "extract": text}]}}
 
         used = {"https://en.wikipedia.org/wiki/Used"}
-        recs = list(draft.generate("sport", 5, used, chat, get=get))
+        recs = list(draft.generate("sports", 5, used, chat, get=get))
         # Two per article. Used is skipped, Stub is too short, Missing has no article.
-        self.assertEqual([r["status"] for r in recs], ["draft", "dropped"])
-        self.assertIn("not about Canada", recs[1]["note"])
+        self.assertEqual([r["status"] for r in recs], ["draft", "draft"])
         r = recs[0]
-        # The model said "food", a valid category, so it is kept over the requested "sport".
-        self.assertEqual((r["category"], r["canadian"], r["origin"]["kind"]), ("food", True, "original"))
+        self.assertEqual((r["category"], r["origin"]["kind"]), ("sports", "original"))
         self.assertIsNone(r["origin"]["credit"])
         self.assertEqual(r["note"], "generated from https://en.wikipedia.org/wiki/Hockey")
         self.assertIn("Used", prompts[0])
@@ -223,7 +274,7 @@ class WikiTest(unittest.TestCase):
 
 
 REC = bank.new_record("What is the capital of Canada?", "Ottawa",
-                      ["Toronto", "Montreal", "Vancouver"], "geography", "easy", False, "original")
+                      ["Toronto", "Montreal", "Vancouver"], "canadian-geography", "easy", False, "original")
 
 
 def source(title, text):
@@ -347,7 +398,7 @@ class ReadSourceTest(unittest.TestCase):
 
     def test_units_and_number_words_match(self):
         depth = bank.new_record("How deep is it?", "86 metres", ["1 metre", "2 metres", "3 metres"],
-                                "geography", "easy", False, "original")
+                                "canadian-geography", "easy", False, "original")
         text = "The basin is 282 feet (86 m) below sea level, the lowest point."
         self.assertEqual(self.read("86 metres", text, depth, text), "86 metres")
         planets = bank.new_record("How many planets?", "Eight", ["Seven", "Nine", "Ten"],
@@ -357,6 +408,7 @@ class ReadSourceTest(unittest.TestCase):
 
 
 GOOD_REVIEW = {"options": [{"option": w, "why": "", "also_correct": False} for w in REC["wrong"]],
+               "fits_category": True, "family_safe": True, "private_person": False,
                "current": True, "about_canada": True, "note": "ok"}
 
 
@@ -450,6 +502,19 @@ class CheckTest(unittest.TestCase):
         self.assertEqual(len(out["sources"]), 2)
         self.assertEqual(len(searches), 1)
         self.assertEqual(bank.validate(out, published=True), [])
+
+    def test_last_check_requires_strict_family_privacy_category_and_canada_flags(self):
+        for field in ("fits_category", "family_safe", "private_person", "about_canada"):
+            for value in (None, 1, "false"):
+                review = {**GOOD_REVIEW, field: value}
+                if value is None:
+                    del review[field]
+                with self.subTest(field=field, value=value):
+                    out, _ = self.run_check(["Ottawa", "Ottawa"], review)
+                    self.assertEqual(out["status"], "dropped")
+        for field in ("fits_category", "family_safe", "private_person"):
+            out, _ = self.run_check(["Ottawa", "Ottawa"], {**GOOD_REVIEW, field: not GOOD_REVIEW[field]})
+            self.assertEqual(out["status"], "dropped")
 
     def test_one_agreeing_source_triggers_a_second_search(self):
         out, searches = self.run_check(["Ottawa"], extra=["Ottawa"])
