@@ -49,6 +49,11 @@ class ValidateTest(unittest.TestCase):
                   "Which of the following is a lake?", "Pick one: all of the above?"):
             self.assertIn("banned", " ".join(bank.validate(rec(question=q))), q)
         self.assertEqual(bank.validate(rec(question="Which bird is nothing like a crow?")), [])
+        self.assertIn("question mark", " ".join(bank.validate(rec(question="Ben Shapiro is not on NPR."))))
+
+    def test_new_record_cleans_hyphens_and_spaces(self):
+        r = rec(question="Which  fast\u2011food chain began in Canada?")
+        self.assertEqual(r["question"], "Which fast-food chain began in Canada?")
 
     def test_opentdb_question_must_credit_opentdb(self):
         r = rec(origin="opentdb")

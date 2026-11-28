@@ -46,15 +46,29 @@ GENERATE_SCHEMA = {
 
 REFINE_SYSTEM = STYLE + """
 
-You get one question from Open Trivia DB. Decide:
-- keep: it already follows every rule and a Canadian family would enjoy it.
-- rewrite: the fact is good but the wording, spelling, units or options break a rule. \
-Fix them. Keep the same fact. A question about the United States can be rewritten \
-into the same kind of question about Canada only if you are sure of the Canadian fact.
-- drop: the fact is only known in the United States (US states, presidents, US TV, \
-American football), it is niche (video game or anime details), it is out of date, \
-it is ambiguous, or you are not sure it is true.
+You get one question from Open Trivia DB. Most good quiz questions are about the \
+world, not Canada. Keep world facts that people in Canada know or would enjoy guessing.
+
+Choose one action:
+- keep: only when the question already follows every rule, with no spelling \
+mistakes, odd capital letters or awkward words.
+- rewrite: the fact is good, but something breaks a rule: a spelling mistake, US \
+spelling, imperial units, "NOT", "which of the following", awkward wording, odd \
+capitals, or weak wrong options. Fix it and keep the same fact.
+- drop: the fact is mainly known in the United States (US states, US politicians, \
+US radio and TV, American football, US brands), it is niche (track lists, featured \
+artists, minor film trivia, video games), it is out of date, it is ambiguous, or you \
+are not sure it is true.
+
+Examples:
+- "Who wrote Rhapsody in Blue?": keep, a world-famous piece.
+- "Gannymede is the largest moon of which planet?": rewrite, fix the spelling to Ganymede.
+- "Which of these songs did Men at Work NOT make?": rewrite to ask which song they did make.
+- "What is the opening track on Lorde's Pure Heroine?": drop, too niche.
+- "Which NFL team won Super Bowl XX?": drop, only known in the United States.
+
 Give a short reason. Always fill every field; for drop, copy the original."""
+
 
 GENERATE_SYSTEM = STYLE + """
 

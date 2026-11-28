@@ -38,8 +38,14 @@ def make_id(question):
     return "q-" + hashlib.sha1(normalize(question).encode()).hexdigest()[:10]
 
 
+def clean(text):
+    """Plain hyphens and single spaces. Models like non-breaking hyphens."""
+    return " ".join(re.sub("[\u2010\u2011\u2012]", "-", text).split())
+
+
 def new_record(question, answer, wrong, category, difficulty, canadian, origin,
                note=""):
+    question, answer, wrong = clean(question), clean(answer), [clean(w) for w in wrong]
     return {
         "id": make_id(question),
         "question": question.strip(),
@@ -86,6 +92,8 @@ def validate(rec, published=False):
     text = " ".join([str(rec.get("question")), str(rec.get("answer")), *map(str, wrong or [])])
     if "\u2014" in text:
         problems.append("text holds an em dash")
+    if not str(rec.get("question")).rstrip().endswith("?"):
+        problems.append("question does not end with a question mark")
     if BANNED.search(str(rec.get("question"))):
         problems.append("question uses a banned pattern (NOT, all/none of the above, of the following)")
     sources = rec.get("sources")
