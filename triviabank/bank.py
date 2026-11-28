@@ -352,8 +352,9 @@ def decide(record_id, verdict, sources=(), batch_dir=BATCH_DIR):
             for rec in records:
                 if rec["id"] != record_id:
                     continue
-                if rec["status"] != "review":
-                    raise ValueError(f"{record_id} is {rec['status']}, only review items can be decided")
+                # A passed question can be dropped later, when someone finds a mistake.
+                if rec["status"] != "review" and (verdict, rec["status"]) != ("drop", "passed"):
+                    raise ValueError(f"{record_id} is {rec['status']}, so it cannot {verdict}")
                 if verdict == "pass":
                     links = [{"url": u, "title": u} for u in sources]
                     pages = topic_pages(category_info(rec["category"]), rec.get("topic"))
@@ -364,7 +365,7 @@ def decide(record_id, verdict, sources=(), batch_dir=BATCH_DIR):
                         raise ValueError(f"{record_id} cannot pass: {'; '.join(problems)}")
                     rec.update(new)
                 else:
-                    rec["status"] = "dropped"
+                    rec.update(status="dropped", checked_by=None)
                 rec["note"] = (rec.get("note", "") + " | decided by hand").strip(" |")
                 write_batch(path, records)
                 return rec

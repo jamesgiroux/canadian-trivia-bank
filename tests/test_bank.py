@@ -165,10 +165,18 @@ class BuildTest(unittest.TestCase):
         bank.build(self.batches, target, self.dir / "review.md")
         self.assertEqual(target.stat().st_mode & 0o777, 0o644)
 
-    def test_decide_requires_review_for_either_verdict(self):
+    def test_a_passed_question_can_be_dropped(self):
+        r = rec(status="passed", sources=TWO)
+        bank.write_batch(self.batches / "001.jsonl", [r])
+        out = bank.decide(r["id"], "drop", (), self.batches)
+        self.assertEqual((out["status"], out["checked_by"]), ("dropped", None))
+
+    def test_decide_rejects_every_other_status(self):
         path = self.batches / "001.jsonl"
         for status in ("draft", "passed", "dropped"):
             for verdict in ("pass", "drop"):
+                if (status, verdict) == ("passed", "drop"):
+                    continue
                 r = rec(status=status, sources=TWO)
                 bank.write_batch(path, [r])
                 with self.subTest(status=status, verdict=verdict), self.assertRaises(ValueError):

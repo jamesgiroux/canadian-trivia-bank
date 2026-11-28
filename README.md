@@ -154,7 +154,7 @@ python3 -m triviabank decide q-1a2b3c4d5e pass --source https://en.wikipedia.org
 python3 -m triviabank decide q-1a2b3c4d5e drop
 ```
 
-`decide` changes the batch file. Run `build` again after it. To check the drafts that are left in a batch, and add no new ones, run `python3 -m triviabank check 002`.
+`decide` can also drop a passed question with a mistake. Run `run` for its batch again to replace it. `decide` waits while a run uses the same batch. It changes the batch file, so run `build` again after it. To check the drafts that are left in a batch, and add no new ones, run `python3 -m triviabank check 002`.
 
 Run the tests. They need no network and no model:
 
