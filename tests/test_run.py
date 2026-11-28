@@ -8,6 +8,9 @@ from urllib.error import HTTPError
 from triviabank import __main__ as cli, bank, check, draft, llm, opentdb, run
 from tests.test_bank import rec, TWO
 
+generate_questions = draft.generate
+check_question = check.check
+
 
 class BatchTest(unittest.TestCase):
     def setUp(self):
@@ -46,7 +49,8 @@ class BatchTest(unittest.TestCase):
 
     def test_places_rotate_by_other_batches_and_fill_only_remaining_seats(self):
         bank.write_batch(self.path.parent / "old.jsonl", [
-            self.question("Old?", "alpha", status="passed"), self.question("Question 1?", status="dropped")])
+            self.question("Old?", "alpha", status="passed", checked_by="model", sources=TWO),
+            self.question("Question 1?", status="dropped")])
         bank.write_batch(self.path, [self.question("Saved?")])
         self.run_batch(5)
         rows = bank.read_batch(self.path)
@@ -111,7 +115,199 @@ class BatchTest(unittest.TestCase):
         self.checked.side_effect = llm.BadReply("no JSON")
         with self.assertRaisesRegex(SystemExit, "repeated errors"):
             self.run_batch(2)
-        self.assertEqual([r["status"] for r in bank.read_batch(self.path)], ["dropped"] * 4 + ["draft"])
+        self.assertEqual([r["status"] for r in bank.read_batch(self.path)], ["dropped"] * 5)
+
+    def test_fifth_final_model_failure_saves_the_evidence_and_stops(self):
+        self.checked.side_effect = check_question
+        def chat(system, *args, **kwargs):
+            if system == check.WORDING_SYSTEM:
+                return {"clear": True}
+            raise llm.BadReply("bad final verdict")
+        def reading(r, source, chat):
+            return {**source, "says": r["answer"], "quote": "a fact", "group": source["url"]}
+        with mock.patch.object(check, "gather", return_value=TWO), \
+                mock.patch.object(check, "read_source", side_effect=reading), \
+                mock.patch.object(llm, "chat", side_effect=chat), self.assertRaisesRegex(SystemExit, "repeated errors"):
+            self.run_batch(2)
+        rows = bank.read_batch(self.path)
+        self.assertEqual([r["status"] for r in rows], ["dropped"] * 5)
+        self.assertTrue(all(len(r["evidence"]) == 2 and "bad final verdict" in r["note"] for r in rows))
+
+    def test_drafting_errors_span_topic_selection_generation_and_refinement(self):
+        self.cats("general", otdb=True)
+        self.generated.side_effect = generate_questions
+        self.fetch.side_effect = lambda *a: [self.question(f"Fetched {self.fetch.call_count}?")]
+        article = {"title": "One", "url": "https://example.org/one", "text": "word " * 400}
+        attempts = []
+        def chat(system, *args, **kwargs):
+            if system == draft.TOPICS_SYSTEM and self.fetch.call_count == 2:
+                return {"topics": ["One"]}
+            attempts.append(system)
+            raise llm.BadReply("bad model reply")
+        with mock.patch.object(llm, "chat", side_effect=chat), \
+                mock.patch.object(draft.wiki, "article", return_value=article), \
+                self.assertRaisesRegex(SystemExit, "repeated errors"):
+            self.run_batch(2)
+        self.assertEqual(attempts, [draft.REFINE_SYSTEM, draft.TOPICS_SYSTEM, draft.REFINE_SYSTEM,
+                                    draft.GENERATE_SYSTEM, draft.REFINE_SYSTEM])
+        rows = bank.read_batch(self.path)
+        self.assertEqual(len(rows), 3)
+        self.assertTrue(all(r["status"] == "dropped" and r["origin"]["credit"] == bank.OPENTDB_CREDIT
+                            for r in rows))
+
+    def test_model_drop_resets_drafting_strikes_and_empty_fetch_does_not(self):
+        self.cats("general", otdb=True)
+        self.fetch.side_effect = [[], [], [], [], [self.question("Dropped by model?")]] + [[]] * 6
+        self.generated.side_effect = generate_questions
+        def chat(system, *args, **kw):
+            if system == draft.REFINE_SYSTEM:
+                return {"action": "drop", "reason": "too niche"}
+            raise llm.BadReply("no topics")
+        with mock.patch.object(llm, "chat", side_effect=chat), self.assertRaisesRegex(SystemExit, "repeated errors"):
+            self.run_batch(2)
+        self.assertEqual(self.generated.call_count, 9)
+        row, = bank.read_batch(self.path)
+        self.assertIn("too niche", row["note"])
+
+    def test_five_exhausted_generation_calls_stop_before_a_sixth_article(self):
+        self.generated.side_effect = generate_questions
+        def article(title, **kw):
+            return {"title": title, "url": f"https://example.org/{title}", "text": "word " * 400}
+        attempts = []
+        def chat(system, *args, **kw):
+            if system == draft.TOPICS_SYSTEM:
+                return {"topics": [str(n) for n in range(8)]}
+            attempts.append(system)
+            raise llm.BadReply("no questions")
+        with mock.patch.object(llm, "chat", side_effect=chat), \
+                mock.patch.object(draft.wiki, "article", side_effect=article), \
+                self.assertRaisesRegex(SystemExit, "repeated errors"):
+            self.run_batch(2)
+        self.assertEqual(attempts, [draft.GENERATE_SYSTEM] * 5)
+
+    def test_refinement_retries_one_item_and_preserves_credit_on_item_failure(self):
+        self.cats("general", otdb=True)
+        first = self.question("Question A?")
+        later = self.question("Question B?")
+        self.fetch.side_effect = [[first]] + [[later]] * 6
+        error = HTTPError("https://example.org", 404, "missing", {}, None)
+        self.addCleanup(error.close)
+        def refine(item, *args, **kw):
+            if item == first:
+                raise error
+            return item
+        with mock.patch.object(draft, "refine", side_effect=refine) as model:
+            self.run_batch(2)
+        rows = bank.read_batch(self.path)
+        self.assertEqual([c.args[0] for c in model.call_args_list], [first] * 5 + [later])
+        self.assertEqual(self.fetch.call_count, 2)
+        row = rows[0]
+        self.assertEqual((row["question"], row["original_id"], row["origin"]["credit"], row["status"]),
+                         (first["question"], first["id"], bank.OPENTDB_CREDIT, "dropped"))
+        self.assertIn("404", row["note"])
+
+    def test_refinement_outage_retries_without_refetch_or_save(self):
+        self.cats("general", otdb=True)
+        self.fetch.return_value = [self.question("Unavailable?")]
+        with mock.patch.object(draft, "refine", side_effect=OSError("offline")) as model, \
+                self.assertRaisesRegex(SystemExit, "offline"):
+            self.run_batch(2)
+        self.assertEqual((self.fetch.call_count, model.call_count), (1, 5))
+        self.assertEqual(bank.read_batch(self.path), [])
+
+    def test_needs_page_uses_the_topic_generator_every_turn(self):
+        self.cats("general", otdb=True)
+        cat = bank.categories()["general"]
+        cat.update(needs_page=True, topics=[{"title": "One", "pages": [TWO[0]["url"]]}])
+        self.config.write_text(json.dumps([cat]))
+        self.checked.side_effect = lambda r, chat: {**self.check(r, chat), "topic": "One"}
+        self.run_batch(2)
+        self.token.assert_not_called()
+        self.fetch.assert_not_called()
+        self.assertEqual(self.generated.call_count, 2)
+
+    def test_run_fills_place_of_saved_unpublishable_pass(self):
+        bank.write_batch(self.path, [self.question("Thin?", status="passed", sources=TWO[:1],
+                                                   checked_by="model")])
+        self.run_batch(2)
+        rows = bank.read_batch(self.path)
+        self.assertEqual(len([r for r in rows if not bank.validate(r, published=True)]), 2)
+        self.assertEqual(rows[0]["status"], "passed")
+
+    def test_repeated_saved_id_cannot_fill_two_places(self):
+        good = self.question("Already passed?", status="passed", sources=TWO, checked_by="model")
+        bank.write_batch(self.path, [good, good.copy()])
+        self.run_batch(2)
+        self.assertEqual(len(set(r["id"] for r in bank.read_batch(self.path))), 2)
+
+    def test_rotation_and_current_batch_use_only_exportable_passes(self):
+        good = self.question("Already passed?", status="passed", sources=TWO, checked_by="model")
+        thin = self.question("Unpublishable?", "alpha", status="passed", sources=TWO[:1], checked_by="model")
+        bank.write_batch(self.path.with_name("earlier.jsonl"), [thin, good])
+        bank.write_batch(self.path, [good.copy()])
+        self.run_batch(3)
+        self.assertEqual([r["category"] for r in bank.read_batch(self.path)[1:]],
+                         ["general", "general", "alpha"])
+
+    def test_legacy_fallback_after_two_drops_grants_twenty_tries_once(self):
+        rows = [self.question(f"Old {i}?", status="passed", sources=TWO, checked_by="model")
+                for i in range(4)]
+        rows[-1].update(fill_gap=True, try_number=10)
+        bank.write_batch(self.path, rows)
+        self.path.with_suffix(".tries.json").write_text(json.dumps(
+            {"general": [10, 10], "alpha": [20], "beta": [20], "+general": [10]}))
+        for row in rows[:2]:
+            bank.decide(row["id"], "drop", (), self.path.parent)
+        self.generated.side_effect = lambda *args, **kw: iter([])
+        self.run_batch(4)
+        self.assertEqual(self.generated.call_count, 20)
+        self.run_batch(4)
+        self.assertEqual(self.generated.call_count, 20)
+        bank.decide(rows[-1]["id"], "drop", (), self.path.parent)
+        self.run_batch(4)
+        self.assertEqual(self.generated.call_count, 30)
+
+    def test_reopened_vacancy_cannot_spend_a_filled_vacancys_unused_tries(self):
+        self.cats("general")
+        regular = self.question("Full?", status="passed", sources=TWO, checked_by="model")
+        replacement = {**regular, "id": bank.make_id("Replacement?"), "question": "Replacement?",
+                       "fill_gap": True, "try_number": 1}
+        bank.write_batch(self.path, [regular, replacement])
+        self.path.with_suffix(".tries.json").write_text('{"general":[20,0],"+general":[1]}')
+        bank.decide(replacement["id"], "drop", (), self.path.parent)
+        self.generated.side_effect = lambda *args, **kw: iter([])
+        self.run_batch(2)
+        self.run_batch(2)
+        self.assertEqual(self.generated.call_count, 10)
+
+    def test_full_batch_and_concurrent_decision_leave_draft_available(self):
+        self.run_batch(2)
+        rows = bank.read_batch(self.path)
+        held = self.question("Held?", status="review", sources=TWO)
+        bank.write_batch(self.path, [*rows, held, self.question("Remaining?")])
+        self.checked.reset_mock()
+        cli.run_check(self.path)
+        self.checked.assert_not_called()
+        bank.decide(rows[0]["id"], "drop", (), self.path.parent)
+        def fill_place(r, chat):
+            bank.decide(held["id"], "pass", (), self.path.parent)
+            return self.check(r, chat)
+        self.checked.side_effect = fill_place
+        cli.run_check(self.path)
+        self.assertEqual(bank.read_batch(self.path)[-1]["status"], "draft")
+        bank.write_batch(self.path, [*bank.read_batch(self.path), self.question("Extra?", status="review", sources=TWO)])
+        bank.decide(bank.make_id("Extra?"), "pass", (), self.path.parent)
+        self.run_batch(2)
+        self.assertEqual(self.checked.call_count, 1)
+        self.assertEqual(sum(r["status"] == "passed" for r in bank.read_batch(self.path)), 3)
+
+    def test_batch_name_is_one_filename_component(self):
+        with mock.patch.object(run, "run") as start, mock.patch.object(cli, "run_check") as check_batch:
+            for command in ("run", "check"):
+                with self.subTest(command=command), self.assertRaises(SystemExit):
+                    cli.main([command, "2026/001"])
+            start.assert_not_called()
+            check_batch.assert_not_called()
 
     def test_outage_is_not_blamed_on_the_question(self):
         def http(code):

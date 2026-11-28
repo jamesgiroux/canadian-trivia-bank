@@ -2,6 +2,8 @@ import io
 import json
 import tempfile
 import unittest
+from contextlib import nullcontext
+from http.client import IncompleteRead
 from pathlib import Path
 from unittest import mock
 from urllib.error import HTTPError
@@ -50,7 +52,7 @@ class SourceTest(unittest.TestCase):
             if system == check.REVIEW_SYSTEM:
                 return GOOD_REVIEW
             if system == check.PROVE_SYSTEM:
-                return {"proves": True}
+                return {"proves": True, "missing": "nothing"}
             return {"option": "Ottawa", "quote": "Ottawa is the capital."}
         with mock.patch.object(check, "gather", return_value=pages):
             return check.check(r, chat)
@@ -115,7 +117,6 @@ class PageTest(unittest.TestCase):
 
     def test_rejects_insecure_redirect_bad_robots_mime_and_size(self):
         for replies in ([HTTPError(self.robots, 403, "", {}, None)],
-                        [OSError("offline")],
                         [HTTPError(self.robots, 404, "", {}, None),
                          HTTPError(self.url, 301, "", {"Location": "http://other.org"}, None)],
                         [self.reply("", "text/plain"), self.reply("{}", "application/json")],
@@ -131,6 +132,47 @@ class PageTest(unittest.TestCase):
             web.get_json("https://en.wiktionary.org/w/api.php", cache=False)
         self.sleep.assert_called_once_with(2.5)
         self.assertTrue(fetch.call_args.args[0].full_url.endswith("?maxlag=5"))
+
+    def test_page_and_robots_retry_outages_five_times_then_propagate(self):
+        for target in (self.url, self.robots):
+            for code in (None, 408, 429, 503, 507):
+                def fetch(req, timeout):
+                    if req.full_url != target:
+                        return self.reply("", "text/plain")
+                    if code is None:
+                        raise OSError("offline")
+                    raise HTTPError(target, code, "", {}, None)
+                with self.subTest(target=target, code=code), tempfile.TemporaryDirectory() as tmp, \
+                        mock.patch.object(web, "CACHE_DIR", Path(tmp)), \
+                        mock.patch.object(web, "_open", side_effect=fetch) as transport:
+                    with self.assertRaises(OSError):
+                        web.page(self.url)
+                    urls = [call.args[0].full_url for call in transport.call_args_list]
+                    self.assertEqual(urls.count(target), 5)
+
+    def test_robots_strips_bom_and_skips_unsupported_patterns_for_any_agent(self):
+        rules = ["\ufeffUser-agent: *\nDisallow: /"]
+        for pattern in ("/*/private/", "/fact$"):
+            rules.append("User-agent: Other\nDisallow: " + pattern)
+        rules.append("User-agent: Other\rAllow: /*")
+        for rule in rules:
+            with self.subTest(rule=rule), tempfile.TemporaryDirectory() as tmp, \
+                    mock.patch.object(web, "CACHE_DIR", Path(tmp)), \
+                    mock.patch.object(web, "_open", side_effect=[
+                        self.reply(rule, "text/plain"), self.reply("page", "text/html")]) as fetch:
+                # Simulate a parser that accepts every URL when given a wildcard path.
+                with mock.patch.object(web.urllib.robotparser.RobotFileParser, "can_fetch",
+                                       return_value=True) if "Other" in rule else nullcontext():
+                    self.assertIsNone(web.page(self.url))
+                self.assertEqual(fetch.call_count, 1)
+
+    def test_incomplete_page_body_is_a_retriable_connection_failure(self):
+        with mock.patch.object(web, "robots_allows", return_value=True), \
+                mock.patch.object(web, "_open", side_effect=lambda *a, **kw: self.reply("", "text/html")), \
+                mock.patch.object(web, "read_text", side_effect=IncompleteRead(b"partial")) as read:
+            with self.assertRaises(IncompleteRead):
+                web.page(self.url)
+        self.assertEqual(read.call_count, 5)
 
     def test_unreadable_robots_and_retry_after_fail_closed(self):
         resp = self.reply("", "text/plain")

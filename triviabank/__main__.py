@@ -19,6 +19,8 @@ def run_check(path):
     counts = {"passed": 0, "review": 0, "dropped": 0}
     errors = 0
     for n, draft_rec in enumerate(todo, 1):
+        if run.batch_full(path, bank.read_batch(path)):
+            break
         t = time.monotonic()
         try:
             result = run.checked(draft_rec)
@@ -27,11 +29,14 @@ def run_check(path):
             log(f"  error on {draft_rec['id']}: {e}")
             continue
         with bank.locked_batch(path) as records:
+            if run.batch_full(path, records):
+                break
             if draft_rec not in records:
                 continue
             result["seconds"] = result.get("seconds", 0) + time.monotonic() - t
             records[records.index(draft_rec)] = result
             bank.write_batch(path, records)
+            run.save_vacancies(path, records)
         counts[result["status"]] += 1
         log(f"  [{n}/{len(todo)}] {result['status']:6} {time.monotonic() - t:5.1f} s  {result['question'][:60]}")
     checked = sum(counts.values())
@@ -59,6 +64,8 @@ def main(argv=None):
     d.add_argument("--source", action="append", default=[], help="a link you checked (up to two)")
     args = p.parse_args(argv)
 
+    if args.cmd in ("run", "check") and (not args.name or "/" in args.name or args.name in (".", "..")):
+        p.error("batch name must be one filename component")
     if args.cmd == "run":
         try:
             run.run(bank.BATCH_DIR / f"{args.name}.jsonl", args.size, log)

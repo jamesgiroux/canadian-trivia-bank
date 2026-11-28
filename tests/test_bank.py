@@ -47,13 +47,26 @@ class ValidateTest(unittest.TestCase):
                 bank.categories()
 
     def test_options_cannot_use_reader_choices(self):
-        for choice in ("not stated", "another answer"):
+        for choice in ("not stated", "another answer", "ruled out"):
             self.assertTrue(bank.validate(rec(answer=choice)))
             self.assertTrue(bank.validate(rec(wrong=(choice, "A", "B"))))
 
     def test_duplicate_urls_are_one_source_even_with_different_titles(self):
         links = [TWO[0], {**TWO[0], "title": "Redirect"}]
         self.assertTrue(bank.validate(rec(status="passed", sources=links), published=True))
+
+    def test_source_groups_use_final_document_and_accept_saved_group_keys(self):
+        alias = "https://EXAMPLE.org:443/fact#history"
+        url = "https://example.org/fact"
+        old = {"title": "Old", "url": alias, "group": alias}
+        plain = {"title": "Plain", "url": url}
+        self.assertFalse(bank.validate(rec(status="passed", sources=[old, TWO[0]]), published=True))
+        self.assertTrue(bank.validate(rec(status="passed", sources=[old, plain]), published=True))
+        self.assertEqual([s["url"] for s in bank.select_sources([old, plain], [url])], [url])
+        for distinct in ("https://example.org:444/fact", url + "?page=2"):
+            self.assertNotEqual(bank.source_group(alias), bank.source_group(distinct))
+        verse = {**old, "url": "https://bible-api.com/Genesis", "group": "https://bible-api.com/Genesis"}
+        self.assertTrue(bank.validate(rec(status="passed", sources=[verse, plain]), published=True))
 
     def test_nested_fields_match_the_public_schema(self):
         good = rec(status="passed", sources=TWO)
@@ -132,12 +145,21 @@ class BuildTest(unittest.TestCase):
         self.assertEqual(out["categories"], [{"id": "canadian-geography", "name": "Geography of Canada"}])
         self.assertIsNone(out["questions"][0]["decade"])
         self.assertNotIn("status", out["questions"][0])
-        self.assertEqual(counts["review"], 1)
-        self.assertIn(held["question"], (self.dir / "review.md").read_text())
+        self.assertEqual((counts["passed"], counts["review"]), (1, 2))
+        review = (self.dir / "review.md").read_text()
+        for text in (held["question"], thin["id"], "needs 2 source", "Questions to review: 2"):
+            self.assertIn(text, review)
+        self.assertEqual(bank.decide(thin["id"], "drop", (), self.batches)["status"], "dropped")
 
     def test_duplicates_appear_once(self):
-        _, out = self.build(rec(status="passed", sources=TWO), rec(status="passed", sources=TWO))
+        good = rec(status="passed", sources=TWO)
+        counts, out = self.build(good, good.copy())
         self.assertEqual(out["count"], 1)
+        self.assertEqual((counts["passed"], counts["review"]), (1, 1))
+        self.assertIn("duplicate", (self.dir / "review.md").read_text().lower())
+        bank.decide(good["id"], "drop", (), self.batches)
+        self.assertEqual([r["status"] for r in bank.read_batch(self.batches / "001.jsonl")],
+                         ["passed", "dropped"])
 
     def test_build_replaces_each_output_atomically(self):
         self.build(rec(status="passed", sources=TWO))

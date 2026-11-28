@@ -11,6 +11,7 @@ import urllib.request
 import urllib.robotparser
 from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
+from http.client import IncompleteRead
 from pathlib import Path
 
 from . import bank
@@ -20,6 +21,7 @@ CACHE_DIR = Path(__file__).resolve().parent.parent / ".cache" / "web"
 MIN_INTERVAL = 1.0  # seconds between calls to the same host
 _next_allowed = {}
 MAX_PAGE = 2 * 1024 * 1024
+RETRIES = 5
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -30,22 +32,44 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 _open = urllib.request.build_opener(NoRedirect()).open
 
 
-def request(url, allowed=None):
+def is_outage(exc):
+    if isinstance(exc, urllib.error.HTTPError):
+        return exc.code in (408, 429) or 500 <= exc.code < 600
+    return isinstance(exc, (OSError, IncompleteRead))
+
+
+def open_url(url):
+    host = urllib.parse.urlsplit(url).hostname
+    wait = _next_allowed.get(host, 0) - time.monotonic()
+    if wait > 0:
+        time.sleep(wait)
+    interval = {"bible-api.com": 2.5, "opentdb.com": 5.5}.get(host, MIN_INTERVAL)
+    _next_allowed[host] = time.monotonic() + interval
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    try:
+        return _open(req, timeout=30)
+    except urllib.error.HTTPError as exc:
+        if exc.headers.get("Retry-After"):
+            backoff(host, exc.headers["Retry-After"], 5)
+        raise
+
+
+def request(url, allowed=None, read=None):
     for _ in range(6):
         if not bank.valid_link(url) or allowed and not allowed(url):
             raise ValueError("URL is insecure or disallowed by robots.txt")
-        host = urllib.parse.urlsplit(url).hostname
-        wait = _next_allowed.get(host, 0) - time.monotonic()
-        if wait > 0:
-            time.sleep(wait)
-        interval = {"bible-api.com": 2.5, "opentdb.com": 5.5}.get(host, MIN_INTERVAL)
-        _next_allowed[host] = time.monotonic() + interval
-        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
         try:
-            return _open(req, timeout=30), url
+            if read is None:
+                return open_url(url), url
+            for attempt in range(1, RETRIES + 1):
+                try:
+                    with open_url(url) as resp:
+                        return read(resp), url
+                except (OSError, IncompleteRead) as exc:
+                    if not is_outage(exc):
+                        raise
+                    retry_delay(exc, attempt, RETRIES)
         except urllib.error.HTTPError as exc:
-            if exc.headers.get("Retry-After"):
-                backoff(host, exc.headers["Retry-After"], 5)
             if exc.code not in (301, 302, 303, 307, 308) or not exc.headers.get("Location"):
                 raise
             with exc:
@@ -67,6 +91,17 @@ def backoff(host, header, default):
     print(f"  web: {host} asked to wait {max(0, pause):.0f} s", file=sys.stderr, flush=True)
 
 
+def retry_delay(exc, attempt, limit):
+    if isinstance(exc, urllib.error.HTTPError):
+        if not exc.headers.get("Retry-After"):
+            backoff(urllib.parse.urlsplit(exc.url).hostname, None, 5 * attempt)
+        exc.close()
+    if attempt == limit:
+        raise exc
+    if not isinstance(exc, urllib.error.HTTPError):
+        time.sleep(2 * attempt)
+
+
 def read_cache(path):
     try:
         return json.loads(path.read_text(encoding="utf-8"))
@@ -78,7 +113,7 @@ def cache_key(url):
     return CACHE_DIR / (hashlib.sha1(url.encode()).hexdigest() + ".json")
 
 
-def get_json(url, params=None, cache=True, retries=5):
+def get_json(url, params=None, cache=True, retries=RETRIES):
     if params:
         url += "?" + urllib.parse.urlencode(params)
     key = cache_key(url)
@@ -103,18 +138,10 @@ def get_json(url, params=None, cache=True, retries=5):
                     raise RuntimeError(f"{host} kept lagging")
                 continue
             break
-        except urllib.error.HTTPError as e:
-            if e.code not in (429, 500, 502, 503, 504):
+        except (OSError, ValueError) as exc:
+            if isinstance(exc, urllib.error.HTTPError) and exc.code not in (429, 500, 502, 503, 504):
                 raise
-            if not e.headers.get("Retry-After"):
-                backoff(urllib.parse.urlsplit(e.url).hostname, None, 5 * attempt)
-            e.close()
-            if attempt == retries:
-                raise
-        except (OSError, ValueError):
-            if attempt == retries:
-                raise
-            time.sleep(2 * attempt)
+            retry_delay(exc, attempt, retries)
     if isinstance(data, dict) and "error" in data:
         raise RuntimeError(f"{host} returned an error: {data['error']}")
     if cache:
@@ -137,17 +164,23 @@ def robots_allows(url):
     rules = read_cache(key)
     if not isinstance(rules, str):
         try:
-            resp, _ = request(robots_url)
-            with resp:
-                rules = read_text(resp, errors="strict")
+            rules, _ = request(robots_url, read=lambda resp: read_text(resp, errors="strict"))
         except urllib.error.HTTPError as exc:
-            with exc:
-                if exc.code != 404:
-                    return False
+            if is_outage(exc):
+                raise
+            exc.close()
+            if exc.code != 404:
+                return False
             rules = ""
         bank.atomic_write(key, json.dumps(rules))
+    lines = rules.lstrip("\ufeff").splitlines()
     robots = urllib.robotparser.RobotFileParser()
-    robots.parse(rules.splitlines())
+    if any(re.match(r"\s*(?:allow|disallow)\s*:[^#]*[*$]", line, re.I) for line in lines):
+        robots.parse(["User-agent: *", "Disallow: /*/private$"])
+        if robots.can_fetch(USER_AGENT, "/a/private") or not robots.can_fetch(USER_AGENT, "/a/private/x"):
+            return False
+        robots = urllib.robotparser.RobotFileParser()
+    robots.parse(lines)
     return robots.can_fetch(USER_AGENT, url)
 
 
@@ -195,17 +228,22 @@ def page(url):
     cached = read_cache(key)
     if isinstance(cached, dict):
         return cached
+
+    def html(resp):
+        if resp.headers.get("Content-Type", "").partition(";")[0].strip().lower() != "text/html":
+            raise ValueError("not HTML")
+        return read_text(resp)
+
     try:
-        resp, final = request(url, robots_allows)
-        with resp:
-            if resp.headers.get("Content-Type", "").partition(";")[0].strip().lower() != "text/html":
-                return None
-            parser = VisibleText()
-            parser.feed(read_text(resp))
-            parser.close()
+        text, final = request(url, robots_allows, read=html)
+        parser = VisibleText()
+        parser.feed(text)
+        parser.close()
     except (ValueError, OSError, LookupError) as exc:
         if isinstance(exc, urllib.error.HTTPError):
             exc.close()
+        if is_outage(exc):
+            raise
         return None
     result = {"url": final, "group": bank.source_group(final), "title": final, "text": parser.text(),
               "listed_url": url}

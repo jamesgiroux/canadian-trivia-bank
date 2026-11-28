@@ -24,6 +24,7 @@ STATUSES = ("draft", "passed", "review", "dropped")
 ORIGINS = ("opentdb", "original")
 NOT_STATED = "not stated"
 ANOTHER_ANSWER = "another answer"
+RULED_OUT = "ruled out"
 OPENTDB_CREDIT = "Open Trivia DB (https://opentdb.com), CC BY-SA 4.0"
 PUBLIC_FIELDS = ("id", "question", "answer", "wrong", "category", "decade", "difficulty",
                  "canadian", "origin", "checked_by", "sources")
@@ -120,11 +121,26 @@ def new_record(question, answer, wrong, category, difficulty, canadian, origin,
 
 
 def source_group(url):
-    return "bible" if urlsplit(url).hostname.rstrip(".").lower() == "bible-api.com" else url
+    parts = urlsplit(url)
+    host = parts.hostname.rstrip(".")
+    if host == "bible-api.com":
+        return "bible"
+    if ":" in host:
+        host = f"[{host}]"
+    if parts.port not in (None, 443):
+        host += f":{parts.port}"
+    return parts._replace(netloc=host, fragment="", path=parts.path or "/").geturl()
 
 
 def listed(source, pages):
     return source["url"] in pages or source.get("listed_url") in pages
+
+
+def valid_group(source):
+    group = source_group(source["url"])
+    saved = source.get("group", group)
+    # Older non-Bible sources stored the unnormalized final URL as their group.
+    return saved == group or group != "bible" and saved == source["url"]
 
 
 def select_sources(sources, pages=()):
@@ -149,7 +165,7 @@ def validate(rec, published=False):
         options = [normalize(o) for o in [rec["answer"], *wrong]]
         if len(set(options)) != 4:
             problems.append("the four options are not all different")
-        if NOT_STATED in options or ANOTHER_ANSWER in options:
+        if {NOT_STATED, ANOTHER_ANSWER, RULED_OUT}.intersection(options):
             problems.append("an option is a reserved reader choice")
     if not isinstance(rec.get("question"), str) or rec.get("id") != make_id(rec["question"]):
         problems.append("id does not match the question")
@@ -184,7 +200,7 @@ def validate(rec, published=False):
     if not isinstance(sources, list) or len(sources) > 2 or not all(
             isinstance(s, dict) and set(s) <= {"url", "title", "group", "listed_url"}
             and isinstance(s.get("title"), str) and valid_link(s.get("url"))
-            and ("group" not in s or s["group"] == source_group(s["url"]))
+            and valid_group(s)
             and ("listed_url" not in s or valid_link(s["listed_url"]))
             for s in sources):
         problems.append("sources must be at most two titled HTTPS links")
@@ -224,6 +240,28 @@ def valid_link(url):
             for label in host.split("."))
     except (ValueError, UnicodeError):
         return False
+
+
+def publication_problems(rec, published_ids):
+    if rec["id"] in published_ids:
+        return ["duplicate of an already published question"]
+    return validate(rec, published=True)
+
+
+def published_records(records, earlier_ids=()):
+    seen = set(earlier_ids)
+    for rec in records:
+        if rec["status"] == "passed" and not publication_problems(rec, seen):
+            seen.add(rec["id"])
+            yield rec
+
+
+def batch_pass_count(path, rows):
+    ids = {r["id"] for r in rows if r["status"] == "passed"}
+    earlier = (r for p in path.parent.glob("*.jsonl") if p < path
+               for r in read_batch(p) if r["id"] in ids)
+    earlier_ids = {r["id"] for r in published_records(earlier)}
+    return sum(1 for _ in published_records(rows, earlier_ids))
 
 
 def read_batch(path):
@@ -282,19 +320,24 @@ def build(batch_dir=BATCH_DIR, bank_file=BANK_FILE, review_file=REVIEW_FILE,
     batches = {p: read_batch(p) for p in sorted(Path(batch_dir).glob("*.jsonl"))}
     cats = categories()
     exported = {p: [] for p in batches}
-    seen, passed, review, counts = set(), [], [], {s: 0 for s in STATUSES}
+    seen, passed, review, invalid = set(), [], [], []
+    counts = {s: 0 for s in STATUSES}
     for path, rec in ((p, r) for p, rows in batches.items() for r in rows):
-        counts[rec["status"]] += 1
-        if rec["id"] in seen:
-            continue
-        seen.add(rec["id"])
-        if rec["status"] == "passed" and not validate(rec, published=True):
+        status = rec["status"]
+        if status == "passed":
+            problems = publication_problems(rec, seen)
+            if problems:
+                counts["review"] += 1
+                invalid.append((path.stem, rec["id"], "; ".join(problems)))
+                continue
+            seen.add(rec["id"])
             question = {k: rec[k] for k in PUBLIC_FIELDS}
             question["sources"] = [{k: s[k] for k in ("url", "title")} for s in rec["sources"]]
             passed.append(question)
             exported[path].append(question)
-        elif rec["status"] == "review" and not validate(rec):
+        elif status == "review" and not validate(rec):
             review.append(rec)
+        counts[status] += 1
     passed.sort(key=lambda r: (r["category"], r["id"]))
     in_use = {r["category"] for r in passed}
     bank = {
@@ -307,24 +350,26 @@ def build(batch_dir=BATCH_DIR, bank_file=BANK_FILE, review_file=REVIEW_FILE,
         "questions": passed,
     }
     atomic_write(bank_file, json.dumps(bank, ensure_ascii=False, indent=1) + "\n")
-    atomic_write(review_file, review_markdown(review))
+    atomic_write(review_file, review_markdown(review, invalid))
     directory = Path(reports_dir) if reports_dir else Path(review_file).parent / "reports"
     for path, rows in batches.items():
         others = (r for p, batch in batches.items() if p != path for r in batch)
         tries = run.try_counts(path, rows, cats, others)
+        tries.pop(run.VACANCIES, None)
         atomic_write(directory / (path.stem + ".md"), report.markdown(path, rows, exported[path], cats, tries))
     return counts
 
 
-def review_markdown(records):
+def review_markdown(records, invalid=()):
+    from .check import reading_verdict
     from .report import escape, link
 
-    lines = ["# Review list", "",
+    lines = ["# Review list", "", f"Questions to review: {len(records) + len(invalid)}", "",
              "These questions did not pass the automatic check. For each one, run",
              "`python3 -m triviabank decide <id> pass` or `python3 -m triviabank decide <id> drop`.",
              "A question you pass needs at least one source link. If it has none, add one:",
              "`python3 -m triviabank decide <id> pass --source https://...`", ""]
-    if not records:
+    if not records and not invalid:
         lines.append("Nothing to review.")
     for r in records:
         lines += [f"## {escape(r['id'])} ({escape(r['category'])}, {escape(r['difficulty'])})", "",
@@ -332,10 +377,35 @@ def review_markdown(records):
                   f"- Answer: {escape(r['answer'])}",
                   f"- Wrong: {', '.join(map(escape, r['wrong']))}",
                   f"- Checker: {escape(r.get('note') or 'no note')}"]
-        lines += [f"- {link(e)} says {escape(e['says'])}: “{escape(e['quote'])}”"
+        lines += [f"- {link(e)} {escape(reading_verdict(e))}: “{escape(e['quote'])}”"
                   for e in r.get("evidence", [])]
         lines.append("")
+    if invalid:
+        lines += [f"## Saved passes excluded from the bank ({len(invalid)})", "",
+                  "Use `python3 -m triviabank decide <id> drop` to drop a listed record.", ""]
+        lines += [f"- {escape(rid)} (batch {escape(batch)}): {escape(reason)}"
+                  for batch, rid, reason in invalid]
     return "\n".join(lines) + "\n"
+
+
+def decision_target(batch_dir, record_id, verdict):
+    first = None
+    published_ids = set()
+    for path in sorted(Path(batch_dir).glob("*.jsonl")):
+        for i, rec in enumerate(read_batch(path)):
+            if rec["id"] != record_id:
+                continue
+            if first is None:
+                first = path, i
+            if verdict != "drop":
+                return first
+            if rec["status"] == "passed":
+                if publication_problems(rec, published_ids):
+                    return path, i
+                published_ids.add(record_id)
+    if first is None:
+        raise KeyError(record_id)
+    return first
 
 
 def decide(record_id, verdict, sources=(), batch_dir=BATCH_DIR):
@@ -343,30 +413,32 @@ def decide(record_id, verdict, sources=(), batch_dir=BATCH_DIR):
 
     `sources` are extra links that the person checked.
     """
+    from .run import save_vacancies
+
     if verdict not in ("pass", "drop"):
         raise ValueError("verdict must be pass or drop")
     if not all(valid_link(url) for url in sources):
         raise ValueError("each source needs an HTTPS URL with a valid host")
-    for path in sorted(Path(batch_dir).glob("*.jsonl")):
-        with locked_batch(path) as records:
-            for rec in records:
-                if rec["id"] != record_id:
-                    continue
-                # A passed question can be dropped later, when someone finds a mistake.
-                if rec["status"] != "review" and (verdict, rec["status"]) != ("drop", "passed"):
-                    raise ValueError(f"{record_id} is {rec['status']}, so it cannot {verdict}")
-                if verdict == "pass":
-                    links = [{"url": u, "title": u} for u in sources]
-                    pages = topic_pages(category_info(rec["category"]), rec.get("topic"))
-                    new = {**rec, "status": "passed", "checked_by": "person",
-                           "sources": select_sources(links + rec.get("sources", []), pages)}
-                    problems = validate(new, published=True)
-                    if problems:
-                        raise ValueError(f"{record_id} cannot pass: {'; '.join(problems)}")
-                    rec.update(new)
-                else:
-                    rec.update(status="dropped", checked_by=None)
-                rec["note"] = (rec.get("note", "") + " | decided by hand").strip(" |")
-                write_batch(path, records)
-                return rec
-    raise KeyError(record_id)
+    path, i = decision_target(batch_dir, record_id, verdict)
+    with locked_batch(path) as records:
+        if i >= len(records) or records[i]["id"] != record_id:
+            raise ValueError(f"{record_id} changed during the decision")
+        rec = records[i]
+        if rec["status"] != "review" and (verdict, rec["status"]) != ("drop", "passed"):
+            raise ValueError(f"{record_id} is {rec['status']}, so it cannot {verdict}")
+        if verdict == "pass":
+            links = [{"url": u, "title": u} for u in sources]
+            pages = topic_pages(category_info(rec["category"]), rec.get("topic"))
+            new = {**rec, "status": "passed", "checked_by": "person",
+                   "sources": select_sources(links + rec.get("sources", []), pages)}
+            problems = validate(new, published=True)
+            if problems:
+                raise ValueError(f"{record_id} cannot pass: {'; '.join(problems)}")
+        else:
+            new = {**rec, "status": "dropped", "checked_by": None}
+        save_vacancies(path, records)
+        new["note"] = (rec.get("note", "") + " | decided by hand").strip(" |")
+        records[i] = new
+        write_batch(path, records)
+        save_vacancies(path, records)
+        return new

@@ -177,10 +177,13 @@ def snak_value(snak, qualifier=False):
         return (v["text"], False) if v.get("language") == "en" else None
     if kind == "time":
         # Precision 9 is a year, 10 a month, 11 a day.
+        precision = v.get("precision")
+        if precision not in (9, 10, 11):
+            return None
         year, month, day = v["time"].split("T")[0].lstrip("+-").split("-")
         year = ("-" if v["time"].startswith("-") else "") + str(int(year))
         parts = [year, month, day]
-        return "-".join(parts[:{9: 1, 10: 2}.get(v.get("precision"), 3)]), False
+        return "-".join(parts[:precision - 8]), False
     if kind == "quantity":
         amount = v["amount"].lstrip("+")
         unit = v.get("unit", "1").rsplit("/", 1)[-1]

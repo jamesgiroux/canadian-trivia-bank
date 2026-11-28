@@ -4,7 +4,7 @@ import json
 import sys
 from collections import Counter
 
-from . import bank, web, wiki
+from . import bank, llm, web, wiki
 
 STYLE = """The questions are for a Canadian family pub quiz. Players are 13 or older, \
 so pitch them at teens and adults. One person reads each question out loud, then \
@@ -113,27 +113,31 @@ def instructions(cat, decade):
     return text
 
 
+def dropped_item(item, category, decade, note):
+    return {**_record(item, category, decade, "opentdb", note), "status": "dropped"}
+
+
 def refine(item, category, chat, decade=None):
     """Turn one Open Trivia DB item into a record. Dropped items keep the original text."""
     user = instructions(bank.category_info(category), decade) + "\n" + json.dumps(item, ensure_ascii=False)
 
-    def dropped(note):
-        return {**_record(item, category, decade, "opentdb", note), "status": "dropped"}
-
     try:
         out = chat(REFINE_SYSTEM, user, REFINE_SCHEMA)
     except RuntimeError as exc:
-        return dropped(f"refinement failed: {exc}")
+        return dropped_item(item, category, decade, f"refinement failed: {exc}")
     try:
         action = out["action"]
         if action == "drop":
-            return dropped("refine: " + out["reason"])
+            return dropped_item(item, category, decade, "refine: " + out["reason"])
         if action not in ("keep", "rewrite"):
             raise ValueError(f"unknown action {action!r}")
         rec = _record(out, category, decade, "opentdb", f"refine {action}: {out['reason']}")
     except (KeyError, ValueError, TypeError) as exc:
-        return dropped(f"refinement failed: {exc}")
-    return validated(rec)
+        return dropped_item(item, category, decade, f"refinement failed: {exc}")
+    rec = validated(rec)
+    if rec["status"] == "dropped":
+        return dropped_item(item, category, decade, rec["note"])
+    return rec
 
 
 def topic_titles(cat, count, used, prompt, chat):
@@ -176,6 +180,8 @@ def generate(category, count, used_urls, chat, get=web.get_json, per_article=2, 
             out = chat(GENERATE_SYSTEM, f"{prompt} Write {amount} questions.\n"
                        f"Article: {art['title']}\n\n{text}", GENERATE_SCHEMA, temperature=0.5)
             questions = out["questions"][:amount]
+        except llm.BadReply:
+            raise
         except (RuntimeError, KeyError, TypeError, ValueError) as exc:
             print(f"  skipping {art['title']}: {exc}", file=sys.stderr)
             continue

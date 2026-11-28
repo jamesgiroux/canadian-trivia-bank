@@ -32,7 +32,9 @@ text, never your own knowledge.
 text does not plainly state the fact that the question asks for. A text that only \
 mentions an option, or says something related, is "not stated".
 - If the text plainly states a different answer from all four options, choose \
-"another answer" and put that answer in other_answer. Otherwise leave other_answer empty.
+"another answer" and put that answer in other_answer. If the text explicitly denies
+that one of the options answers the question, choose "ruled out" and copy that
+option into other_answer. Otherwise leave other_answer empty.
 - quote: the sentence or line from the text that states the fact, copied exactly, \
 word for word. The page title may identify the subject of the sentence. Leave the \
 quote empty for "not stated"."""
@@ -46,7 +48,7 @@ about. Extra details that only help to identify it, such as a person's age or th
 year of a film, are checked later and may be missing. If the quote contradicts a \
 detail, it does not prove the answer.
 
-- missing: each part of the main fact that the quote does not state. Write "nothing" \
+- missing: each part of the fact that the quote omits or contradicts. Write "nothing" \
 if it states all of it. Examples: for "Which city hosted the 1988 Winter Olympics?", \
 the quote "Calgary is a city in Alberta" misses the link to the Olympics. For "Which \
 Toronto tower, 553 metres tall, opened in 1976?", the quote "The CN Tower opened in \
@@ -55,6 +57,11 @@ Toronto tower, 553 metres tall, opened in 1976?", the quote "The CN Tower opened
 
 PROVE_SCHEMA = {"type": "object", "required": ["missing", "proves"], "properties": {
     "missing": {"type": "string"}, "proves": {"type": "boolean"}}}
+
+DENIAL_SYSTEM = """Does the quote explicitly deny that the supplied answer answers
+the question? Use the title only to identify the subject. In missing, give what
+is missing or contradicted, or "nothing" for an explicit denial. Set proves to
+true only if the quote proves the denial."""
 
 WORDING_SYSTEM = """You are a player in a family pub quiz. You hear only this question and \
 its four options. You have no article or other context.
@@ -116,6 +123,8 @@ eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eightee
 nineteen twenty""".split())}
 PUNCTUATION = str.maketrans({**dict.fromkeys("‐‑‒–\u2014―−", "-"),
                              **dict.fromkeys("‘’‚‛", "'"), **dict.fromkeys("“”„‟", '"')})
+ABBREVIATIONS = set("mr mrs ms dr st sr jr prof rev gen capt lieut vs etc approx dept fig no inc ltd".split())
+SENTENCE_BREAK = re.compile(r"([\w.]+)([.!?])\s+(?=[A-Z])")
 
 
 def key_words(text, keep_units=False):
@@ -126,6 +135,28 @@ def key_words(text, keep_units=False):
              for w in re.findall(r"[+-]?(?:\d+(?:\.\d+)?|\.\d+)|[^\W\d_]+|%", text)}
     ignored = LOOSE if keep_units else LOOSE.union(UNITS.values())
     return words - ignored or words
+
+
+def quote_context(text, start, end, whole_line):
+    left = text.rfind("\n", 0, start) + 1
+    right = text.find("\n", end)
+    right = len(text) if right < 0 else right
+    paragraph = text[left:right]
+    if whole_line:
+        return paragraph
+    for stop in SENTENCE_BREAK.finditer(text, left, right):
+        word, mark = stop.groups()
+        if mark == ".":
+            if "." in word or len(word) == 1 or word.casefold() in ABBREVIATIONS:
+                continue
+            if word.istitle() and len(word) <= 5:
+                return paragraph
+        if stop.end() <= start:
+            left = stop.end()
+        elif stop.end() >= end:
+            right = stop.end(2)
+            break
+    return text[left:right]
 
 
 def matched_quote(text, quote, whole_line=False):
@@ -145,13 +176,9 @@ def matched_quote(text, quote, whole_line=False):
         start, end = match.span()
         if start in inside_number or end in inside_number:
             continue
-        if whole_line:
-            # Wikidata puts the qualifiers on the same line as the claim.
-            start = text.rfind("\n", 0, start) + 1
-            end = text.find("\n", end)
-            if end == -1:
-                end = len(text)
-        return text[start:end]
+        if "\n" in text[start:end]:
+            continue
+        return quote_context(text, start, end, whole_line)
     return ""
 
 
@@ -167,17 +194,26 @@ def read_source(rec, source, chat):
     """
     options = sorted([rec["answer"], *rec["wrong"]])
     schema = {"type": "object", "required": ["option", "other_answer", "quote"], "properties": {
-        "option": {"type": "string", "enum": [*options, bank.NOT_STATED, bank.ANOTHER_ANSWER]},
+        "option": {"type": "string", "enum": [*options, bank.NOT_STATED, bank.ANOTHER_ANSWER, bank.RULED_OUT]},
         "other_answer": {"type": "string"},
         "quote": {"type": "string"}}}
     out = chat(READ_SYSTEM, json.dumps({"question": rec["question"], "options": options},
                                        ensure_ascii=False)
                + f"\n\nText: {source['title']}\n{source['text']}", schema, temperature=0)
-    quote = matched_quote(source["text"], out["quote"],
-                          whole_line=source["url"].startswith("https://www.wikidata.org/wiki/"))
-    says = proven_answer(rec, source, out, quote, chat)
+    line = "listed_url" in source or source["url"].startswith(
+        ("https://www.wikidata.org/wiki/", "https://en.wiktionary.org/wiki/"))
+    quote = matched_quote(source["text"], out["quote"], whole_line=line)
     link = {k: source[k] for k in ("url", "title", "listed_url") if k in source}
-    return {**link, "group": bank.source_group(link["url"]), "says": says, "quote": quote if says else ""}
+    if out["option"] == bank.RULED_OUT:
+        option = out["other_answer"]
+        says = None
+        if quote and option in options and proves(rec, option, quote, source, chat, DENIAL_SYSTEM):
+            if option == rec["answer"]:
+                link["denies"] = option
+    else:
+        says = proven_answer(rec, source, out, quote, chat)
+    return {**link, "group": bank.source_group(link["url"]), "says": says,
+            "quote": quote if says or "denies" in link else ""}
 
 
 def proven_answer(rec, source, reply, quote, chat):
@@ -191,22 +227,25 @@ def proven_answer(rec, source, reply, quote, chat):
             return None
         answer = rec["answer"]
         words, correct = key_words(choice, keep_units=True), key_words(answer, keep_units=True)
-        if words == correct:
-            choice = answer
-        elif (words < correct or correct < words) and key_words(answer) <= named:
+        if choice != answer and (words <= correct or correct <= words) and key_words(answer) <= named:
             if proves(rec, answer, quote, source, chat):
                 return answer
-    if choice not in (bank.NOT_STATED, bank.ANOTHER_ANSWER) and key_words(choice) <= named:
+    if choice not in (bank.NOT_STATED, bank.ANOTHER_ANSWER, bank.RULED_OUT) and key_words(choice) <= named:
         if proves(rec, choice, quote, source, chat):
             return choice
     return None
 
 
-def proves(rec, option, quote, source, chat):
-    out = chat(PROVE_SYSTEM, json.dumps({"question": rec["question"], "answer": option,
-                                         "page_title": source["title"], "quote": quote},
-                                        ensure_ascii=False), PROVE_SCHEMA, temperature=0)
-    return out.get("proves") is True
+def proves(rec, option, quote, source, chat, system=PROVE_SYSTEM):
+    prompt = json.dumps({"question": rec["question"], "answer": option,
+                         "page_title": source["title"], "quote": quote}, ensure_ascii=False)
+    for temperature in (0, 0.3):
+        out = chat(system, prompt, PROVE_SCHEMA, temperature=temperature)
+        missing = out["missing"].strip().casefold()
+        complete = missing == "nothing"
+        if missing and out["proves"] is complete:
+            return complete
+    return False
 
 
 def wording_problem(rec, chat):
@@ -253,7 +292,7 @@ def check(rec, chat, get=web.get_json):
             canadian, note = review.get("about_canada") is True, review["note"].strip()
             failed += review_problems(rec, review)
     status = "dropped" if failed else "review" if conflict else "passed"
-    failed += [f"{r['title']} says {r['says']}" for r in conflict]
+    failed += [f"{r['title']} {reading_verdict(r)}" for r in conflict]
     text = "; ".join(failed) or "passed"
     if note:
         text += f". Model: {note}"
@@ -262,6 +301,10 @@ def check(rec, chat, get=web.get_json):
             "sources": [{k: v for k, v in r.items() if k not in ("says", "quote")} for r in selected],
             "evidence": evidence,
             "note": (rec.get("note", "") + " | check: " + text).strip(" |")}
+
+
+def reading_verdict(reading):
+    return "rules out " + reading["denies"] if "denies" in reading else "says " + reading["says"]
 
 
 def review_prompt(rec, evidence):
@@ -321,7 +364,8 @@ def gather(rec, chat, get=web.get_json, max_articles=5):
     for url in bank.topic_pages(cat, rec.get("topic")):
         page = web.page(url)
         if page:
-            sources.insert(0, {**page, "text": wiki.passages(page["text"], wanted, min_length=0)})
+            sources.insert(0, {**page, "listed_url": url,
+                               "text": wiki.passages(page["text"], wanted, min_length=0)})
     return _number(distinct_pages(sources))
 
 

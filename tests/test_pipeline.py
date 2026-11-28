@@ -134,6 +134,8 @@ class DraftTest(unittest.TestCase):
         r = draft.refine(ITEM, "sports", fake_chat(reply))
         self.assertEqual(r["status"], "dropped")
         self.assertIn("invalid", r["note"])
+        self.assertEqual((r["question"], r["answer"], r["origin"]["credit"]),
+                         (ITEM["question"], ITEM["answer"], bank.OPENTDB_CREDIT))
 
     def test_generate_writes_from_wikipedia_articles(self):
         q = {"question": "What is Canada's national winter sport?", "answer": "Ice hockey",
@@ -168,6 +170,11 @@ class DraftTest(unittest.TestCase):
 
 
 class WikidataValueTest(unittest.TestCase):
+    def test_unsupported_or_missing_precision_cannot_supply_a_day(self):
+        for precision in (8, 12, None):
+            value = {"time": "+1980-01-01T00:00:00Z", "precision": precision}
+            self.assertIsNone(wiki.snak_value({"datavalue": {"type": "time", "value": value}}))
+
     def test_bce_dates_keep_sign_and_full_year(self):
         for precision, expected in ((9, "-44"), (10, "-44-03"), (11, "-44-03-15")):
             snak = {"datavalue": {"type": "time", "value": {
@@ -299,13 +306,57 @@ def source(title, text):
 def reader(option, quote, proves=True, other_answer=""):
     def chat(system, user, schema, **kw):
         if system == check.PROVE_SYSTEM:
-            return {"missing": "", "proves": proves}
+            return {"missing": "nothing" if proves else "main fact", "proves": proves}
         return {"option": option, "quote": quote, "other_answer": other_answer}
     return chat
 
 
 class ReadSourceTest(unittest.TestCase):
     TEXT = "Ottawa is the capital city of Canada. Toronto is larger."
+
+    def test_proof_evidence_and_last_check_keep_the_containing_sentence(self):
+        sentence = "Dr. Smith denied that I. M. Pei called Ottawa the U.S. capital."
+        text = "The account survived. " + sentence + " It was published later."
+        for url, listed, expected in (
+                (source("X", "")["url"], False, sentence),
+                ("https://en.wiktionary.org/wiki/X", False, text),
+                ("https://example.org/X", True, text)):
+            page = {**source("X", "An earlier line.\n" + text), "url": url}
+            if listed:
+                page["listed_url"] = url
+            chat = mock.Mock(side_effect=[{"option": "Ottawa", "quote": "Ottawa the U.S. capital"},
+                                          {"missing": "nothing", "proves": True}])
+            evidence = check.read_source(REC, page, chat)
+            with self.subTest(url=url):
+                self.assertEqual(json.loads(chat.call_args.args[1])["quote"], expected)
+                self.assertEqual(evidence["quote"], expected)
+                self.assertIn(expected, json.loads(check.review_prompt(REC, [evidence]))["evidence"][0])
+
+    def test_ambiguous_abbreviation_keeps_its_paragraph(self):
+        for title in ("Prof.", "Capt.", "Lieut."):
+            text = f"The account credited {title} Green with choosing Ottawa."
+            self.assertEqual(check.matched_quote(text, "Green with choosing Ottawa"), text)
+
+    def test_reordered_answer_gets_its_own_proof(self):
+        page = source("River", "The river flows from west to east.")
+        chat = mock.Mock(side_effect=[
+            {"option": "another answer", "other_answer": "west to east", "quote": page["text"]},
+            {"proves": False, "missing": "wrong direction"}, {"proves": True, "missing": "nothing"}])
+        out = check.read_source({**REC, "answer": "east to west"}, page, chat)
+        self.assertEqual(out["says"], "west to east")
+        self.assertEqual([json.loads(c.args[1])["answer"] for c in chat.call_args_list[1:]],
+                         ["east to west", "west to east"])
+
+    def test_inconsistent_proof_is_retried_then_fails_closed(self):
+        page = source("X", "Ottawa is a city.")
+        for verdict, missing in ((True, "capital status"), (False, "nothing"), (False, " ")):
+            for recovered in (False, True):
+                bad = {"proves": verdict, "missing": missing}
+                last = {"proves": True, "missing": "nothing"} if recovered else bad
+                chat = mock.Mock(side_effect=[{"option": "Ottawa", "quote": page["text"]}, bad, last])
+                with self.subTest(verdict=verdict, recovered=recovered):
+                    out = check.read_source(REC, page, chat)
+                    self.assertEqual((chat.call_count, out["says"]), (3, "Ottawa" if recovered else None))
 
     def read(self, option, quote, rec=REC, text=TEXT):
         return check.read_source(rec, source("X", text), reader(option, quote))["says"]
@@ -379,7 +430,8 @@ class ReadSourceTest(unittest.TestCase):
 
         def chat(system, user, schema, **kw):
             if system == check.PROVE_SYSTEM:
-                return {"proves": json.loads(user)["answer"] == "86 kilometres", "missing": ""}
+                correct_unit = json.loads(user)["answer"] == "86 kilometres"
+                return {"proves": correct_unit, "missing": "nothing" if correct_unit else "unit"}
             return {"option": "another answer", "other_answer": "86 kilometres", "quote": quote}
 
         out = check.read_source({**REC, "answer": "86 metres"}, source("X", quote), chat)
@@ -474,6 +526,47 @@ class GatherTest(unittest.TestCase):
 
 class CheckTest(unittest.TestCase):
     """Runs check() with a fake model and fake Wikipedia. Each page says one city."""
+
+    def test_only_a_verified_denial_of_the_marked_option_conflicts(self):
+        for option, quote, verdicts, status in (
+                ("Ottawa", "Ottawa is not the capital.", [True], "review"),
+                ("Toronto", "Toronto is not the capital.", [True], "passed"),
+                ("Ottawa", "Invented Ottawa quote.", [], "passed"),
+                ("Ottawa", "Ottawa is not the capital.", [False], "passed"),
+                ("Ottawa", "Ottawa is not the capital.", [None, None], "passed"),
+                ("Ottawa", "Ottawa is not the capital.", [None, True], "review")):
+            with self.subTest(option=option, quote=quote, verdicts=verdicts):
+                remaining = list(verdicts)
+                yes = "Ottawa is the capital of Canada."
+                pages = [source("A", yes), source("B", yes),
+                         source("C", f"{option} is not the capital.")]
+
+                def chat(system, user, schema, **kw):
+                    if system == check.WORDING_SYSTEM:
+                        return {"clear": True}
+                    if system == check.READ_SYSTEM:
+                        self.assertNotIn('"answer":', user)
+                        choices = schema["properties"]["option"]["enum"]
+                        self.assertIn("ruled out", choices)
+                        if "\nText: C\n" in user:
+                            return {"option": "ruled out", "other_answer": option, "quote": quote}
+                        return {"option": "Ottawa", "other_answer": "", "quote": yes}
+                    if system == check.PROVE_SYSTEM:
+                        return {"proves": True, "missing": "nothing"}
+                    if system == check.REVIEW_SYSTEM:
+                        return GOOD_REVIEW
+                    self.assertIn("den", system.lower())
+                    self.assertEqual(json.loads(user)["answer"], option)
+                    verdict = remaining.pop(0)
+                    return {"proves": verdict is not False,
+                            "missing": "nothing" if verdict is True else "explicit denial"}
+
+                with mock.patch.object(check, "gather", return_value=pages):
+                    out = check.check(REC, chat)
+                self.assertEqual(remaining, [])
+                self.assertEqual(out["status"], status)
+                if status == "review":
+                    self.assertIn(quote, [e["quote"] for e in out["evidence"]])
 
     def run_check(self, says, review=GOOD_REVIEW, extra=(), clear=True):
         """`says` and `extra` list the city named by each page of the two searches."""

@@ -9,6 +9,16 @@ from tests.test_bank import rec, TWO
 
 
 class ReportTest(unittest.TestCase):
+    def test_report_and_review_escape_literal_dollars(self):
+        rows = [{**rec(f"What does $x^{i}$ mean?", answer="$a$", status=status, sources=TWO),
+                 "category": "art"} for i, status in enumerate(("passed", "review"))]
+        bank.write_batch(self.batches / "tiny.jsonl", rows)
+        self.build()
+        for i, path in enumerate((self.report, self.review)):
+            text = path.read_text()
+            self.assertIn(rf"\$x^{i}\$", text)
+            self.assertIn(r"\$a\$", text)
+
     def setUp(self):
         self.root = Path(self.enterContext(tempfile.TemporaryDirectory()))
         self.batches = self.root / "batches"
