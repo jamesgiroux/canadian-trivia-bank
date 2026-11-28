@@ -18,8 +18,10 @@ from urllib.parse import quote as urlquote
 
 from . import bank, web, wiki
 
-TITLES_SYSTEM = """Suggest one to three exact English Wikipedia article titles most likely
-to state the answer to this question. Include the article about the question's subject."""
+TITLES_SYSTEM = """Suggest one to three exact English Wikipedia article titles that \
+state the answer to this question. Put the main person, place or thing named in the \
+question first, and the answer second. Example: for "What is the capital of Peru?" \
+and "Lima", suggest "Peru" and "Lima"."""
 TITLES_SCHEMA = {"type": "object", "required": ["titles"], "properties": {
     "titles": {"type": "array", "items": {"type": "string"}, "minItems": 1, "maxItems": 3}}}
 
@@ -60,7 +62,8 @@ its four options. You have no article or other context.
 - missing: what the question leaves out, so that you cannot tell which show, film, \
 event, team, person or place it is about. Write "nothing" if nothing is missing. \
 Example: "Who scored the winning goal in the final?" leaves out which final.
-- mistakes: mistakes in grammar or sense, or "none". Example: "What is the tallest \
+- mistakes: mistakes in grammar, sense or Canadian spelling (US "center" should be \
+"centre"), or "none". The spelling of a proper name or a title is not a mistake. Example: "What is the tallest \
 building, the CN Tower, in metres?" should be "How tall is the CN Tower?".
 - clear: true only if nothing is missing and there are no mistakes."""
 

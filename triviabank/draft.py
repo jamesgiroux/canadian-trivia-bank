@@ -17,6 +17,9 @@ Rules for every question:
 - Metric units: kilometres, kilograms, degrees Celsius. Never miles, feet, pounds or Fahrenheit.
 - The fact is settled and will not change. No current office holders, records that \
 can be broken, "currently", "latest", "as of" or counts that grow.
+- Each question asks for one fact. Cut details that are not needed to answer it: \
+ask "What is the official language of Peru?", not "What is the official, most common \
+language of Peru?".
 - Exactly one option is correct. The three wrong options are clearly wrong, but \
 plausible, and the same kind of thing as the answer.
 - The question makes sense read out loud with no other context: name the film, \
@@ -57,7 +60,8 @@ Choose one action:
 mistakes, odd capital letters or awkward words.
 - rewrite: the fact is good, but something breaks a rule: a spelling mistake, US \
 spelling, imperial units, "NOT", "which of the following", awkward wording, odd \
-capitals, or weak wrong options. Fix it and keep the same fact.
+capitals, two facts in one question, extra details, or weak wrong options. Fix it \
+and keep the same fact.
 - drop: it does not fit the supplied category or decade, it is niche (track lists, featured \
 artists, minor film trivia, video games), it is out of date, it is ambiguous, or you \
 are not sure it is true.
