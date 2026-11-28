@@ -1,4 +1,8 @@
+import json
+import tempfile
 import unittest
+from pathlib import Path
+from unittest import mock
 
 from triviabank import bank, check, draft, opentdb, wiki
 
@@ -30,6 +34,32 @@ def fake_chat(reply):
 
 
 class DraftTest(unittest.TestCase):
+    def test_refinement_error_keeps_credited_original(self):
+        r = draft.refine(ITEM, "sport", mock.Mock(side_effect=RuntimeError("bad reply")))
+        self.assertEqual((r["question"], r["answer"], r["wrong"]),
+                         (ITEM["question"], ITEM["answer"], ITEM["wrong"]))
+        self.assertEqual((r["status"], r["origin"]["credit"]), ("dropped", bank.OPENTDB_CREDIT))
+        self.assertIn("bad reply", r["note"])
+
+    def test_generation_yields_before_later_article_and_continues_after_bad_reply(self):
+        seen = []
+
+        def chat(system, user, schema, **kw):
+            if "topics" in schema["properties"]:
+                return {"topics": ["One", "Two", "Three"]}
+            if "Article: Two\n" in user:
+                raise RuntimeError("bad reply")
+            return {"questions": [{**REC, "question": seen[-1] + "?", "canadian": True}]}
+
+        def get(url, params):
+            seen.append(params["titles"])
+            return {"query": {"pages": [{"title": seen[-1], "extract": "article " * 300}]}}
+
+        records = draft.generate("history", 2, set(), chat, get=get)
+        self.assertEqual(next(records)["question"], "One?")
+        self.assertEqual(seen, ["One"])
+        self.assertEqual([r["question"] for r in records], ["Three?"])
+
     def test_drop_keeps_original_text_and_credit(self):
         r = draft.refine(ITEM, "sport", fake_chat({"action": "drop", "reason": "miles"}))
         self.assertEqual(r["status"], "dropped")
@@ -72,7 +102,7 @@ class DraftTest(unittest.TestCase):
             return {"query": {"pages": [{"title": params["titles"], "extract": text}]}}
 
         used = {"https://en.wikipedia.org/wiki/Used"}
-        recs = draft.generate("sport", 5, used, chat, get=get)
+        recs = list(draft.generate("sport", 5, used, chat, get=get))
         # Two per article. Used is skipped, Stub is too short, Missing has no article.
         self.assertEqual([r["status"] for r in recs], ["draft", "dropped"])
         self.assertIn("not about Canada", recs[1]["note"])
@@ -87,6 +117,11 @@ class DraftTest(unittest.TestCase):
 
 
 class WikidataValueTest(unittest.TestCase):
+    def test_bce_dates_keep_sign_and_full_year(self):
+        for precision, expected in ((9, "-44"), (10, "-44-03"), (11, "-44-03-15")):
+            snak = {"datavalue": {"type": "time", "value": {
+                "time": "-0044-03-15T00:00:00Z", "precision": precision}}}
+            self.assertEqual(wiki.snak_value(snak), (expected, False))
     def test_time_is_cut_to_its_precision(self):
         snak = {"datatype": "time", "datavalue": {"type": "time", "value": {
             "time": "+1867-07-01T00:00:00Z", "precision": 9}}}
@@ -103,6 +138,70 @@ class WikidataValueTest(unittest.TestCase):
 
 
 class WikiTest(unittest.TestCase):
+    def test_qualifiers_keep_dates_and_labelled_roles(self):
+        def item(qid):
+            return {"datavalue": {"type": "wikibase-entityid", "value": {"id": qid}}}
+
+        def get(url, params):
+            if params["props"] == "labels":
+                names = {"P1": "capital", "Q2": "Oldtown", "P3": "end time",
+                         "P4": "cast member", "Q5": "Tom Cruise", "P6": "character role",
+                         "Q7": "Ethan Hunt"}
+                return {"entities": {i: {"labels": {"en": {"value": names[i]}}}
+                                     for i in params["ids"].split("|")}}
+            end = {"datavalue": {"type": "time", "value": {
+                "time": "+1900-01-01T00:00:00Z", "precision": 9}}}
+            return {"entities": {"Q1": {"claims": {
+                "P1": [{"mainsnak": item("Q2"), "qualifiers": {"P3": [end]}}],
+                "P4": [{"mainsnak": item("Q5"), "qualifiers": {"P6": [item("Q7")]}}]}}}}
+
+        text = wiki.wikidata("Q1", set(), get=get)["text"]
+        self.assertIn("capital: Oldtown (end time: 1900)", text)
+        self.assertIn("cast member: Tom Cruise (character role: Ethan Hunt)", text)
+
+    def test_labels_prefer_english_then_mul_and_refresh_cached_ids(self):
+        calls = []
+
+        def get(url, params):
+            calls.append((params["ids"], params["languages"]))
+            ids = params["ids"].split("|")
+            ents = {i: {"labels": {"mul": {"value": "Shared " + i}}} for i in ids}
+            if params["props"] != "labels":
+                ents["Q1"]["claims"] = {"P1": [{"mainsnak": {"datavalue": {
+                    "type": "wikibase-entityid", "value": {"id": "Q2"}}}}]}
+            else:
+                ents["P1"]["labels"]["en"] = {"value": "English property"}
+            return {"entities": ents}
+
+        with tempfile.TemporaryDirectory() as tmp:
+            labels = Path(tmp) / "labels.json"
+            labels.write_text('{"Q2": "Q2"}')
+            with mock.patch.object(wiki, "LABELS_FILE", labels), mock.patch.object(wiki, "_labels", {}), \
+                    mock.patch.object(wiki.web, "get_json", get):
+                out = wiki.wikidata("Q1", set(), get=get)
+            self.assertEqual(out["text"], "Shared Q1: \nEnglish property: Shared Q2")
+            self.assertEqual(json.loads(labels.read_text())["Q2"], "Shared Q2")
+        self.assertEqual(calls, [("Q1", "en|mul"), ("P1|Q2", "en|mul")])
+
+    def test_ranked_passage_keeps_its_sentence_complete(self):
+        paragraph = "Earlier events are recounted here. " * 20 + "The role went to Dr. Smith in Cuba."
+        text = "This unrelated paragraph has enough words to make the cutoff.\n" + paragraph
+        self.assertEqual(wiki.passages(text, {"cuba"}, k=1), paragraph)
+
+    def test_character_name_string_qualifier_is_preserved(self):
+        claim = {"mainsnak": {"datavalue": {"type": "wikibase-entityid", "value": {"id": "Q2"}}},
+                 "qualifiers": {"P3": [{"datatype": "string", "datavalue": {
+                     "type": "string", "value": "Ethan Hunt"}}]}}
+
+        def get(url, params):
+            if params["props"] == "labels":
+                names = {"P1": "cast member", "Q2": "Tom Cruise", "P3": "character name"}
+                return {"entities": {i: {"labels": {"en": {"value": names[i]}}}
+                                     for i in params["ids"].split("|")}}
+            return {"entities": {"Q1": {"claims": {"P1": [claim]}}}}
+
+        self.assertIn("cast member: Tom Cruise (character name: Ethan Hunt)",
+                      wiki.wikidata("Q1", set(), get=get)["text"])
     def test_statements_read_as_property_and_value(self):
         def get(url, params):
             if params["props"] == "labels":
@@ -131,11 +230,11 @@ def source(title, text):
     return {"id": "S1", "title": title, "url": "https://en.wikipedia.org/wiki/" + title, "text": text}
 
 
-def reader(option, quote, proves=True):
+def reader(option, quote, proves=True, other_answer=""):
     def chat(system, user, schema, **kw):
         if system == check.PROVE_SYSTEM:
             return {"missing": "", "proves": proves}
-        return {"option": option, "quote": quote}
+        return {"option": option, "quote": quote, "other_answer": other_answer}
     return chat
 
 
@@ -145,27 +244,102 @@ class ReadSourceTest(unittest.TestCase):
     def read(self, option, quote, rec=REC, text=TEXT):
         return check.read_source(rec, source("X", text), reader(option, quote))["says"]
 
+    def test_proof_receives_original_typography_case_and_sign(self):
+        original = 'The “sample” froze\tat −2.5 °C.'
+        quote = 'the "sample" froze at -2.5 °c.'
+        rec = {**REC, "answer": "-2.5 °C"}
+        chat = mock.Mock(side_effect=[{"option": rec["answer"], "quote": quote, "other_answer": ""},
+                                      {"proves": True, "missing": "nothing"}])
+        out = check.read_source(rec, source("X", original), chat)
+        self.assertEqual(out["quote"], original)
+        self.assertEqual(json.loads(chat.call_args.args[1])["quote"], original)
+
+    def test_quote_cannot_drop_sign_digit_decimal_or_word_boundary(self):
+        for quote, text in (("It froze at 2.", "It froze at −2."), ("2 °C", "−2 °C"),
+                            ("2 °C", "+2 °C"), ("2 °C", "12 °C"), ("2 °C", "0.2 °C"),
+                            ("2", "2.5"), ("Ottawa", "Ottawans"), ("Ottawa", "NotOttawa")):
+            with self.subTest(quote=quote, text=text):
+                answer = "Ottawa" if "Ottawa" in quote else "2"
+                self.assertIsNone(self.read(answer, quote, {**REC, "answer": answer}, text))
+
+    def test_fraction_cannot_be_detached_from_signed_number(self):
+        quote = ".5 degrees"
+        self.assertIsNone(self.read(".5 degrees", quote, {**REC, "answer": quote}, "It was −12.5 degrees."))
+
+    def test_proof_receives_qualifiers_when_reader_copies_only_main_claim(self):
+        page = {"title": "Wikidata: Country", "url": "https://www.wikidata.org/wiki/Q1",
+                "text": "Country: \ncapital: Ottawa (end time: 1900)"}
+        chat = mock.Mock(side_effect=[{"option": "Ottawa", "quote": "capital: Ottawa", "other_answer": ""},
+                                      {"proves": False, "missing": "present-day capital"}])
+        self.assertIsNone(check.read_source(REC, page, chat)["says"])
+        self.assertEqual(json.loads(chat.call_args.args[1])["quote"], page["text"].splitlines()[1])
+
+    def test_page_title_can_supply_name_but_proof_is_required(self):
+        quote = "He played Ethan Hunt."
+        for proven in (True, False):
+            out = check.read_source({**REC, "answer": "Tom Cruise"}, source("Tom Cruise", quote),
+                                    reader("Tom Cruise", quote, proves=proven))
+            self.assertEqual(out["says"], "Tom Cruise" if proven else None)
+
+    def test_unlisted_answer_must_be_named_and_proven(self):
+        quote = "Winnipeg is the capital city of Canada."
+        for text, other, proof, expected in ((quote, "Winnipeg", True, "Winnipeg"),
+                (quote, "Halifax", True, None), (quote, "Winnipeg", False, None),
+                ("A different sentence.", "Winnipeg", True, None)):
+            out = check.read_source(REC, source("X", text), reader("another answer", quote, proof, other))
+            self.assertEqual(out["says"], expected)
+
+    def test_other_wording_of_correct_option_is_not_a_conflict(self):
+        quote = "There are eight planets."
+        out = check.read_source({**REC, "answer": "8"}, source("Planets", quote),
+                                reader("another answer", quote, other_answer="eight"))
+        self.assertIn(out["says"], (None, "8"))
+
+    def test_longer_name_is_an_agreement_only_if_it_proves_the_correct_option(self):
+        quote = "The city of Ottawa is the capital of Canada."
+        answers = []
+
+        def chat(system, user, schema, **kw):
+            if system == check.PROVE_SYSTEM:
+                answers.append(json.loads(user)["answer"])
+                return {"missing": "nothing", "proves": True}
+            return {"option": "another answer", "other_answer": "city of Ottawa", "quote": quote}
+
+        self.assertEqual(check.read_source(REC, source("Capital", quote), chat)["says"], "Ottawa")
+        self.assertEqual(answers, ["Ottawa"])
+
+    def test_a_different_unit_can_be_a_proven_unlisted_answer(self):
+        quote = "It covers 86 kilometres."
+
+        def chat(system, user, schema, **kw):
+            if system == check.PROVE_SYSTEM:
+                return {"proves": json.loads(user)["answer"] == "86 kilometres", "missing": ""}
+            return {"option": "another answer", "other_answer": "86 kilometres", "quote": quote}
+
+        out = check.read_source({**REC, "answer": "86 metres"}, source("X", quote), chat)
+        self.assertEqual(out["says"], "86 kilometres")
+
     def test_real_quote_that_names_the_option_counts(self):
         self.assertEqual(self.read("Ottawa", "Ottawa is the capital city of Canada."), "Ottawa")
 
     def test_invented_quote_does_not_count(self):
-        self.assertEqual(self.read("Ottawa", "Ottawa has been the capital since 1857."), "not stated")
+        self.assertIsNone(self.read("Ottawa", "Ottawa has been the capital since 1857."))
 
     def test_quote_must_name_the_option(self):
-        self.assertEqual(self.read("Ottawa", "Toronto is larger."), "not stated")
-        self.assertEqual(self.read("Ottawa", ""), "not stated")
+        self.assertIsNone(self.read("Ottawa", "Toronto is larger."))
+        self.assertIsNone(self.read("Ottawa", ""))
 
     def test_quote_must_prove_the_answer(self):
         quote = "Ottawa is the capital city of Canada."
         out = check.read_source(REC, source("X", self.TEXT), reader("Ottawa", quote, proves=False))
-        self.assertEqual((out["says"], out["quote"]), ("not stated", ""))
+        self.assertEqual((out["says"], out["quote"]), (None, ""))
 
     def test_model_never_learns_which_option_is_right(self):
         prompts = []
 
         def chat(system, user, schema, **kw):
             prompts.append(user)
-            return {"option": "not stated", "quote": ""}
+            return {"option": "not stated", "quote": "", "other_answer": ""}
 
         check.read_source(REC, source("X", self.TEXT), chat)
         self.assertIn('"options": ["Montreal", "Ottawa", "Toronto", "Vancouver"]', prompts[0])
@@ -184,6 +358,51 @@ class ReadSourceTest(unittest.TestCase):
 
 GOOD_REVIEW = {"options": [{"option": w, "why": "", "also_correct": False} for w in REC["wrong"]],
                "current": True, "about_canada": True, "note": "ok"}
+
+
+class GatherTest(unittest.TestCase):
+    def test_suggested_full_articles_precede_one_search_and_first_item(self):
+        rec = {**REC, "question": "What is Cuba's official language?", "answer": "Spanish"}
+        calls = []
+
+        def page(title, text):
+            return {**source(title, text), "qid": "Q" + title}
+
+        def chat(system, user, schema, **kw):
+            calls.append("suggest")
+            self.assertIn(rec["question"], user)
+            self.assertIn("Spanish", user)
+            titles = schema["properties"]["titles"]
+            self.assertEqual((titles["minItems"], titles["maxItems"]), (1, 3))
+            return {"titles": ["Cuba", "Missing", "Cuban Spanish"]}
+
+        def article(title, **kw):
+            calls.append(title)
+            if title != "Missing":
+                return page(title, "The full article states that the official language is Spanish.")
+
+        def search(query, limit, **kw):
+            calls.append("search")
+            self.assertIn("Spanish", query)
+            self.assertIn("language", query)
+            return [page(t, "Search intro") for t in ("Cuba", "A", "B", "C", "D")][:limit]
+
+        with mock.patch.object(wiki, "article", article), mock.patch.object(wiki, "search", search), \
+                mock.patch.object(wiki, "wikidata", return_value=source("WD", "facts")) as item:
+            found = check.gather(rec, chat)
+        self.assertEqual(calls, ["suggest", "Cuba", "Missing", "Cuban Spanish", "search"])
+        self.assertEqual([p["title"] for p in found], ["Cuba", "Cuban Spanish", "A", "B", "C", "WD"])
+        self.assertIn("full article", found[1]["text"])
+        self.assertEqual(item.call_count, 1)
+        self.assertEqual(item.call_args.args[0], "QCuba")
+
+    def test_redirected_fallback_and_intro_count_once(self):
+        old, new = [{**source(t, "Intro"), "qid": None} for t in ("Old", "New")]
+        article = mock.Mock(side_effect=[None, {**new, "text": "The full article has enough text to be a passage."}])
+        with mock.patch.object(wiki, "article", article), mock.patch.object(wiki, "search", return_value=[old, new]):
+            pages = check.gather(REC, fake_chat({"titles": ["Missing"]}))
+        self.assertEqual([p["url"] for p in pages], [new["url"]])
+        self.assertIn("full article", pages[0]["text"])
 
 
 class CheckTest(unittest.TestCase):
@@ -205,9 +424,13 @@ class CheckTest(unittest.TestCase):
                 searches.append(params["gsrsearch"])
                 hits = second if params["gsrsearch"].startswith('"') else first
                 return {"query": {"pages": hits}}
+            if params["titles"] == "Missing":
+                return {"query": {"pages": [{"title": "Missing", "missing": True}]}}
             return {"query": {"pages": [{"title": params["titles"], "extract": pages[params["titles"]]}]}}
 
         def chat(system, user, schema, **kw):
+            if "titles" in schema["properties"]:
+                return {"titles": ["Missing"]}
             if system == check.REVIEW_SYSTEM:
                 return review
             if system == check.WORDING_SYSTEM:
@@ -215,7 +438,9 @@ class CheckTest(unittest.TestCase):
             if system == check.PROVE_SYSTEM:
                 return {"missing": "nothing", "proves": True}
             text = user.split("\n\nText: ")[1].split("\n", 1)[1]
-            return {"option": text.split(" is the")[0], "quote": text}
+            city = text.split(" is the")[0]
+            return {"option": city if city in [REC["answer"], *REC["wrong"]] else "another answer",
+                    "other_answer": city, "quote": text}
 
         return check.check(REC, chat, get=get), searches
 
@@ -223,7 +448,7 @@ class CheckTest(unittest.TestCase):
         out, searches = self.run_check(["Ottawa", "Ottawa"])
         self.assertEqual((out["status"], out["checked_by"], out["canadian"]), ("passed", "model", True))
         self.assertEqual(len(out["sources"]), 2)
-        self.assertEqual(len(searches), 2)  # no second search needed
+        self.assertEqual(len(searches), 1)
         self.assertEqual(bank.validate(out, published=True), [])
 
     def test_one_agreeing_source_triggers_a_second_search(self):
@@ -231,7 +456,8 @@ class CheckTest(unittest.TestCase):
         self.assertEqual(out["status"], "passed")
         self.assertTrue(searches[-1].startswith('"Ottawa"'))
         out, _ = self.run_check(["Ottawa"])
-        self.assertEqual(out["status"], "review")
+        self.assertEqual(out["status"], "dropped")
+        self.assertEqual(len(out["evidence"]), 1)
         self.assertIn("only 1 source(s) agree", out["note"])
 
     def test_a_source_that_disagrees_sends_it_to_review(self):
@@ -240,12 +466,36 @@ class CheckTest(unittest.TestCase):
         self.assertIn("says Toronto", out["note"])
         self.assertEqual(len(out["evidence"]), 3)
 
+    def test_proven_unlisted_conflict_needs_final_checks_before_review(self):
+        cities = ["Ottawa", "Ottawa", "Winnipeg"]
+        for current, expected in ((True, "review"), (False, "dropped")):
+            out, _ = self.run_check(cities, {**GOOD_REVIEW, "current": current})
+            self.assertEqual(out["status"], expected)
+            self.assertIn("says Winnipeg", out["note"])
+            self.assertEqual(len(out["evidence"]), 3)
+            if not current:
+                self.assertIn("out of date", out["note"])
+
+    def test_final_check_sees_conflicting_evidence_too(self):
+        with mock.patch.object(check, "review_prompt", wraps=check.review_prompt) as prompt:
+            self.run_check(["Ottawa", "Ottawa", "Winnipeg"])
+        evidence = json.loads(check.review_prompt(*prompt.call_args.args))["evidence"]
+        self.assertTrue(any("Winnipeg" in quote for quote in evidence))
+
+    def test_final_check_needs_each_exact_option_once_and_boolean_date(self):
+        rec = {**REC, "wrong": ["−2 °C", "5 °C", "10 °C"]}
+        options = [{"option": w, "also_correct": False} for w in rec["wrong"]]
+        for verdicts in ([{**options[0], "option": "2 °C"}, *options[1:]],
+                         [*options, options[0]], [options[0], options[0], options[2]]):
+            self.assertTrue(check.review_problems(rec, {**GOOD_REVIEW, "options": verdicts}))
+        self.assertTrue(check.review_problems(rec, {"options": options, "current": "false"}))
+
     def test_last_check_can_reject(self):
         also = [{**o, "also_correct": o["option"] == "Toronto"} for o in GOOD_REVIEW["options"]]
         for change, reason in (({"options": also}, "Toronto"), ({"options": []}, "Vancouver"),
                                ({"current": False}, "out of date")):
             out, _ = self.run_check(["Ottawa", "Ottawa"], {**GOOD_REVIEW, **change})
-            self.assertEqual(out["status"], "review", change)
+            self.assertEqual(out["status"], "dropped", change)
             self.assertIn(reason, out["note"])
 
     def test_unclear_question_is_dropped_before_any_search(self):
@@ -253,9 +503,9 @@ class CheckTest(unittest.TestCase):
         self.assertEqual((out["status"], searches), ("dropped", []))
         self.assertIn("the show", out["note"])
 
-    def test_no_sources_goes_to_review(self):
+    def test_no_sources_is_dropped(self):
         out, _ = self.run_check([])
-        self.assertEqual((out["status"], out["sources"]), ("review", []))
+        self.assertEqual((out["status"], out["sources"]), ("dropped", []))
 
 
 if __name__ == "__main__":

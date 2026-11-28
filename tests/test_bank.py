@@ -2,6 +2,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from triviabank import bank
 
@@ -29,6 +30,26 @@ class IdTest(unittest.TestCase):
 
 
 class ValidateTest(unittest.TestCase):
+    def test_options_cannot_use_reader_choices(self):
+        for choice in ("not stated", "another answer"):
+            self.assertTrue(bank.validate(rec(answer=choice)))
+            self.assertTrue(bank.validate(rec(wrong=(choice, "A", "B"))))
+
+    def test_duplicate_urls_are_one_source_even_with_different_titles(self):
+        links = [TWO[0], {**TWO[0], "title": "Redirect"}]
+        self.assertTrue(bank.validate(rec(status="passed", sources=links), published=True))
+
+    def test_nested_fields_match_the_public_schema(self):
+        good = rec(status="passed", sources=TWO)
+        for origin in ({"kind": "original"}, {**good["origin"], "extra": 1},
+                       {"kind": "original", "credit": 123}, "original"):
+            with self.subTest(origin=origin):
+                self.assertTrue(bank.validate({**good, "origin": origin}, published=True))
+        for source in ({"url": TWO[0]["url"]}, {**TWO[0], "extra": 1},
+                       {**TWO[0], "title": 123}, {**TWO[0], "url": True}):
+            with self.subTest(source=source):
+                self.assertTrue(bank.validate({**good, "sources": [source, TWO[1]]}, published=True))
+
     def test_good_record_is_valid(self):
         self.assertEqual(bank.validate(rec()), [])
 
@@ -71,7 +92,7 @@ class ValidateTest(unittest.TestCase):
 
 class BuildTest(unittest.TestCase):
     def setUp(self):
-        self.dir = Path(tempfile.mkdtemp())
+        self.dir = Path(self.enterContext(tempfile.TemporaryDirectory()))
         self.batches = self.dir / "batches"
 
     def build(self, *records):
@@ -96,6 +117,50 @@ class BuildTest(unittest.TestCase):
         _, out = self.build(rec(status="passed", sources=TWO), rec(status="passed", sources=TWO))
         self.assertEqual(out["count"], 1)
 
+    def test_build_replaces_each_output_atomically(self):
+        self.build(rec(status="passed", sources=TWO))
+        for name in ("q.json", "review.md"):
+            target = self.dir / name
+            target.write_text("previous contents")
+            replace = bank.os.replace
+
+            def interrupt(src, dst):
+                if Path(dst) == target:
+                    self.assertEqual(Path(src).parent, target.parent)
+                    self.assertTrue(Path(src).read_text())
+                    raise OSError("interrupted")
+                replace(src, dst)
+
+            with self.subTest(name=name), mock.patch.object(bank.os, "replace", interrupt):
+                with self.assertRaises(OSError):
+                    bank.build(self.batches, self.dir / "q.json", self.dir / "review.md")
+                self.assertEqual(target.read_text(), "previous contents")
+
+    def test_atomic_publication_preserves_reader_permissions(self):
+        self.build(rec(status="passed", sources=TWO))
+        target = self.dir / "q.json"
+        target.chmod(0o644)
+        bank.build(self.batches, target, self.dir / "review.md")
+        self.assertEqual(target.stat().st_mode & 0o777, 0o644)
+
+    def test_decide_requires_review_for_either_verdict(self):
+        path = self.batches / "001.jsonl"
+        for status in ("draft", "passed", "dropped"):
+            for verdict in ("pass", "drop"):
+                r = rec(status=status, sources=TWO)
+                bank.write_batch(path, [r])
+                with self.subTest(status=status, verdict=verdict), self.assertRaises(ValueError):
+                    bank.decide(r["id"], verdict, (), self.batches)
+                self.assertEqual(bank.read_batch(path), [r])
+
+    def test_decide_checks_every_link_before_truncating(self):
+        r = rec(status="review")
+        for url in ("https://", "http://example.org", "https://bad host/a",
+                    "https://.example.org", "https://example.org:bad"):
+            bank.write_batch(self.batches / "001.jsonl", [r])
+            with self.subTest(url=url), self.assertRaises(ValueError):
+                bank.decide(r["id"], "pass", [s["url"] for s in TWO] + [url], self.batches)
+
     def test_decide(self):
         r = rec(status="review", sources=TWO)
         bank.write_batch(self.batches / "001.jsonl", [r, rec(question="No sources?", status="review")])
@@ -110,10 +175,12 @@ class BuildTest(unittest.TestCase):
 
 
 class PublishedBankTest(unittest.TestCase):
-    def test_committed_bank_is_valid(self):
-        if not bank.BANK_FILE.exists():
-            self.skipTest("no bank built yet")
-        data = json.loads(bank.BANK_FILE.read_text())
+    def test_exported_bank_is_valid(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            bank.write_batch(root / "001.jsonl", [rec(status="passed", sources=TWO)])
+            bank.build(root, root / "questions.json", root / "review.md")
+            data = json.loads((root / "questions.json").read_text())
         self.assertEqual(data["count"], len(data["questions"]))
         for q in data["questions"]:
             self.assertEqual(bank.validate({**q, "status": "passed"}, published=True), [], q["id"])

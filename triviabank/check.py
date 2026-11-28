@@ -11,10 +11,15 @@
 """
 
 import json
+import re
+import unicodedata
 
 from . import bank, web, wiki
 
-NOT_STATED = "not stated"
+TITLES_SYSTEM = """Suggest one to three exact English Wikipedia article titles most likely
+to state the answer to this question. Include the article about the question's subject."""
+TITLES_SCHEMA = {"type": "object", "required": ["titles"], "properties": {
+    "titles": {"type": "array", "items": {"type": "string"}, "minItems": 1, "maxItems": 3}}}
 
 READ_SYSTEM = """You get one quiz question, four options and one text. Use only the \
 text, never your own knowledge.
@@ -22,8 +27,11 @@ text, never your own knowledge.
 - option: the option that the text states is the answer. Use "not stated" when the \
 text does not plainly state the fact that the question asks for. A text that only \
 mentions an option, or says something related, is "not stated".
+- If the text plainly states a different answer from all four options, choose \
+"another answer" and put that answer in other_answer. Otherwise leave other_answer empty.
 - quote: the sentence or line from the text that states the fact, copied exactly, \
-word for word. It must name the option. Leave it empty for "not stated"."""
+word for word. The page title may identify the subject of the sentence. Leave the \
+quote empty for "not stated"."""
 
 PROVE_SYSTEM = """You get a quiz question, an answer, and a quote from a page with its \
 title. Decide if the quote alone proves the answer. Use the title only to know what \
@@ -54,7 +62,7 @@ WORDING_SCHEMA = {"type": "object", "required": ["missing", "mistakes", "clear"]
 REVIEW_SYSTEM = """You review one multiple-choice quiz question for a family pub quiz. \
 The answer was checked already. Use the evidence and well-established knowledge.
 
-- options: for each of the three wrong options, say if it could also be a correct \
+- options: copy each wrong option exactly and say if it could also be a correct \
 answer to the question as it is worded. Think about older names, shared records, \
 other meanings and loose wording. If in doubt, set also_correct to true.
 - current: true if the fact is still true today and will not change soon. Records \
@@ -79,37 +87,92 @@ REVIEW_SCHEMA = {
 }
 
 # Words in an answer that a source may write another way ("86 metres", "86 m").
-LOOSE = set("""sir dr the metre metres kilometre kilometres kilogram kilograms m km kg
-year years percent a an of and""".split())
+LOOSE = set("sir dr the a an of and".split())
+UNITS = {"metre": "m", "metres": "m", "kilometre": "km", "kilometres": "km",
+         "kilogram": "kg", "kilograms": "kg", "years": "year", "percent": "%"}
 NUMBERS = {w: str(n) for n, w in enumerate("""zero one two three four five six seven
 eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen
 nineteen twenty""".split())}
+PUNCTUATION = str.maketrans({**dict.fromkeys("‐‑‒–\u2014―−", "-"),
+                             **dict.fromkeys("‘’‚‛", "'"), **dict.fromkeys("“”„‟", '"')})
 
 
-def key_words(text):
+def key_words(text, keep_units=False):
     """Words that must match, with number words as digits."""
-    words = [NUMBERS.get(w, w) for w in bank.normalize(text).split()]
-    return {w for w in words if w not in LOOSE} or set(words)
+    text = unicodedata.normalize("NFKD", text.translate(PUNCTUATION).casefold())
+    text = "".join(c for c in text if not unicodedata.combining(c))
+    words = {NUMBERS.get(w, UNITS.get(w, w))
+             for w in re.findall(r"[+-]?(?:\d+(?:\.\d+)?|\.\d+)|[^\W\d_]+|%", text)}
+    ignored = LOOSE if keep_units else LOOSE.union(UNITS.values())
+    return words - ignored or words
+
+
+def matched_quote(text, quote, whole_line=False):
+    parts = quote.translate(PUNCTUATION).split()
+    if not parts:
+        return ""
+    pattern = r"\s+".join(map(re.escape, parts))
+    if re.match(r"\w", parts[0][0]):
+        pattern = r"(?<!\w)" + pattern
+    if re.match(r"\w", parts[-1][-1]):
+        pattern += r"(?!\w)"
+    source = text.translate(PUNCTUATION)
+    # A substring of a signed number or decimal can assert a different fact.
+    numbers = re.finditer(r"(?:[+-]\s*)?(?:\d+(?:[.,]\d+)*|[.,]\d+)", source)
+    inside_number = {i for n in numbers for i in range(n.start() + 1, n.end())}
+    for match in re.finditer(pattern, source, re.I):
+        start, end = match.span()
+        if start in inside_number or end in inside_number:
+            continue
+        if whole_line:
+            # Wikidata puts the qualifiers on the same line as the claim.
+            start = text.rfind("\n", 0, start) + 1
+            end = text.find("\n", end)
+            if end == -1:
+                end = len(text)
+        return text[start:end]
+    return ""
 
 
 def read_source(rec, source, chat):
     """Return {url, title, says, quote}: what one source says, read blind.
 
-    `says` is an option, or NOT_STATED when the quote cannot be confirmed.
+    An abstention has no answer or quote.
     """
     options = sorted([rec["answer"], *rec["wrong"]])
-    schema = {"type": "object", "required": ["option", "quote"], "properties": {
-        "option": {"type": "string", "enum": [*options, NOT_STATED]},
+    schema = {"type": "object", "required": ["option", "other_answer", "quote"], "properties": {
+        "option": {"type": "string", "enum": [*options, bank.NOT_STATED, bank.ANOTHER_ANSWER]},
+        "other_answer": {"type": "string"},
         "quote": {"type": "string"}}}
     out = chat(READ_SYSTEM, json.dumps({"question": rec["question"], "options": options},
                                        ensure_ascii=False)
                + f"\n\nText: {source['title']}\n{source['text']}", schema, temperature=0)
-    says, quote = out.get("option", NOT_STATED), out.get("quote", "").strip()
-    real = (quote and bank.normalize(quote) in bank.normalize(source["text"])
-            and key_words(says) <= key_words(quote))
-    if says not in options or not real or not proves(rec, says, quote, source, chat):
-        says, quote = NOT_STATED, ""
-    return {"url": source["url"], "title": source["title"], "says": says, "quote": quote}
+    quote = matched_quote(source["text"], out["quote"],
+                          whole_line=source["url"].startswith("https://www.wikidata.org/wiki/"))
+    says = proven_answer(rec, source, out, quote, chat)
+    return {"url": source["url"], "title": source["title"], "says": says, "quote": quote if says else ""}
+
+
+def proven_answer(rec, source, reply, quote, chat):
+    choice = reply["option"]
+    if not quote or choice == bank.NOT_STATED:
+        return None
+    named = key_words(source["title"] + "\n" + quote)
+    if choice == bank.ANOTHER_ANSWER:
+        choice = reply["other_answer"].strip()
+        if not key_words(choice) or not key_words(choice) <= key_words(quote):
+            return None
+        answer = rec["answer"]
+        words, correct = key_words(choice, keep_units=True), key_words(answer, keep_units=True)
+        if words == correct:
+            choice = answer
+        elif (words < correct or correct < words) and key_words(answer) <= named:
+            if proves(rec, answer, quote, source, chat):
+                return answer
+    if choice not in (bank.NOT_STATED, bank.ANOTHER_ANSWER) and key_words(choice) <= named:
+        if proves(rec, choice, quote, source, chat):
+            return choice
+    return None
 
 
 def proves(rec, option, quote, source, chat):
@@ -135,74 +198,78 @@ def check(rec, chat, get=web.get_json):
     if unclear:
         return {**rec, "status": "dropped",
                 "note": (rec.get("note", "") + " | unclear wording, " + unclear).strip(" |")}
-    sources = gather(rec, get=get)
+    sources = gather(rec, chat, get=get)
     readings = [read_source(rec, s, chat) for s in sources]
     if sum(r["says"] == rec["answer"] for r in readings) == 1:
         extra = more_sources(rec, sources, get=get)
-        sources += extra
         readings += [read_source(rec, s, chat) for s in extra]
-    agree = [r for r in readings if r["says"] == rec["answer"]]
-    conflict = [r for r in readings if r["says"] not in (rec["answer"], NOT_STATED)]
+    evidence = [r for r in readings if r["quote"]]
+    agree = [r for r in evidence if r["says"] == rec["answer"]]
+    conflict = [r for r in evidence if r["says"] != rec["answer"]]
     failed = []
     if len(agree) < 2:
         failed.append(f"only {len(agree)} source(s) agree")
-    failed += [f"{r['title']} says {r['says']}" for r in conflict]
 
     canadian, note = rec["canadian"], ""
-    if not failed:  # the last check only matters when the sources agree
-        review = chat(REVIEW_SYSTEM, review_prompt(rec, agree), REVIEW_SCHEMA,
+    if not failed:
+        review = chat(REVIEW_SYSTEM, review_prompt(rec, evidence), REVIEW_SCHEMA,
                       temperature=0, think="medium")
-        canadian, note = bool(review.get("about_canada")), review.get("note", "").strip()
+        canadian, note = review["about_canada"], review["note"].strip()
         failed += review_problems(rec, review)
+    status = "dropped" if failed else "review" if conflict else "passed"
+    failed += [f"{r['title']} says {r['says']}" for r in conflict]
     text = "; ".join(failed) or "passed"
     if note:
         text += f". Model: {note}"
-    return {**rec, "status": "review" if failed else "passed", "canadian": canadian,
-            "checked_by": None if failed else "model",
+    return {**rec, "status": status, "canadian": canadian,
+            "checked_by": "model" if status == "passed" else None,
             "sources": [{"url": r["url"], "title": r["title"]} for r in agree[:2]],
-            "evidence": [r for r in readings if r["says"] != NOT_STATED],
+            "evidence": evidence,
             "note": (rec.get("note", "") + " | check: " + text).strip(" |")}
 
 
-def review_prompt(rec, agree):
+def review_prompt(rec, evidence):
     return json.dumps({"question": rec["question"], "answer": rec["answer"],
                        "wrong_options": rec["wrong"],
-                       "evidence": [f"{r['title']}: {r['quote']}" for r in agree]},
+                       "evidence": [f"{r['title']}: {r['quote']}" for r in evidence]},
                       ensure_ascii=False)
 
 
 def review_problems(rec, review):
-    """Reasons the last check rejects the question. Missing fields count as problems."""
-    verdicts = {bank.normalize(o.get("option", "")): o for o in review.get("options", [])}
+    """Reasons the final verdicts reject the question."""
+    verdicts = review["options"]
     problems = []
     for wrong in rec["wrong"]:
-        verdict = verdicts.get(bank.normalize(wrong))
-        if verdict is None or verdict.get("also_correct") is not False:
+        matches = [v for v in verdicts if v["option"] == wrong]
+        if len(matches) != 1:
+            problems.append(f"expected one exact verdict for {wrong}")
+        elif matches[0]["also_correct"] is not False:
             problems.append(f"wrong option may also be correct: {wrong}")
-    if not review.get("current"):
+    if len(verdicts) != len(rec["wrong"]):
+        problems.append("expected one verdict per wrong option")
+    if review["current"] is not True:
         problems.append("the fact may be out of date")
     return problems
 
 
-def gather(rec, get=web.get_json, max_articles=4):
-    """Return numbered sources: [{id, title, url, text}].
-
-    Calls: two searches that return intros, the full text of the best article,
-    and its Wikidata item (plus labels not seen before).
-    """
+def gather(rec, chat, get=web.get_json, max_articles=5):
+    """Read likely articles in full, then fill the remaining places with search intros."""
     wanted, key = _words(rec)
-    # The answer alone finds the wrong page ("Eight" finds "8"), so pair it with
-    # the question's key words. Take hits from both searches in turn.
-    hits = [wiki.search(f'{rec["answer"]} {key}', 3, get=get),
-            wiki.search(rec["question"], 3, get=get)]
+    prompt = json.dumps({"question": rec["question"], "answer": rec["answer"]}, ensure_ascii=False)
+    titles = chat(TITLES_SYSTEM, prompt, TITLES_SCHEMA, temperature=0)["titles"]
     pages = []
-    for page in [p for pair in zip(*hits) for p in pair] + hits[0] + hits[1]:
-        if page["url"] not in {p["url"] for p in pages}:
+    for title in dict.fromkeys(titles):
+        page = wiki.article(title, get=get)
+        if page:
             pages.append(page)
-    pages = pages[:max_articles]
-    if not pages:
-        return []
-    return _number(_sources(pages, wanted, get))
+    hits = wiki.search(f'{rec["answer"]} {key}', max_articles, get=get)
+    if not pages and hits:
+        hits[0] = wiki.article(hits[0]["title"], get=get) or hits[0]
+    pages = distinct_pages(pages + hits)[:max_articles]
+    sources = page_sources(pages, wanted)
+    if pages and pages[0]["qid"]:
+        sources.append(wiki.wikidata(pages[0]["qid"], wanted, get=get))
+    return _number(sources)
 
 
 def more_sources(rec, sources, get=web.get_json):
@@ -214,7 +281,9 @@ def more_sources(rec, sources, get=web.get_json):
     wanted, key = _words(rec)
     seen = {s["url"] for s in sources}
     pages = [p for p in wiki.search(f'"{rec["answer"]}" {key}', 3, get=get) if p["url"] not in seen]
-    extra = [s for s in _sources(pages, wanted, get) if s["url"] not in seen]
+    if pages:
+        pages[0] = wiki.article(pages[0]["title"], get=get) or pages[0]
+    extra = page_sources(distinct_pages(pages, seen), wanted)
     return _number(extra, start=len(sources) + 1)
 
 
@@ -224,16 +293,19 @@ def _words(rec):
     return wanted, " ".join(key)
 
 
-def _sources(pages, wanted, get):
-    """Full text for the first page, intros for the rest, and the first page's Wikidata."""
-    if not pages:
-        return []
-    pages = [wiki.article(pages[0]["title"], get=get) or pages[0], *pages[1:]]
-    sources = [{"title": p["title"], "url": p["url"], "text": wiki.passages(p["text"], wanted)}
-               for p in pages]
-    if pages[0]["qid"]:
-        sources.append(wiki.wikidata(pages[0]["qid"], wanted, get=get))
-    return sources
+def distinct_pages(pages, seen=()):
+    urls = set(seen)
+    result = []
+    for page in pages:
+        if page["url"] not in urls:
+            urls.add(page["url"])
+            result.append(page)
+    return result
+
+
+def page_sources(pages, wanted):
+    return [{"title": p["title"], "url": p["url"], "text": wiki.passages(p["text"], wanted)}
+            for p in pages]
 
 
 def _number(sources, start=1):

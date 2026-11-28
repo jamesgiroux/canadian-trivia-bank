@@ -1,12 +1,17 @@
 """Question records: ids, validation, batch files, and the published bank."""
 
 import datetime
+import fcntl
 import hashlib
+import ipaddress
 import json
 import os
 import re
 import unicodedata
+import uuid
+from contextlib import contextmanager
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 BATCH_DIR = ROOT / "data" / "batches"
@@ -18,6 +23,8 @@ CATEGORIES = ("geography", "history", "science", "nature", "sport", "arts",
 DIFFICULTIES = ("easy", "medium", "hard")
 STATUSES = ("draft", "passed", "review", "dropped")
 ORIGINS = ("opentdb", "original")
+NOT_STATED = "not stated"
+ANOTHER_ANSWER = "another answer"
 OPENTDB_CREDIT = "Open Trivia DB (https://opentdb.com), CC BY-SA 4.0"
 PUBLIC_FIELDS = ("id", "question", "answer", "wrong", "category", "difficulty",
                  "canadian", "origin", "checked_by", "sources")
@@ -77,7 +84,9 @@ def validate(rec, published=False):
         options = [normalize(o) for o in [rec["answer"], *wrong]]
         if len(set(options)) != 4:
             problems.append("the four options are not all different")
-    if rec.get("id") != make_id(rec.get("question") or ""):
+        if NOT_STATED in options or ANOTHER_ANSWER in options:
+            problems.append("an option is a reserved reader choice")
+    if not isinstance(rec.get("question"), str) or rec.get("id") != make_id(rec["question"]):
         problems.append("id does not match the question")
     if rec.get("category") not in CATEGORIES:
         problems.append(f"unknown category {rec.get('category')!r}")
@@ -85,12 +94,17 @@ def validate(rec, published=False):
         problems.append(f"unknown difficulty {rec.get('difficulty')!r}")
     if not isinstance(rec.get("canadian"), bool):
         problems.append("canadian must be true or false")
-    origin = rec.get("origin") or {}
-    if origin.get("kind") not in ORIGINS:
+    origin = rec.get("origin")
+    if not isinstance(origin, dict) or set(origin) != {"kind", "credit"}:
+        problems.append("origin must have kind and credit")
+    elif origin["kind"] not in ORIGINS:
         problems.append("unknown origin")
+    elif origin["credit"] is not None and not isinstance(origin["credit"], str):
+        problems.append("credit must be text or null")
     elif origin["kind"] == "opentdb" and origin.get("credit") != OPENTDB_CREDIT:
         problems.append("an Open Trivia DB question must credit Open Trivia DB")
-    text = " ".join([str(rec.get("question")), str(rec.get("answer")), *map(str, wrong or [])])
+    text = " ".join([str(rec.get("question")), str(rec.get("answer")),
+                     *map(str, wrong if isinstance(wrong, list) else [])])
     if "\u2014" in text:
         problems.append("text holds an em dash")
     if not str(rec.get("question")).rstrip().endswith("?"):
@@ -99,19 +113,41 @@ def validate(rec, published=False):
         problems.append("question uses a banned pattern (NOT, all/none of the above, of the following)")
     sources = rec.get("sources")
     if not isinstance(sources, list) or len(sources) > 2 or not all(
-            isinstance(s, dict) and str(s.get("url", "")).startswith("https://")
+            isinstance(s, dict) and set(s) == {"url", "title"}
+            and isinstance(s["title"], str) and valid_link(s["url"])
             for s in sources):
-        problems.append("sources must be at most two https links")
+        problems.append("sources must be at most two titled HTTPS links")
+    elif published and len({s["url"] for s in sources}) != len(sources):
+        problems.append("published sources must have distinct URLs")
     if published:
         # The model needs two agreeing sources. A person can pass a question with one.
-        needed = {"model": 2, "person": 1}.get(rec.get("checked_by"))
-        if needed is None:
+        if rec.get("checked_by") not in ("model", "person"):
             problems.append("a published question needs checked_by: model or person")
-        elif len(sources or []) < needed:
-            problems.append(f"a question passed by {rec['checked_by']} needs {needed} source(s)")
+        elif isinstance(sources, list):
+            needed = 2 if rec["checked_by"] == "model" else 1
+            if len(sources) < needed:
+                problems.append(f"a question passed by {rec['checked_by']} needs {needed} source(s)")
     elif rec.get("status") not in STATUSES:
         problems.append(f"unknown status {rec.get('status')!r}")
     return problems
+
+
+def valid_link(url):
+    if not isinstance(url, str) or not url.startswith("https://") or re.search(r"[\s\x00-\x1f\\]", url):
+        return False
+    try:
+        parts = urlsplit(url)
+        host = parts.hostname
+        if not host or parts.port is not None and not 0 < parts.port <= 65535:
+            return False
+        if ":" in host:
+            return bool(ipaddress.IPv6Address(host))
+        host = host.encode("idna").decode().removesuffix(".")
+        return len(host) <= 253 and all(
+            re.fullmatch(r"[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?", label)
+            for label in host.split("."))
+    except (ValueError, UnicodeError):
+        return False
 
 
 def read_batch(path):
@@ -119,15 +155,32 @@ def read_batch(path):
         return [json.loads(line) for line in f if line.strip()]
 
 
-def write_batch(path, records):
-    """Write atomically, so a crash mid-write never loses a batch."""
+def atomic_write(path, text):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(".tmp")
-    with open(tmp, "w", encoding="utf-8") as f:
-        for rec in records:
-            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
-    os.replace(tmp, path)
+    tmp = path.with_name(f".{path.name}.{uuid.uuid4().hex}.tmp")
+    output = tmp.open("x", encoding="utf-8")
+    try:
+        with output:
+            if path.exists():
+                tmp.chmod(path.stat().st_mode & 0o777)
+            output.write(text)
+        os.replace(tmp, path)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
+def write_batch(path, records):
+    atomic_write(path, "".join(json.dumps(rec, ensure_ascii=False) + "\n" for rec in records))
+
+
+@contextmanager
+def locked_batch(path):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    # Replacing the batch changes its inode, so lock a stable sibling.
+    with path.with_suffix(".lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        yield read_batch(path) if path.exists() else []
 
 
 def all_records(batch_dir=BATCH_DIR):
@@ -158,10 +211,8 @@ def build(batch_dir=BATCH_DIR, bank_file=BANK_FILE, review_file=REVIEW_FILE,
         "count": len(passed),
         "questions": passed,
     }
-    Path(bank_file).parent.mkdir(parents=True, exist_ok=True)
-    Path(bank_file).write_text(json.dumps(bank, ensure_ascii=False, indent=1) + "\n",
-                               encoding="utf-8")
-    Path(review_file).write_text(review_markdown(review), encoding="utf-8")
+    atomic_write(bank_file, json.dumps(bank, ensure_ascii=False, indent=1) + "\n")
+    atomic_write(review_file, review_markdown(review))
     return counts
 
 
@@ -192,10 +243,15 @@ def decide(record_id, verdict, sources=(), batch_dir=BATCH_DIR):
     """
     if verdict not in ("pass", "drop"):
         raise ValueError("verdict must be pass or drop")
+    if not all(valid_link(url) for url in sources):
+        raise ValueError("each source needs an HTTPS URL with a valid host")
     for path in sorted(Path(batch_dir).glob("*.jsonl")):
-        records = read_batch(path)
-        for rec in records:
-            if rec["id"] == record_id:
+        with locked_batch(path) as records:
+            for rec in records:
+                if rec["id"] != record_id:
+                    continue
+                if rec["status"] != "review":
+                    raise ValueError(f"{record_id} is {rec['status']}, only review items can be decided")
                 if verdict == "pass":
                     links = [{"url": u, "title": u} for u in sources]
                     new = {**rec, "status": "passed", "checked_by": "person",

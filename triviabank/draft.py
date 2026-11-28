@@ -1,6 +1,7 @@
 """Drafts questions: refines Open Trivia DB questions and writes new Canadian ones."""
 
 import json
+import sys
 
 from . import bank, web, wiki
 
@@ -98,13 +99,17 @@ def refine(item, category, chat):
     """Turn one Open Trivia DB item into a record. Dropped items keep the original text."""
     user = json.dumps({**{k: item[k] for k in ("question", "answer", "wrong", "difficulty")},
                        "category": category}, ensure_ascii=False)
-    out = chat(REFINE_SYSTEM, user, REFINE_SCHEMA)
-    if out.get("action") == "drop":
-        rec = bank.new_record(item["question"], item["answer"], item["wrong"], category,
-                              item["difficulty"], False, "opentdb", "refine: " + out.get("reason", ""))
-        rec["status"] = "dropped"
-        return rec
-    return _record(out, "opentdb", f"refine {out.get('action')}: {out.get('reason', '')}")
+    try:
+        out = chat(REFINE_SYSTEM, user, REFINE_SCHEMA)
+        if out["action"] != "drop":
+            return _record(out, "opentdb", f"refine {out['action']}: {out['reason']}")
+        note = "refine: " + out["reason"]
+    except (RuntimeError, OSError, KeyError, ValueError, TypeError) as exc:
+        note = f"refinement failed: {exc}"
+    rec = bank.new_record(item["question"], item["answer"], item["wrong"], category,
+                          item["difficulty"], False, "opentdb", note)
+    rec["status"] = "dropped"
+    return rec
 
 
 def generate(category, count, used_urls, chat, get=web.get_json, per_article=2):
@@ -118,27 +123,28 @@ def generate(category, count, used_urls, chat, get=web.get_json, per_article=2):
     topics = chat(TOPICS_SYSTEM, f"Category: {category}. Suggest {count} titles. "
                   f"Do not suggest these, they are used already: {used}",
                   TOPICS_SCHEMA, temperature=0.8)["topics"]
-    recs = []
     for topic in topics:
-        if len(recs) >= count:
+        if count <= 0:
             break
         # No search here: for an unknown title it finds an unrelated article.
         art = wiki.article(topic, get=get)
         if not art or art["url"] in used_urls or len(art["text"]) < 1500:
             continue
         used_urls.add(art["url"])
-        out = chat(GENERATE_SYSTEM, f"Category: {category}. Write {per_article} questions.\n"
-                   f"Article: {art['title']}\n\n{art['text'][:6000]}",
-                   GENERATE_SCHEMA, temperature=0.5)
-        for q in out.get("questions", [])[:per_article]:
-            # The model sees the article, so its category is kept when valid.
-            cat = q.get("category") if q.get("category") in bank.CATEGORIES else category
-            rec = _record({**q, "category": cat}, "original", "generated from " + art["url"])
-            if not rec["canadian"]:
-                rec["status"] = "dropped"
-                rec["note"] += " | not about Canada"
-            recs.append(rec)
-    return recs[:count]
+        try:
+            out = chat(GENERATE_SYSTEM, f"Category: {category}. Write {per_article} questions.\n"
+                       f"Article: {art['title']}\n\n{art['text'][:6000]}",
+                       GENERATE_SCHEMA, temperature=0.5)
+            for q in out["questions"][:min(count, per_article)]:
+                cat = q["category"] if q["category"] in bank.CATEGORIES else category
+                rec = _record({**q, "category": cat}, "original", "generated from " + art["url"])
+                if not rec["canadian"]:
+                    rec["status"] = "dropped"
+                    rec["note"] += " | not about Canada"
+                count -= 1
+                yield rec
+        except (RuntimeError, KeyError, TypeError, ValueError) as exc:
+            print(f"  skipping {art['title']}: {exc}", file=sys.stderr)
 
 
 def _record(q, origin, note):

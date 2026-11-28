@@ -8,6 +8,22 @@ OLLAMA_URL = os.environ.get("OLLAMA_HOST", "http://localhost:11434").rstrip("/")
 MODEL = os.environ.get("TRIVIA_MODEL", "gpt-oss:20b")
 
 
+def matches(value, schema):
+    types = {"object": dict, "array": list, "string": str, "boolean": bool}
+    if "type" in schema and type(value) is not types[schema["type"]]:
+        return False
+    if "enum" in schema and not any(type(value) is type(v) and value == v for v in schema["enum"]):
+        return False
+    if isinstance(value, dict):
+        return (all(key in value for key in schema.get("required", []))
+                and all(matches(value[key], field) for key, field in schema.get("properties", {}).items()
+                        if key in value))
+    if isinstance(value, list):
+        return (schema.get("minItems", 0) <= len(value) <= schema.get("maxItems", len(value))
+                and all(matches(item, schema.get("items", {})) for item in value))
+    return True
+
+
 def chat(system, user, schema, think="low", temperature=0.3, timeout=600, tries=3):
     """Send one prompt and return the JSON object the model gives back.
 
@@ -28,10 +44,12 @@ def chat(system, user, schema, think="low", temperature=0.3, timeout=600, tries=
         req = urllib.request.Request(OLLAMA_URL + "/api/chat",
                                      data=json.dumps(body).encode(),
                                      headers={"Content-Type": "application/json"})
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            reply = json.load(resp)
         try:
-            return json.loads(reply["message"]["content"])
-        except json.JSONDecodeError:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                reply = json.load(resp)
+            value = json.loads(reply["message"]["content"])
+        except (ValueError, KeyError, TypeError):
             continue
+        if matches(value, schema):
+            return value
     raise RuntimeError(f"{MODEL} gave no valid JSON in {tries} tries")

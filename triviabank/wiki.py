@@ -61,31 +61,60 @@ def passages(text, wanted, k=3, size=700):
     """The `k` paragraphs that share the most words with `wanted`, in page order."""
     paras = [p.strip() for p in re.split(r"\n+", text) if len(p.strip()) > 40]
     scored = sorted(range(len(paras)), key=lambda i: -len(terms(paras[i]) & wanted))[:k]
-    return "\n".join(paras[i][:size] for i in sorted(scored))
+    # Keep whole paragraphs: initials and abbreviations also end in full stops.
+    return "\n".join(paras[i] for i in sorted(scored))
+
+
+def label_of(entity, fallback):
+    labels = entity.get("labels", {})
+    return (labels.get("en", {}).get("value") or labels.get("mul", {}).get("value") or fallback)
+
+
+def claim_fields(pid, claim):
+    value = snak_value(claim.get("mainsnak", {}))
+    if not value or claim.get("rank") == "deprecated":
+        return []
+    fields = [(pid, value[0])]
+    for prop, snaks in claim.get("qualifiers", {}).items():
+        for snak in snaks:
+            value = snak_value(snak, qualifier=True)
+            if not value:
+                # Omitting an unreadable qualifier could change the meaning of the claim.
+                return []
+            fields.append((prop, value[0]))
+    return fields
 
 
 def wikidata(qid, wanted, max_chars=1500, get=web.get_json):
     """Return {title, url, text} with the item's statements as 'property: value' lines."""
     data = get(WIKIDATA_API, {"action": "wbgetentities", "ids": qid, "format": "json",
-                              "props": "labels|descriptions|claims", "languages": "en"})
+                              "props": "labels|descriptions|claims", "languages": "en|mul"})
     entity = data["entities"][qid]
-    label = entity.get("labels", {}).get("en", {}).get("value", qid)
+    label = label_of(entity, qid)
     desc = entity.get("descriptions", {}).get("en", {}).get("value", "")
-    raw = []  # (property id, value or entity id, is_entity)
+    raw = []
     for pid, claims in entity.get("claims", {}).items():
         for claim in claims:
-            if claim.get("rank") == "deprecated":
-                continue
-            value = snak_value(claim.get("mainsnak", {}))
-            if value:
-                raw.append((pid, *value))
+            fields = claim_fields(pid, claim)
+            if fields:
+                raw.append(fields)
     raw = raw[:150]  # shortcut: big items (a country) have thousands of claims; raise if facts are missed.
-    ids = sorted({pid for pid, _, _ in raw} | {v for _, v, is_ent in raw if is_ent}
-                 | {u for _, v, is_ent in raw if not is_ent for u in re.findall(r"\bQ\d+\b", v)})
-    labels = labels_for(ids, get)
-    def name(v, is_ent):
-        return labels.get(v, v) if is_ent else re.sub(r"\bQ\d+\b", lambda m: labels.get(m[0], m[0]), v)
-    lines = [f"{labels.get(pid, pid)}: {name(v, is_ent)}" for pid, v, is_ent in raw]
+    ids = set()
+    for fields in raw:
+        for pid, value in fields:
+            ids.add(pid)
+            ids.update(re.findall(r"\b[QP]\d+\b", value))
+    labels = labels_for(sorted(ids), get)
+    lines = []
+    for fields in raw:
+        parts = []
+        for pid, value in fields:
+            value = re.sub(r"\b[QP]\d+\b", lambda m: labels.get(m[0], m[0]), value)
+            parts.append(f"{labels[pid]}: {value}")
+        line = parts[0]
+        if parts[1:]:
+            line += " (" + ", ".join(parts[1:]) + ")"
+        lines.append(line)
     # Lines that share words with the question come first.
     lines.sort(key=lambda line: -len(terms(line) & wanted))
     text, used = f"{label}: {desc}", 0
@@ -103,7 +132,7 @@ _labels = {}
 
 
 def labels_for(ids, get=web.get_json):
-    """English labels for Wikidata ids. Each id is fetched once, 50 per call.
+    """English or multilingual labels for Wikidata ids, 50 per call.
 
     The same properties (P31, P17 and so on) appear on every item, so a shared
     label store saves most label calls. It is saved to disk only for real calls.
@@ -112,24 +141,26 @@ def labels_for(ids, get=web.get_json):
     if real and not _labels and LABELS_FILE.exists():
         _labels.update(json.loads(LABELS_FILE.read_text(encoding="utf-8")))
     store = _labels if real else {}
-    missing = [i for i in ids if i not in store]
+    missing = [i for i in ids if store.get(i, i) == i]
     for i in range(0, len(missing), 50):
         part = get(WIKIDATA_API, {"action": "wbgetentities", "ids": "|".join(missing[i:i + 50]),
-                                  "props": "labels", "languages": "en", "format": "json"})
+                                  "props": "labels", "languages": "en|mul", "format": "json"})
         for eid in missing[i:i + 50]:
             ent = part.get("entities", {}).get(eid, {})
-            store[eid] = ent.get("labels", {}).get("en", {}).get("value", eid)
+            store[eid] = label_of(ent, eid)
     if real and missing:
         LABELS_FILE.parent.mkdir(parents=True, exist_ok=True)
         LABELS_FILE.write_text(json.dumps(_labels, ensure_ascii=False), encoding="utf-8")
     return {i: store[i] for i in ids}
 
 
-def snak_value(snak):
+def snak_value(snak, qualifier=False):
     """Return (value, is_entity) for the value types a quiz fact can use, else None."""
     dv = snak.get("datavalue", {})
     kind, v = dv.get("type"), dv.get("value")
-    if snak.get("datatype") in ("external-id", "commonsMedia", "url", "geo-shape", "string",
+    if snak.get("datatype") == "string" and not qualifier:
+        return None
+    if snak.get("datatype") in ("external-id", "commonsMedia", "url", "geo-shape",
                                 "tabular-data", "math"):
         return None
     if kind == "wikibase-entityid":
@@ -140,9 +171,10 @@ def snak_value(snak):
         return (v["text"], False) if v.get("language") == "en" else None
     if kind == "time":
         # Precision 9 is a year, 10 a month, 11 a day.
-        date = v["time"].lstrip("+")
-        cut = {9: 4, 10: 7}.get(v.get("precision"), 10)
-        return date[:cut].lstrip("0") if date[:1] != "-" else date[:cut], False
+        year, month, day = v["time"].split("T")[0].lstrip("+-").split("-")
+        year = ("-" if v["time"].startswith("-") else "") + str(int(year))
+        parts = [year, month, day]
+        return "-".join(parts[:{9: 1, 10: 2}.get(v.get("precision"), 3)]), False
     if kind == "quantity":
         amount = v["amount"].lstrip("+")
         unit = v.get("unit", "1").rsplit("/", 1)[-1]

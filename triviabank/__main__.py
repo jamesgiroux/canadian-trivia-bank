@@ -17,17 +17,20 @@ def log(msg):
 
 def cmd_batch(args):
     path = bank.BATCH_DIR / f"{args.name}.jsonl"
-    records = bank.read_batch(path) if path.exists() else []
-    seen = {r["id"] for _, r in bank.all_records()} | {r["id"] for r in records}
+    records = [r for _, r in bank.all_records(bank.BATCH_DIR)]
+    seen = {r["id"] for r in records}
+    added = 0
     start = time.time()
 
     def add(rec):
-        if rec["id"] in seen:
-            log(f"  skip duplicate {rec['id']}")
-            return
+        nonlocal added
+        with bank.locked_batch(path) as batch:
+            if rec["id"] in seen or any(r["id"] == rec["id"] for r in batch):
+                log(f"  skip duplicate {rec['id']}")
+                return
+            bank.write_batch(path, [*batch, rec])
         seen.add(rec["id"])
-        records.append(rec)
-        bank.write_batch(path, records)
+        added += 1
         log(f"  {rec['status']:8} {rec['category']:10} {rec['question'][:70]}")
 
     cats = [int(c) for c in args.otdb_categories.split(",")] if args.otdb else []
@@ -45,7 +48,7 @@ def cmd_batch(args):
     if new_cats:
         per = math.ceil(args.new / len(new_cats))
         used = {r["note"].split("generated from ")[1].split(" ")[0]
-                for r in records + [r for _, r in bank.all_records()]
+                for r in records
                 if "generated from https://" in r.get("note", "")}
         for cat in new_cats:
             log(f"New Canadian questions: {cat}")
@@ -54,42 +57,45 @@ def cmd_batch(args):
                     add(rec)
             except Exception as e:
                 log(f"  error: {e}")
-    log(f"Drafted {len(records)} records in {time.time() - start:.0f} s")
+    log(f"Drafted {added} records in {time.time() - start:.0f} s")
     if not args.no_check:
         run_check(path)
 
 
 def run_check(path):
-    records = bank.read_batch(path)
-    todo = [i for i, r in enumerate(records) if r["status"] == "draft"]
+    todo = [r for r in bank.read_batch(path) if r["status"] == "draft"]
     log(f"Checking {len(todo)} drafts in {path.name}")
-    start = time.time()
-    for n, i in enumerate(todo, 1):
-        t = time.time()
-        problems = bank.validate(records[i])
+    start = time.monotonic()
+    counts = {"passed": 0, "review": 0, "dropped": 0}
+    errors = 0
+    for n, draft_rec in enumerate(todo, 1):
+        t = time.monotonic()
+        problems = bank.validate(draft_rec)
         if problems:  # rules can tighten after a draft was written
-            records[i] = {**records[i], "status": "dropped",
-                          "note": records[i]["note"] + " | invalid: " + "; ".join(problems)}
+            result = {**draft_rec, "status": "dropped",
+                      "note": draft_rec.get("note", "") + " | invalid: " + "; ".join(problems)}
+        else:
+            try:
+                result = check.check(draft_rec, llm.chat)
+            except Exception as e:  # leave it as a draft so the next run retries it
+                errors += 1
+                log(f"  error on {draft_rec['id']}: {e}")
+                continue
+        with bank.locked_batch(path) as records:
+            if draft_rec not in records:
+                continue
+            records[records.index(draft_rec)] = result
             bank.write_batch(path, records)
-            log(f"  [{n}/{len(todo)}] dropped (invalid) {records[i]['question'][:60]}")
-            continue
-        try:
-            records[i] = check.check(records[i], llm.chat)
-        except Exception as e:  # leave it as a draft so the next run retries it
-            log(f"  error on {records[i]['id']}: {e}")
-            continue
-        bank.write_batch(path, records)
-        r = records[i]
-        log(f"  [{n}/{len(todo)}] {r['status']:6} {time.time() - t:5.1f} s  {r['question'][:60]}")
-    log(f"Checked {len(todo)} in {time.time() - start:.0f} s")
-    summary(records)
-
-
-def summary(records):
-    counts = {s: sum(r["status"] == s for r in records) for s in bank.STATUSES}
-    checked = counts["passed"] + counts["review"]
+        counts[result["status"]] += 1
+        log(f"  [{n}/{len(todo)}] {result['status']:6} {time.monotonic() - t:5.1f} s  {result['question'][:60]}")
+    checked = sum(counts.values())
+    elapsed = time.monotonic() - start
     rate = f"{100 * counts['passed'] / checked:.0f}%" if checked else "n/a"
-    log(f"Status: {counts}. Pass rate of checked questions: {rate}")
+    per_draft = f"{elapsed / checked:.1f}" if checked else "n/a"
+    per_pass = f"{elapsed / counts['passed']:.1f}" if counts["passed"] else "n/a"
+    log(f"Drafts checked: {checked}, passed: {counts['passed']}, review: {counts['review']}, "
+        f"dropped: {counts['dropped']}, errors: {errors}, pass rate: {rate}. "
+        f"Seconds per draft: {per_draft}. Seconds per passed question: {per_pass}")
 
 
 def main(argv=None):
