@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import sys
 import time
 import urllib.error
 import urllib.parse
@@ -34,7 +35,9 @@ def get_json(url, params=None, cache=True, retries=5):
         except urllib.error.HTTPError as e:
             if e.code not in (429, 500, 502, 503, 504) or attempt == retries:
                 raise
-            time.sleep(float(e.headers.get("Retry-After") or 5 * attempt))
+            pause = float(e.headers.get("Retry-After") or 5 * attempt)
+            print(f"  web: {host} said {e.code}, waiting {pause:.0f} s", file=sys.stderr, flush=True)
+            time.sleep(pause)
         except (OSError, ValueError):
             if attempt == retries:
                 raise
