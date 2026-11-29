@@ -2,7 +2,7 @@
 
 Open multiple-choice trivia questions for Canadian families. Each question has four options, one correct answer, a category and a difficulty. The questions suit players aged 13 and older.
 
-An AI model checks every question against free, public sources. A different model writes most of the new questions. It passes a question only when two sources agree with the answer. Almost every other question is dropped. A question goes to a short review list only when good sources disagree. A person can pass one of those with at least one source link. Each question lists its sources and says who passed it.
+An AI model checks every question against free, public sources. A different model writes most of the new questions. The checker passes a question only when two sources agree with the answer. Almost every other question is dropped. A question goes to a short review list only when good sources disagree. A person can pass one of those with at least one source link. Each question lists its sources and says who passed it.
 
 The bank feeds the pub quiz in Girapp, a family iPhone app. Anyone can use it under the licence below.
 

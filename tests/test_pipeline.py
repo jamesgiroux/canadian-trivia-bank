@@ -43,7 +43,7 @@ class DraftTest(unittest.TestCase):
                  "answer": "gray", "wrong": ["red", "blue", "green"], "difficulty": "easy"}
         r = draft.refine(ITEM, "general", fake_chat(reply))
         self.assertEqual((r["question"], r["answer"]),
-                         ("What colour is the theatre at Pearl Harbor?", "grey"))
+                         ("What colour is the theatre at Pearl Harbor?", "Grey"))
         self.assertEqual(r["status"], "draft")
         r = draft.refine(ITEM, "english", fake_chat(reply))
         self.assertEqual(r["question"], reply["question"])

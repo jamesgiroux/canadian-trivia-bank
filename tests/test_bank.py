@@ -107,6 +107,12 @@ class ValidateTest(unittest.TestCase):
         self.assertEqual(bank.validate(rec(question="Which bird is nothing like a crow?")), [])
         self.assertIn("question mark", " ".join(bank.validate(rec(question="Ben Shapiro is not on NPR."))))
 
+    def test_options_start_with_a_capital_except_in_names(self):
+        r = rec(answer="beach volleyball", wrong=("iPhone", "k.d. lang", "van Gogh"))
+        self.assertEqual([r["answer"], *r["wrong"]], ["Beach volleyball", "iPhone", "k.d. lang", "van Gogh"])
+        r = rec(answer="jack-o’-lantern", wrong=("girl in red", "-s", "élan"))
+        self.assertEqual([r["answer"], *r["wrong"]], ["Jack-o’-lantern", "girl in red", "-s", "Élan"])
+
     def test_new_record_cleans_hyphens_and_spaces(self):
         r = rec(question="Which  fast\u2011food chain began in Canada?")
         self.assertEqual(r["question"], "Which fast-food chain began in Canada?")

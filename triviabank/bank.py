@@ -103,9 +103,23 @@ def clean(text):
     return " ".join(text.split())
 
 
+PARTICLES = set("al bin da de del della der di du el ibn la le ten ter van von".split())
+# shortcut: a short list of names that start with a small letter. Add a name when a batch shows one.
+SMALL_NAMES = {"bell hooks", "girl in red"}
+
+
+def capitalized(option):
+    """Start with a capital letter, unless the small first letter is part of a name, such as iPhone."""
+    first, _, rest = option.partition(" ")
+    name = option.lower() in SMALL_NAMES or first in PARTICLES and rest[:1].isupper()
+    plain = first[:1].isalpha() and first.islower() and not re.search(r"[\d.]", first)
+    return option[:1].upper() + option[1:] if plain and not name else option
+
+
 def new_record(question, answer, wrong, category, difficulty, canadian, origin,
                note="", decade=None):
-    question, answer, wrong = clean(question), clean(answer), [clean(w) for w in wrong]
+    question = clean(question)
+    answer, *wrong = [capitalized(clean(o)) for o in [answer, *wrong]]
     return {
         "id": make_id(question),
         "question": question.strip(),
