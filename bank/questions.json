@@ -3,7 +3,7 @@
  "generated": "2026-11-28",
  "license": "CC BY-SA 4.0",
  "credit": "Includes questions adapted from Open Trivia DB (https://opentdb.com), CC BY-SA 4.0",
- "count": 111,
+ "count": 168,
  "categories": [
   {
    "id": "canadian-pop-culture",
@@ -192,6 +192,35 @@
  ],
  "questions": [
   {
+   "id": "q-455e2c7b9e",
+   "question": "What does Ariel give Ursula in exchange for human legs in Disney’s 1989 film The Little Mermaid?",
+   "answer": "Her voice",
+   "wrong": [
+    "Her memory",
+    "Her shadow",
+    "Her reflection"
+   ],
+   "category": "american-pop-culture",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/The_Little_Mermaid_%281989_film%29",
+     "title": "The Little Mermaid (1989 film)"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Ursula_%28The_Little_Mermaid%29",
+     "title": "Ursula (The Little Mermaid)"
+    }
+   ]
+  },
+  {
    "id": "q-49f6e677dd",
    "question": "What is the setting of the show “Parks and Recreation”?",
    "answer": "Pawnee, Indiana",
@@ -279,6 +308,35 @@
    ]
   },
   {
+   "id": "q-ac56dbad62",
+   "question": "What fashion magazine does Miranda Priestly run in the film The Devil Wears Prada?",
+   "answer": "Runway",
+   "wrong": [
+    "Mode",
+    "Vogue",
+    "Elle"
+   ],
+   "category": "american-pop-culture",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/The_Devil_Wears_Prada_%28film%29",
+     "title": "The Devil Wears Prada (film)"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Miranda_Priestly",
+     "title": "Miranda Priestly"
+    }
+   ]
+  },
+  {
    "id": "q-e74ffec310",
    "question": "In the film Cast Away, what piece of sports equipment becomes Chuck Noland’s companion Wilson?",
    "answer": "A volleyball",
@@ -304,6 +362,35 @@
     {
      "url": "https://en.wikipedia.org/wiki/Wilson_Sporting_Goods",
      "title": "Wilson Sporting Goods"
+    }
+   ]
+  },
+  {
+   "id": "q-f31e2600c1",
+   "question": "In The Mandalorian, what is the name of the character fans nicknamed Baby Yoda?",
+   "answer": "Grogu",
+   "wrong": [
+    "Yaddle",
+    "Babu Frik",
+    "Wicket"
+   ],
+   "category": "american-pop-culture",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Grogu",
+     "title": "Grogu"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/The_Mandalorian",
+     "title": "The Mandalorian"
     }
    ]
   },
@@ -424,6 +511,35 @@
    ]
   },
   {
+   "id": "q-b13a73e1ea",
+   "question": "What metal gives Chicago’s Cloud Gate sculpture its mirror finish?",
+   "answer": "Stainless steel",
+   "wrong": [
+    "Aluminium",
+    "Brass",
+    "Titanium"
+   ],
+   "category": "art",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Cloud_Gate",
+     "title": "Cloud Gate"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Millennium_Park",
+     "title": "Millennium Park"
+    }
+   ]
+  },
+  {
    "id": "q-c5bfd71394",
    "question": "Where is Jan van Eyck’s Arnolfini Portrait displayed today?",
    "answer": "National Gallery, London",
@@ -478,6 +594,35 @@
     {
      "url": "https://en.wikipedia.org/wiki/Salvador_Dal%C3%AD",
      "title": "Salvador Dalí"
+    }
+   ]
+  },
+  {
+   "id": "q-cce8e0af82",
+   "question": "Who painted the young woman looking back over her shoulder in Girl with a Pearl Earring?",
+   "answer": "Johannes Vermeer",
+   "wrong": [
+    "Rembrandt van Rijn",
+    "Frans Hals",
+    "Pieter de Hooch"
+   ],
+   "category": "art",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Girl_with_a_Pearl_Earring",
+     "title": "Girl with a Pearl Earring"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Girl_with_a_Pearl_Earring_%28novel%29",
+     "title": "Girl with a Pearl Earring (novel)"
     }
    ]
   },
@@ -569,6 +714,35 @@
    ]
   },
   {
+   "id": "q-5dbae1b49e",
+   "question": "Which spread did Australian chemist Cyril Callister develop from leftover yeast?",
+   "answer": "Vegemite",
+   "wrong": [
+    "Marmite",
+    "Promite",
+    "Bovril"
+   ],
+   "category": "australia",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Vegemite",
+     "title": "Vegemite"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Cyril_Callister",
+     "title": "Cyril Callister"
+    }
+   ]
+  },
+  {
    "id": "q-a96b657821",
    "question": "After dipping a classic Australian lamington in chocolate icing, what does the baker roll it in?",
    "answer": "Desiccated coconut",
@@ -656,6 +830,35 @@
    ]
   },
   {
+   "id": "q-78d3ac06fe",
+   "question": "In the parable of the Good Samaritan, where does the Samaritan take the injured traveller for care?",
+   "answer": "An inn",
+   "wrong": [
+    "A synagogue",
+    "A guardhouse",
+    "A farmhouse"
+   ],
+   "category": "bible",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Parable_of_the_Good_Samaritan",
+     "title": "Parable of the Good Samaritan"
+    },
+    {
+     "url": "https://bible-api.com/Luke%2010%3A33-35?translation=web",
+     "title": "Luke 10:33-35 (World English Bible)"
+    }
+   ]
+  },
+  {
    "id": "q-92ee562166",
    "question": "In the Book of Daniel, which animals are in the den where Daniel spends the night?",
    "answer": "Lions",
@@ -714,6 +917,35 @@
    ]
   },
   {
+   "id": "q-c8706bfd2f",
+   "question": "According to Acts, Saul is travelling to which city when a light from heaven flashes around him?",
+   "answer": "Damascus",
+   "wrong": [
+    "Antioch",
+    "Caesarea",
+    "Tarsus"
+   ],
+   "category": "bible",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Conversion_of_Paul_the_Apostle",
+     "title": "Conversion of Paul the Apostle"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Acts_9",
+     "title": "Acts 9"
+    }
+   ]
+  },
+  {
    "id": "q-2ebc009060",
    "question": "Which board game grew out of Elizabeth Magie’s invention The Landlord’s Game?",
    "answer": "Monopoly",
@@ -743,6 +975,35 @@
    ]
   },
   {
+   "id": "q-74a073640e",
+   "question": "When a chess player castles, which piece moves on the same turn as the king?",
+   "answer": "A rook",
+   "wrong": [
+    "A knight",
+    "A bishop",
+    "The queen"
+   ],
+   "category": "board-games",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Castling",
+     "title": "Castling"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Chess",
+     "title": "Chess"
+    }
+   ]
+  },
+  {
    "id": "q-12bca548e3",
    "question": "Who is the author of The Handmaid’s Tale?",
    "answer": "Margaret Atwood",
@@ -768,6 +1029,35 @@
     {
      "url": "https://en.wikipedia.org/wiki/The_Handmaid%27s_Tale_%28TV_series%29",
      "title": "The Handmaid's Tale (TV series)"
+    }
+   ]
+  },
+  {
+   "id": "q-a970f0c7c2",
+   "question": "In Neil Gaiman’s Coraline, what does the other mother want to sew in place of Coraline’s eyes?",
+   "answer": "Buttons",
+   "wrong": [
+    "Beads",
+    "Sequins",
+    "Pearls"
+   ],
+   "category": "books",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Coraline",
+     "title": "Coraline"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Coraline_%28film%29",
+     "title": "Coraline (film)"
     }
    ]
   },
@@ -888,6 +1178,64 @@
    ]
   },
   {
+   "id": "q-c8bd42a081",
+   "question": "On which island is Cape Columbia, Canada’s northernmost point of land?",
+   "answer": "Ellesmere Island",
+   "wrong": [
+    "Devon Island",
+    "Banks Island",
+    "Axel Heiberg Island"
+   ],
+   "category": "canadian-geography",
+   "decade": null,
+   "difficulty": "hard",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Cape_Columbia",
+     "title": "Cape Columbia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Ellesmere_Island",
+     "title": "Ellesmere Island"
+    }
+   ]
+  },
+  {
+   "id": "q-dd8f1b7070",
+   "question": "Which lake feeds the Mackenzie River at the start of its journey to the Arctic Ocean?",
+   "answer": "Great Slave Lake",
+   "wrong": [
+    "Great Bear Lake",
+    "Lake Athabasca",
+    "Wollaston Lake"
+   ],
+   "category": "canadian-geography",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Mackenzie_River",
+     "title": "Mackenzie River"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Great_Slave_Lake",
+     "title": "Great Slave Lake"
+    }
+   ]
+  },
+  {
    "id": "q-5749a91c98",
    "question": "On what date did the Dominion of Canada first come into existence?",
    "answer": "1 July 1867",
@@ -971,6 +1319,64 @@
     {
      "url": "https://en.wikipedia.org/wiki/John_Alexander_Douglas_McCurdy",
      "title": "John Alexander Douglas McCurdy"
+    }
+   ]
+  },
+  {
+   "id": "q-3b6fe02dbd",
+   "question": "What style of singing does Tanya Tagaq perform solo, adapting an Inuit tradition usually performed in pairs?",
+   "answer": "Throat singing",
+   "wrong": [
+    "Scat singing",
+    "Yodelling",
+    "Whistle singing"
+   ],
+   "category": "canadian-music",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Tanya_Tagaq",
+     "title": "Tanya Tagaq"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Inuit_throat_singing",
+     "title": "Inuit throat singing"
+    }
+   ]
+  },
+  {
+   "id": "q-5258fa6593",
+   "question": "Which Canadian singer recorded “Man! I Feel Like a Woman!” for her album Come On Over?",
+   "answer": "Shania Twain",
+   "wrong": [
+    "Terri Clark",
+    "Michelle Wright",
+    "Carolyn Dawn Johnson"
+   ],
+   "category": "canadian-music",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Man%21_I_Feel_Like_a_Woman%21",
+     "title": "Man! I Feel Like a Woman!"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Shania_Twain",
+     "title": "Shania Twain"
     }
    ]
   },
@@ -1062,6 +1468,35 @@
    ]
   },
   {
+   "id": "q-1336d7ae6a",
+   "question": "What was the name of the SCTV segment that Bob and Doug McKenzie hosted in their toques?",
+   "answer": "Great White North",
+   "wrong": [
+    "The Fishin’ Musician",
+    "Farm Film Report",
+    "The Sammy Maudlin Show"
+   ],
+   "category": "canadian-pop-culture",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Bob_and_Doug_McKenzie",
+     "title": "Bob and Doug McKenzie"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Second_City_Television",
+     "title": "Second City Television"
+    }
+   ]
+  },
+  {
    "id": "q-33d4416f21",
    "question": "On the Canadian sitcom Corner Gas, what is the name of the town where Brent runs the gas station?",
    "answer": "Dog River",
@@ -1120,6 +1555,35 @@
    ]
   },
   {
+   "id": "q-9406252c7f",
+   "question": "Which Canadian mystery writer created Chief Inspector Armand Gamache?",
+   "answer": "Louise Penny",
+   "wrong": [
+    "Gail Bowen",
+    "Maureen Jennings",
+    "Kathy Reichs"
+   ],
+   "category": "canadian-pop-culture",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Chief_Inspector_Armand_Gamache",
+     "title": "Chief Inspector Armand Gamache"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Louise_Penny",
+     "title": "Louise Penny"
+    }
+   ]
+  },
+  {
    "id": "q-02da136ab3",
    "question": "What breed is Snowy, the dog who travels with Tintin in Hergé’s comics?",
    "answer": "Wire Fox Terrier",
@@ -1145,6 +1609,35 @@
     {
      "url": "https://en.wikipedia.org/wiki/The_Adventures_of_Tintin",
      "title": "The Adventures of Tintin"
+    }
+   ]
+  },
+  {
+   "id": "q-b008d0fcea",
+   "question": "In Marvel comics, which country does T’Challa rule as the Black Panther?",
+   "answer": "Wakanda",
+   "wrong": [
+    "Latveria",
+    "Genosha",
+    "Symkaria"
+   ],
+   "category": "comics",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Black_Panther_%28character%29",
+     "title": "Black Panther (character)"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Wakanda",
+     "title": "Wakanda"
     }
    ]
   },
@@ -1203,6 +1696,35 @@
     {
      "url": "https://en.wikipedia.org/wiki/2021_Suez_Canal_obstruction",
      "title": "2021 Suez Canal obstruction"
+    }
+   ]
+  },
+  {
+   "id": "q-5c3b65c0bb",
+   "question": "What object at the centre of galaxy M87 appeared as a dark shadow inside a bright ring in a landmark 2019 image?",
+   "answer": "A black hole",
+   "wrong": [
+    "A neutron star",
+    "A white dwarf",
+    "A star cluster"
+   ],
+   "category": "decades",
+   "decade": "10s",
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Messier_87",
+     "title": "Messier 87"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Event_Horizon_Telescope",
+     "title": "Event Horizon Telescope"
     }
    ]
   },
@@ -1294,6 +1816,35 @@
    ]
   },
   {
+   "id": "q-d8d3bcca9d",
+   "question": "Which dinosaur is locked in combat with Protoceratops in the Mongolian fossil known as the Fighting Dinosaurs?",
+   "answer": "Velociraptor",
+   "wrong": [
+    "Oviraptor",
+    "Saurornithoides",
+    "Pinacosaurus"
+   ],
+   "category": "dinosaurs",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Fighting_Dinosaurs",
+     "title": "Fighting Dinosaurs"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Velociraptor",
+     "title": "Velociraptor"
+    }
+   ]
+  },
+  {
    "id": "q-23d7bc71f4",
    "question": "Which English word for an ideal society did Thomas More coin as the name of an imaginary island?",
    "answer": "Utopia",
@@ -1348,6 +1899,35 @@
     {
      "url": "https://en.wiktionary.org/wiki/ampersand",
      "title": "ampersand"
+    }
+   ]
+  },
+  {
+   "id": "q-ab14be7ac7",
+   "question": "Which two words were blended to make the English word “smog”?",
+   "answer": "Smoke and fog",
+   "wrong": [
+    "Smoke and smudge",
+    "Smoulder and fog",
+    "Soot and mist"
+   ],
+   "category": "english",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Smog",
+     "title": "Smog"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Portmanteau",
+     "title": "Portmanteau"
     }
    ]
   },
@@ -1439,6 +2019,64 @@
    ]
   },
   {
+   "id": "q-538af86e7e",
+   "question": "Through which Spanish city do bulls run during the festival of San Fermín?",
+   "answer": "Pamplona",
+   "wrong": [
+    "Zaragoza",
+    "Seville",
+    "Salamanca"
+   ],
+   "category": "europe",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Festival_of_San_Ferm%C3%ADn",
+     "title": "Festival of San Fermín"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Pamplona",
+     "title": "Pamplona"
+    }
+   ]
+  },
+  {
+   "id": "q-57c65b7840",
+   "question": "On which Greek island can visitors explore the ruins of the Minoan palace at Knossos?",
+   "answer": "Crete",
+   "wrong": [
+    "Rhodes",
+    "Naxos",
+    "Corfu"
+   ],
+   "category": "europe",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Crete",
+     "title": "Crete"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Modern_history_of_Knossos",
+     "title": "Modern history of Knossos"
+    }
+   ]
+  },
+  {
    "id": "q-6552ccbc3e",
    "question": "The spheres of the Atomium in Brussels represent atoms in a crystal of which metal?",
    "answer": "Iron",
@@ -1497,6 +2135,35 @@
    ]
   },
   {
+   "id": "q-b6e3c3c6d6",
+   "question": "Which vegetable do Swiss cooks grate and fry to make rösti?",
+   "answer": "Potatoes",
+   "wrong": [
+    "Parsnips",
+    "Turnips",
+    "Celeriac"
+   ],
+   "category": "europe",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/R%C3%B6sti",
+     "title": "Rösti"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Swiss_cuisine",
+     "title": "Swiss cuisine"
+    }
+   ]
+  },
+  {
    "id": "q-c9a05f2d3b",
    "question": "Who completed the Colosseum in AD 80?",
    "answer": "Titus",
@@ -1522,6 +2189,64 @@
     {
      "url": "https://en.wikipedia.org/wiki/Colosseum",
      "title": "Colosseum"
+    }
+   ]
+  },
+  {
+   "id": "q-1d0f441f1d",
+   "question": "Which Canadian physician wrote the line “In Flanders fields the poppies blow”?",
+   "answer": "John McCrae",
+   "wrong": [
+    "William Osler",
+    "Frederick Banting",
+    "Norman Bethune"
+   ],
+   "category": "famous-quotes",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/In_Flanders_Fields",
+     "title": "In Flanders Fields"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/John_McCrae",
+     "title": "John McCrae"
+    }
+   ]
+  },
+  {
+   "id": "q-7c261cb8cb",
+   "question": "In which Shakespeare comedy does Jaques say, “All the world’s a stage”?",
+   "answer": "As You Like It",
+   "wrong": [
+    "Twelfth Night",
+    "Much Ado About Nothing",
+    "The Comedy of Errors"
+   ],
+   "category": "famous-quotes",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/As_You_Like_It",
+     "title": "As You Like It"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/All_the_world%27s_a_stage",
+     "title": "All the world's a stage"
     }
    ]
   },
@@ -1787,6 +2512,35 @@
    ]
   },
   {
+   "id": "q-5a175c946a",
+   "question": "Which reading and writing system grew out of a raised-dot code called night writing?",
+   "answer": "Braille",
+   "wrong": [
+    "Morse code",
+    "Shorthand",
+    "Semaphore"
+   ],
+   "category": "general",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Braille",
+     "title": "Braille"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Night_writing",
+     "title": "Night writing"
+    }
+   ]
+  },
+  {
    "id": "q-7dc6157422",
    "question": "In The Wonderful Wizard of Oz, which city does Dorothy set out to reach by following the yellow brick road?",
    "answer": "The Emerald City",
@@ -1841,6 +2595,35 @@
     {
      "url": "https://en.wikipedia.org/wiki/Graphite",
      "title": "Graphite"
+    }
+   ]
+  },
+  {
+   "id": "q-c9e0f1b46d",
+   "question": "Which piece of sports equipment traditionally has a cork base and a skirt of 16 feathers?",
+   "answer": "A shuttlecock",
+   "wrong": [
+    "A fencing foil",
+    "A curling broom",
+    "A lacrosse stick"
+   ],
+   "category": "general",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Shuttlecock",
+     "title": "Shuttlecock"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Badminton",
+     "title": "Badminton"
     }
    ]
   },
@@ -1932,6 +2715,35 @@
    ]
   },
   {
+   "id": "q-e380efbea0",
+   "question": "Which trophy did Minnesota lift after winning the first Professional Women’s Hockey League championship in 2024?",
+   "answer": "Walter Cup",
+   "wrong": [
+    "Clarkson Cup",
+    "Isobel Cup",
+    "Abby Hoffman Cup"
+   ],
+   "category": "hockey",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Walter_Cup",
+     "title": "Walter Cup"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/2024_PWHL_season",
+     "title": "2024 PWHL season"
+    }
+   ]
+  },
+  {
    "id": "q-15d4de06a1",
    "question": "Which Chinese festival do families traditionally celebrate by sharing mooncakes?",
    "answer": "Mid-Autumn Festival",
@@ -1990,6 +2802,64 @@
    ]
   },
   {
+   "id": "q-8cbee748d7",
+   "question": "Which part of your eye gives it the colour people see when they look at you?",
+   "answer": "Iris",
+   "wrong": [
+    "Cornea",
+    "Lens",
+    "Retina"
+   ],
+   "category": "human-body",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Iris_%28anatomy%29",
+     "title": "Iris (anatomy)"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Eye_color",
+     "title": "Eye color"
+    }
+   ]
+  },
+  {
+   "id": "q-8f15658d8c",
+   "question": "What flap folds over the entrance to your airway when you swallow?",
+   "answer": "Epiglottis",
+   "wrong": [
+    "Uvula",
+    "Soft palate",
+    "Tongue"
+   ],
+   "category": "human-body",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Epiglottis",
+     "title": "Epiglottis"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Swallowing",
+     "title": "Swallowing"
+    }
+   ]
+  },
+  {
    "id": "q-f41e0d04db",
    "question": "When a chill makes the tiny arrector pili muscles in your skin contract, what can you see on your arms?",
    "answer": "Goose bumps",
@@ -2015,6 +2885,35 @@
     {
      "url": "https://en.wikipedia.org/wiki/Goose_bumps",
      "title": "Goose bumps"
+    }
+   ]
+  },
+  {
+   "id": "q-0466b59447",
+   "question": "Which organization serves as the national representative body for Inuit in Canada?",
+   "answer": "Inuit Tapiriit Kanatami",
+   "wrong": [
+    "Nunavut Tunngavik Incorporated",
+    "Inuvialuit Regional Corporation",
+    "Makivvik"
+   ],
+   "category": "indigenous-peoples",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://indigenouspeoplesatlasofcanada.ca/section/inuit/",
+     "title": "https://indigenouspeoplesatlasofcanada.ca/section/inuit/"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Inuit_Tapiriit_Kanatami",
+     "title": "Inuit Tapiriit Kanatami"
     }
    ]
   },
@@ -2073,6 +2972,35 @@
     {
      "url": "https://www.wikidata.org/wiki/Q104841082",
      "title": "Wikidata: The cake is a lie"
+    }
+   ]
+  },
+  {
+   "id": "q-87cf668639",
+   "question": "Which electronic duo recorded “Shooting Stars”, the song used in memes that send people tumbling through space?",
+   "answer": "Bag Raiders",
+   "wrong": [
+    "Daft Punk",
+    "The Chemical Brothers",
+    "Basement Jaxx"
+   ],
+   "category": "internet-memes",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Shooting_Stars_%28Bag_Raiders_song%29",
+     "title": "Shooting Stars (Bag Raiders song)"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Got_Me_Started",
+     "title": "Got Me Started"
     }
    ]
   },
@@ -2164,6 +3092,64 @@
    ]
   },
   {
+   "id": "q-d3a26a8bbb",
+   "question": "Which video game gave the internet the funeral prompt “Press F to pay respects”?",
+   "answer": "Call of Duty: Advanced Warfare",
+   "wrong": [
+    "Battlefield 4",
+    "Medal of Honor: Warfighter",
+    "Tom Clancy’s Ghost Recon: Future Soldier"
+   ],
+   "category": "internet-memes",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Press_F_to_pay_respects",
+     "title": "Press F to pay respects"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Call_of_Duty%3A_Advanced_Warfare",
+     "title": "Call of Duty: Advanced Warfare"
+    }
+   ]
+  },
+  {
+   "id": "q-96c599893c",
+   "question": "Which board game did Canadians Chris Haney and Scott Abbott invent after discovering pieces missing from a Scrabble set?",
+   "answer": "Trivial Pursuit",
+   "wrong": [
+    "Pictionary",
+    "Balderdash",
+    "Scattergories"
+   ],
+   "category": "inventions",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Chris_Haney_%28Trivial_Pursuit%29",
+     "title": "Chris Haney (Trivial Pursuit)"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Scott_Abbott",
+     "title": "Scott Abbott"
+    }
+   ]
+  },
+  {
    "id": "q-a31031a36c",
    "question": "Which topping did Sam Panopoulos try on a pizza at his Ontario restaurant to create the variety he called Hawaiian?",
    "answer": "Pineapple",
@@ -2189,6 +3175,93 @@
     {
      "url": "https://en.wikipedia.org/wiki/Sam_Panopoulos",
      "title": "Sam Panopoulos"
+    }
+   ]
+  },
+  {
+   "id": "q-4e65250b9a",
+   "question": "Which anime used the Stray Kids song “Top” as its opening theme in its first season?",
+   "answer": "Tower of God",
+   "wrong": [
+    "Jujutsu Kaisen",
+    "The God of High School",
+    "Fire Force"
+   ],
+   "category": "k-pop",
+   "decade": null,
+   "difficulty": "hard",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Top_%28Stray_Kids_song%29",
+     "title": "Top (Stray Kids song)"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/List_of_Tower_of_God_episodes",
+     "title": "List of Tower of God episodes"
+    }
+   ]
+  },
+  {
+   "id": "q-6aa5636cdf",
+   "question": "What did the members of Crayon Pop wear on their heads for the jumping dance in “Bar Bar Bar”?",
+   "answer": "Helmets",
+   "wrong": [
+    "Berets",
+    "Visors",
+    "Bucket hats"
+   ],
+   "category": "k-pop",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Bar_Bar_Bar",
+     "title": "Bar Bar Bar"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Crayon_Pop",
+     "title": "Crayon Pop"
+    }
+   ]
+  },
+  {
+   "id": "q-6f3457f448",
+   "question": "Which video game introduced K/DA, the virtual pop group whose singers include K-pop performers Miyeon and Soyeon?",
+   "answer": "League of Legends",
+   "wrong": [
+    "Fortnite",
+    "Overwatch",
+    "Valorant"
+   ],
+   "category": "k-pop",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/K/DA",
+     "title": "K/DA"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/League_of_Legends",
+     "title": "League of Legends"
     }
    ]
   },
@@ -2280,6 +3353,64 @@
    ]
   },
   {
+   "id": "q-ac597e82b6",
+   "question": "What purpose did the builders of the Leaning Tower of Pisa intend it to serve?",
+   "answer": "A bell tower",
+   "wrong": [
+    "A watchtower",
+    "A lighthouse",
+    "An observatory"
+   ],
+   "category": "landmarks",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Leaning_Tower_of_Pisa",
+     "title": "Leaning Tower of Pisa"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q39054",
+     "title": "Wikidata: Leaning Tower of Pisa"
+    }
+   ]
+  },
+  {
+   "id": "q-d0979a1ab7",
+   "question": "What is the name of the paint colour used on San Francisco’s Golden Gate Bridge?",
+   "answer": "International orange",
+   "wrong": [
+    "Signal red",
+    "Burnt sienna",
+    "Safety orange"
+   ],
+   "category": "landmarks",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/International_orange",
+     "title": "International orange"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q44440",
+     "title": "Wikidata: Golden Gate Bridge"
+    }
+   ]
+  },
+  {
    "id": "q-05af7559b6",
    "question": "Which language was the alphabet known as Hangul designed to write?",
    "answer": "Korean",
@@ -2305,6 +3436,64 @@
     {
      "url": "https://en.wikipedia.org/wiki/Korean_language",
      "title": "Korean language"
+    }
+   ]
+  },
+  {
+   "id": "q-bf12a873fd",
+   "question": "Which language did L. L. Zamenhof create to help people with different native languages talk to each other?",
+   "answer": "Esperanto",
+   "wrong": [
+    "Volapük",
+    "Interlingua",
+    "Ido"
+   ],
+   "category": "languages",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Esperanto",
+     "title": "Esperanto"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/L._L._Zamenhof",
+     "title": "L. L. Zamenhof"
+    }
+   ]
+  },
+  {
+   "id": "q-4f4f98d73e",
+   "question": "What do mathematicians call the number written as a 1 followed by exactly 100 zeros?",
+   "answer": "A googol",
+   "wrong": [
+    "A googolplex",
+    "A centillion",
+    "A quintillion"
+   ],
+   "category": "maths-puzzles",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Googol",
+     "title": "Googol"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Googolplex",
+     "title": "Googolplex"
     }
    ]
   },
@@ -2367,6 +3556,35 @@
    ]
   },
   {
+   "id": "q-57cf63d0e7",
+   "question": "In Norse mythology, which wolf do the gods bind with the ribbon called Gleipnir?",
+   "answer": "Fenrir",
+   "wrong": [
+    "Sköll",
+    "Hati",
+    "Geri"
+   ],
+   "category": "mythology",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Fenrir",
+     "title": "Fenrir"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Gleipnir",
+     "title": "Gleipnir"
+    }
+   ]
+  },
+  {
    "id": "q-ce5ad4f7eb",
    "question": "In Greek mythology, which creature did King Minos keep inside the Labyrinth?",
    "answer": "The Minotaur",
@@ -2392,6 +3610,35 @@
     {
      "url": "https://en.wikipedia.org/wiki/Labyrinth",
      "title": "Labyrinth"
+    }
+   ]
+  },
+  {
+   "id": "q-d3bcdf2654",
+   "question": "In Greek mythology, whose wings fall apart when he flies too close to the sun?",
+   "answer": "Icarus",
+   "wrong": [
+    "Daedalus",
+    "Perseus",
+    "Bellerophon"
+   ],
+   "category": "mythology",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Icarus",
+     "title": "Icarus"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Daedalus",
+     "title": "Daedalus"
     }
    ]
   },
@@ -2512,6 +3759,35 @@
    ]
   },
   {
+   "id": "q-adb743c58f",
+   "question": "Which swimmer won eight gold medals at the 2008 Beijing Olympics?",
+   "answer": "Michael Phelps",
+   "wrong": [
+    "Ryan Lochte",
+    "Aaron Peirsol",
+    "Jason Lezak"
+   ],
+   "category": "olympics",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Michael_Phelps",
+     "title": "Michael Phelps"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/2008_Summer_Olympics",
+     "title": "2008 Summer Olympics"
+    }
+   ]
+  },
+  {
    "id": "q-61f3745389",
    "question": "Which liquid did Evangelista Torricelli use in the glass tube of his barometer?",
    "answer": "Mercury",
@@ -2537,6 +3813,93 @@
     {
      "url": "https://en.wikipedia.org/wiki/Evangelista_Torricelli",
      "title": "Evangelista Torricelli"
+    }
+   ]
+  },
+  {
+   "id": "q-863eb1fd2d",
+   "question": "Which element did Marie and Pierre Curie name in honour of Marie’s native Poland?",
+   "answer": "Polonium",
+   "wrong": [
+    "Palladium",
+    "Promethium",
+    "Praseodymium"
+   ],
+   "category": "science",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Polonium",
+     "title": "Polonium"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Marie_Curie",
+     "title": "Marie Curie"
+    }
+   ]
+  },
+  {
+   "id": "q-96ebed246c",
+   "question": "What piece of glass did Isaac Newton use to spread a beam of sunlight into a spectrum?",
+   "answer": "A prism",
+   "wrong": [
+    "A concave mirror",
+    "A cylindrical lens",
+    "A microscope slide"
+   ],
+   "category": "science",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Dispersive_prism",
+     "title": "Dispersive prism"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Isaac_Newton",
+     "title": "Isaac Newton"
+    }
+   ]
+  },
+  {
+   "id": "q-bee31277c6",
+   "question": "What kind of rock can limestone become when heat and pressure cause its crystals to grow and interlock?",
+   "answer": "Marble",
+   "wrong": [
+    "Slate",
+    "Quartzite",
+    "Gneiss"
+   ],
+   "category": "science",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Marble",
+     "title": "Marble"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Limestone",
+     "title": "Limestone"
     }
    ]
   },
@@ -2599,6 +3962,35 @@
    ]
   },
   {
+   "id": "q-f2c8d6c3e2",
+   "question": "In a lichen, what kind of organism forms a partnership with an alga or a cyanobacterium?",
+   "answer": "A fungus",
+   "wrong": [
+    "A moss",
+    "A liverwort",
+    "A fern"
+   ],
+   "category": "science",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Lichen",
+     "title": "Lichen"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Fungus",
+     "title": "Fungus"
+    }
+   ]
+  },
+  {
    "id": "q-0295b8c797",
    "question": "Which song in Frozen describes the warm-weather pleasures Olaf imagines, including sunbathing?",
    "answer": "In Summer",
@@ -2653,6 +4045,35 @@
     {
      "url": "https://www.wikidata.org/wiki/Q920366",
      "title": "Wikidata: Vincent"
+    }
+   ]
+  },
+  {
+   "id": "q-b624c1572c",
+   "question": "Which moon of Saturn did the Huygens probe land on after hitching a ride aboard Cassini?",
+   "answer": "Titan",
+   "wrong": [
+    "Enceladus",
+    "Mimas",
+    "Rhea"
+   ],
+   "category": "space",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Huygens_%28spacecraft%29",
+     "title": "Huygens (spacecraft)"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Timeline_of_Cassini%E2%80%93Huygens",
+     "title": "Timeline of Cassini–Huygens"
     }
    ]
   },
@@ -2860,6 +4281,35 @@
    ]
   },
   {
+   "id": "q-250953581b",
+   "question": "Which country singer joined Lil Nas X on the remix of “Old Town Road” after the song took off through TikTok’s Yeehaw Challenge?",
+   "answer": "Billy Ray Cyrus",
+   "wrong": [
+    "Blake Shelton",
+    "Tim McGraw",
+    "Keith Urban"
+   ],
+   "category": "tiktok",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Old_Town_Road",
+     "title": "Old Town Road"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Lil_Nas_X",
+     "title": "Lil Nas X"
+    }
+   ]
+  },
+  {
    "id": "q-3c76f07f0d",
    "question": "Which singer recorded “Makeba”, the tribute to South African musician Miriam Makeba that became a TikTok hit in 2023?",
    "answer": "Jain",
@@ -3005,6 +4455,35 @@
    ]
   },
   {
+   "id": "q-bf1234450c",
+   "question": "What name did Bombardier give the small recreational snowmobile it introduced in 1959?",
+   "answer": "Ski-Doo",
+   "wrong": [
+    "Sno-Jet",
+    "Sno-Traveler",
+    "Ski-Daddler"
+   ],
+   "category": "transport",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Ski-Doo",
+     "title": "Ski-Doo"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Joseph-Armand_Bombardier",
+     "title": "Joseph-Armand Bombardier"
+    }
+   ]
+  },
+  {
    "id": "q-07f5039102",
    "question": "In Splatoon, what can an Inkling turn into to swim through ink?",
    "answer": "A squid",
@@ -3034,6 +4513,35 @@
    ]
   },
   {
+   "id": "q-750b5de0fd",
+   "question": "In the original Donkey Kong arcade game, what does the ape roll down the girders?",
+   "answer": "Barrels",
+   "wrong": [
+    "Tyres",
+    "Boulders",
+    "Cable reels"
+   ],
+   "category": "video-games",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Donkey_Kong_%281981_video_game%29",
+     "title": "Donkey Kong (1981 video game)"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Donkey_Kong_%28character%29",
+     "title": "Donkey Kong (character)"
+    }
+   ]
+  },
+  {
    "id": "q-009b4b9f1c",
    "question": "In which Indian city can the Taj Mahal be found?",
    "answer": "Agra",
@@ -3059,6 +4567,93 @@
     {
      "url": "https://en.wikipedia.org/wiki/Agra",
      "title": "Agra"
+    }
+   ]
+  },
+  {
+   "id": "q-1534bad67a",
+   "question": "In which European capital can you cross the Vltava River on the medieval Charles Bridge?",
+   "answer": "Prague",
+   "wrong": [
+    "Bratislava",
+    "Ljubljana",
+    "Budapest"
+   ],
+   "category": "world-geography",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Charles_Bridge",
+     "title": "Charles Bridge"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q204871",
+     "title": "Wikidata: Charles Bridge"
+    }
+   ]
+  },
+  {
+   "id": "q-4d44e25c50",
+   "question": "Which river plunges over Victoria Falls on the border between Zambia and Zimbabwe?",
+   "answer": "Zambezi",
+   "wrong": [
+    "Limpopo",
+    "Orange",
+    "Kunene"
+   ],
+   "category": "world-geography",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Victoria_Falls",
+     "title": "Victoria Falls"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Mosi-oa-Tunya_National_Park",
+     "title": "Mosi-oa-Tunya National Park"
+    }
+   ]
+  },
+  {
+   "id": "q-893e01138e",
+   "question": "Which island do Indonesia, Malaysia and Brunei share?",
+   "answer": "Borneo",
+   "wrong": [
+    "Sumatra",
+    "Java",
+    "Sulawesi"
+   ],
+   "category": "world-geography",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Borneo",
+     "title": "Borneo"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/East_Malaysia",
+     "title": "East Malaysia"
     }
    ]
   },
@@ -3175,6 +4770,35 @@
     {
      "url": "https://en.wikipedia.org/wiki/Philippines",
      "title": "Philippines"
+    }
+   ]
+  },
+  {
+   "id": "q-c14ca03384",
+   "question": "Which king of England agreed to Magna Carta at Runnymede?",
+   "answer": "John",
+   "wrong": [
+    "Richard I",
+    "Henry III",
+    "Edward I"
+   ],
+   "category": "world-history",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Magna_Carta",
+     "title": "Magna Carta"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/John%2C_King_of_England",
+     "title": "John, King of England"
     }
    ]
   },
@@ -3407,6 +5031,35 @@
     {
      "url": "https://www.wikidata.org/wiki/Q128667",
      "title": "Wikidata: Lindsey Stirling"
+    }
+   ]
+  },
+  {
+   "id": "q-99ba3baa6e",
+   "question": "Who taught the original world history series on the educational YouTube channel Crash Course?",
+   "answer": "John Green",
+   "wrong": [
+    "Hank Green",
+    "Craig Benzine",
+    "Phil Plait"
+   ],
+   "category": "youtube",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Crash_Course_%28web_series%29",
+     "title": "Crash Course (web series)"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/John_Green",
+     "title": "John Green"
     }
    ]
   }
