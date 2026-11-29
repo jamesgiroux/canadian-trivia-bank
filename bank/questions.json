@@ -1,9 +1,9 @@
 {
  "schema_version": 1,
- "generated": "2026-11-28",
+ "generated": "2026-11-29",
  "license": "CC BY-SA 4.0",
  "credit": "Includes questions adapted from Open Trivia DB (https://opentdb.com), CC BY-SA 4.0",
- "count": 168,
+ "count": 221,
  "categories": [
   {
    "id": "canadian-pop-culture",
@@ -192,6 +192,35 @@
  ],
  "questions": [
   {
+   "id": "q-0f27c5e256",
+   "question": "Which musician played the Kid, a Minneapolis performer, in the 1984 film Purple Rain?",
+   "answer": "Prince",
+   "wrong": [
+    "Lionel Richie",
+    "Rick James",
+    "Stevie Wonder"
+   ],
+   "category": "american-pop-culture",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Purple_Rain_%28film%29",
+     "title": "Purple Rain (film)"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Purple_Rain_%28song%29",
+     "title": "Purple Rain (song)"
+    }
+   ]
+  },
+  {
    "id": "q-455e2c7b9e",
    "question": "What does Ariel give Ursula in exchange for human legs in Disney’s 1989 film The Little Mermaid?",
    "answer": "Her voice",
@@ -275,6 +304,35 @@
     {
      "url": "https://en.wikipedia.org/wiki/The_Hunger_Games_%28novel%29",
      "title": "The Hunger Games (novel)"
+    }
+   ]
+  },
+  {
+   "id": "q-91dfd9bf03",
+   "question": "Which town do Fred and Wilma call home in The Flintstones?",
+   "answer": "Bedrock",
+   "wrong": [
+    "Duckburg",
+    "Frostbite Falls",
+    "Bikini Bottom"
+   ],
+   "category": "american-pop-culture",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Fred_Flintstone",
+     "title": "Fred Flintstone"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q3313001",
+     "title": "Wikidata: Bedrock"
     }
    ]
   },
@@ -453,6 +511,35 @@
    ]
   },
   {
+   "id": "q-a3382b4980",
+   "question": "Which animals shelter clownfish among their stinging tentacles?",
+   "answer": "Sea anemones",
+   "wrong": [
+    "Moon jellyfish",
+    "Sea nettles",
+    "Portuguese men-of-war"
+   ],
+   "category": "animals",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Clownfish",
+     "title": "Clownfish"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Sea_anemone",
+     "title": "Sea anemone"
+    }
+   ]
+  },
+  {
    "id": "q-c581df730d",
    "question": "What is the largest land-dwelling member of the weasel family?",
    "answer": "Wolverine",
@@ -511,11 +598,40 @@
    ]
   },
   {
+   "id": "q-a9052149ee",
+   "question": "What creature towers over visitors in Louise Bourgeois’s sculpture Maman?",
+   "answer": "A spider",
+   "wrong": [
+    "A praying mantis",
+    "A dragonfly",
+    "A beetle"
+   ],
+   "category": "art",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Maman_%28sculpture%29",
+     "title": "Maman (sculpture)"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Louise_Bourgeois",
+     "title": "Louise Bourgeois"
+    }
+   ]
+  },
+  {
    "id": "q-b13a73e1ea",
    "question": "What metal gives Chicago’s Cloud Gate sculpture its mirror finish?",
    "answer": "Stainless steel",
    "wrong": [
-    "Aluminium",
+    "Aluminum",
     "Brass",
     "Titanium"
    ],
@@ -536,6 +652,35 @@
     {
      "url": "https://en.wikipedia.org/wiki/Millennium_Park",
      "title": "Millennium Park"
+    }
+   ]
+  },
+  {
+   "id": "q-bb0ddf4636",
+   "question": "What kind of business occupies the brightly lit street corner in Edward Hopper’s Nighthawks?",
+   "answer": "A diner",
+   "wrong": [
+    "A pharmacy",
+    "A cinema",
+    "A hotel"
+   ],
+   "category": "art",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Nighthawks_%28Hopper%29",
+     "title": "Nighthawks (Hopper)"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Edward_Hopper",
+     "title": "Edward Hopper"
     }
    ]
   },
@@ -627,6 +772,64 @@
    ]
   },
   {
+   "id": "q-de076a45e2",
+   "question": "What fruit floats in front of the man’s face in René Magritte’s painting The Son of Man?",
+   "answer": "An apple",
+   "wrong": [
+    "A pear",
+    "A lemon",
+    "A peach"
+   ],
+   "category": "art",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/The_Son_of_Man",
+     "title": "The Son of Man"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/The_Thomas_Crown_Affair_%281999_film%29",
+     "title": "The Thomas Crown Affair (1999 film)"
+    }
+   ]
+  },
+  {
+   "id": "q-dfda83ca54",
+   "question": "Which artist painted Broadway Boogie Woogie after moving to New York City?",
+   "answer": "Piet Mondrian",
+   "wrong": [
+    "Max Ernst",
+    "Josef Albers",
+    "Marc Chagall"
+   ],
+   "category": "art",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Broadway_Boogie_Woogie",
+     "title": "Broadway Boogie Woogie"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q2915406",
+     "title": "Wikidata: Broadway Boogie Woogie"
+    }
+   ]
+  },
+  {
    "id": "q-f4f0c32938",
    "question": "What farm tool is the man holding in Grant Wood’s painting American Gothic?",
    "answer": "A pitchfork",
@@ -652,6 +855,35 @@
     {
      "url": "https://en.wikipedia.org/wiki/Grant_Wood",
      "title": "Grant Wood"
+    }
+   ]
+  },
+  {
+   "id": "q-22f5dadcbd",
+   "question": "Which strait would you sail across on a direct trip from Melbourne to northern Tasmania?",
+   "answer": "Bass Strait",
+   "wrong": [
+    "Torres Strait",
+    "Endeavour Strait",
+    "Investigator Strait"
+   ],
+   "category": "australia",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Bass_Strait",
+     "title": "Bass Strait"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q171846",
+     "title": "Wikidata: Bass Strait"
     }
    ]
   },
@@ -772,6 +1004,93 @@
    ]
   },
   {
+   "id": "q-c43d260106",
+   "question": "What do Australians sprinkle on buttered bread to make fairy bread?",
+   "answer": "Hundreds and thousands",
+   "wrong": [
+    "Cinnamon sugar",
+    "Chocolate shavings",
+    "Crushed honeycomb"
+   ],
+   "category": "australia",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Fairy_bread",
+     "title": "Fairy bread"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Nonpareils",
+     "title": "Nonpareils"
+    }
+   ]
+  },
+  {
+   "id": "q-e4ca06fa86",
+   "question": "What kind of object is the tiny trophy associated with the Ashes cricket series between Australia and England?",
+   "answer": "An urn",
+   "wrong": [
+    "A goblet",
+    "A shield",
+    "A bell"
+   ],
+   "category": "australia",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/The_Ashes",
+     "title": "The Ashes"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/The_Ashes_urn",
+     "title": "The Ashes urn"
+    }
+   ]
+  },
+  {
+   "id": "q-0949bf5958",
+   "question": "In the Book of Numbers, which animal speaks to Balaam after stopping on the road?",
+   "answer": "A donkey",
+   "wrong": [
+    "A camel",
+    "An ox",
+    "A mule"
+   ],
+   "category": "bible",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Balaam",
+     "title": "Balaam"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Balak_%28parashah%29",
+     "title": "Balak (parashah)"
+    }
+   ]
+  },
+  {
    "id": "q-4e15a1fa30",
    "question": "In the Book of Judges, what does Gideon leave on a threshing floor when he asks for a sign involving dew?",
    "answer": "A wool fleece",
@@ -855,6 +1174,35 @@
     {
      "url": "https://bible-api.com/Luke%2010%3A33-35?translation=web",
      "title": "Luke 10:33-35 (World English Bible)"
+    }
+   ]
+  },
+  {
+   "id": "q-83b8b66467",
+   "question": "In the Book of Jonah, to which city does Jonah finally deliver his warning?",
+   "answer": "Nineveh",
+   "wrong": [
+    "Babylon",
+    "Tyre",
+    "Sidon"
+   ],
+   "category": "bible",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Book_of_Jonah",
+     "title": "Book of Jonah"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Jonah",
+     "title": "Jonah"
     }
    ]
   },
@@ -946,6 +1294,35 @@
    ]
   },
   {
+   "id": "q-165dd8469d",
+   "question": "Which strategy board game did Albert Lamorisse, the filmmaker behind The Red Balloon, invent?",
+   "answer": "Risk",
+   "wrong": [
+    "Stratego",
+    "Diplomacy",
+    "Acquire"
+   ],
+   "category": "board-games",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Risk_%28game%29",
+     "title": "Risk (game)"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Albert_Lamorisse",
+     "title": "Albert Lamorisse"
+    }
+   ]
+  },
+  {
    "id": "q-2ebc009060",
    "question": "Which board game grew out of Elizabeth Magie’s invention The Landlord’s Game?",
    "answer": "Monopoly",
@@ -1029,6 +1406,35 @@
     {
      "url": "https://en.wikipedia.org/wiki/The_Handmaid%27s_Tale_%28TV_series%29",
      "title": "The Handmaid's Tale (TV series)"
+    }
+   ]
+  },
+  {
+   "id": "q-7f663accdf",
+   "question": "Which Canadian author sent Princess Elizabeth to rescue Prince Ronald in The Paper Bag Princess?",
+   "answer": "Robert Munsch",
+   "wrong": [
+    "Dennis Lee",
+    "Gordon Korman",
+    "Kenneth Oppel"
+   ],
+   "category": "books",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/The_Paper_Bag_Princess",
+     "title": "The Paper Bag Princess"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q7756015",
+     "title": "Wikidata: The Paper Bag Princess"
     }
    ]
   },
@@ -1149,6 +1555,35 @@
    ]
   },
   {
+   "id": "q-60a6759856",
+   "question": "Which river forms much of the provincial boundary between Ontario and Quebec?",
+   "answer": "Ottawa River",
+   "wrong": [
+    "Gatineau River",
+    "French River",
+    "Saguenay River"
+   ],
+   "category": "canadian-geography",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Ottawa_River",
+     "title": "Ottawa River"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Geography_of_Ontario",
+     "title": "Geography of Ontario"
+    }
+   ]
+  },
+  {
    "id": "q-8a570948a1",
    "question": "Which strait passes beneath the Confederation Bridge between Prince Edward Island and New Brunswick?",
    "answer": "Northumberland Strait",
@@ -1236,6 +1671,35 @@
    ]
   },
   {
+   "id": "q-4a08955ae0",
+   "question": "Which hormone did Frederick Banting and Charles Best help discover while studying the pancreas in Toronto?",
+   "answer": "Insulin",
+   "wrong": [
+    "Adrenaline",
+    "Thyroxine",
+    "Cortisol"
+   ],
+   "category": "canadian-history",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Frederick_Banting",
+     "title": "Frederick Banting"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Charles_Best_%28medical_scientist%29",
+     "title": "Charles Best (medical scientist)"
+    }
+   ]
+  },
+  {
    "id": "q-5749a91c98",
    "question": "On what date did the Dominion of Canada first come into existence?",
    "answer": "1 July 1867",
@@ -1294,6 +1758,35 @@
    ]
   },
   {
+   "id": "q-eb0278fc82",
+   "question": "Which future Canadian prime minister won the Nobel Peace Prize for his role in resolving the Suez Crisis?",
+   "answer": "Lester B. Pearson",
+   "wrong": [
+    "Louis St. Laurent",
+    "John Diefenbaker",
+    "Pierre Trudeau"
+   ],
+   "category": "canadian-history",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Lester_B._Pearson",
+     "title": "Lester B. Pearson"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Suez_Crisis",
+     "title": "Suez Crisis"
+    }
+   ]
+  },
+  {
    "id": "q-f693a2741c",
    "question": "Which aircraft did J. A. D. McCurdy fly from the ice at Baddeck, Nova Scotia, in 1909?",
    "answer": "Silver Dart",
@@ -1319,6 +1812,35 @@
     {
      "url": "https://en.wikipedia.org/wiki/John_Alexander_Douglas_McCurdy",
      "title": "John Alexander Douglas McCurdy"
+    }
+   ]
+  },
+  {
+   "id": "q-002128e9e3",
+   "question": "Which Canadian singer reworked her hit “1234” to count penguins on Sesame Street?",
+   "answer": "Feist",
+   "wrong": [
+    "Nelly Furtado",
+    "Serena Ryder",
+    "Chantal Kreviazuk"
+   ],
+   "category": "canadian-music",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/1234_%28Feist_song%29",
+     "title": "1234 (Feist song)"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Feist_%28singer%29",
+     "title": "Feist (singer)"
     }
    ]
   },
@@ -1468,6 +1990,64 @@
    ]
   },
   {
+   "id": "q-e497b9f052",
+   "question": "Which Canadian singer had a hit with “Sunglasses at Night”?",
+   "answer": "Corey Hart",
+   "wrong": [
+    "Gowan",
+    "Gino Vannelli",
+    "Dan Hill"
+   ],
+   "category": "canadian-music",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Sunglasses_at_Night",
+     "title": "Sunglasses at Night"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Corey_Hart_%28singer%29",
+     "title": "Corey Hart (singer)"
+    }
+   ]
+  },
+  {
+   "id": "q-f6a64813dd",
+   "question": "Before releasing solo albums as City and Colour, Dallas Green sang and played guitar in which Canadian band?",
+   "answer": "Alexisonfire",
+   "wrong": [
+    "Billy Talent",
+    "Silverstein",
+    "The Trews"
+   ],
+   "category": "canadian-music",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/City_and_Colour",
+     "title": "City and Colour"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Alexisonfire",
+     "title": "Alexisonfire"
+    }
+   ]
+  },
+  {
    "id": "q-1336d7ae6a",
    "question": "What was the name of the SCTV segment that Bob and Doug McKenzie hosted in their toques?",
    "answer": "Great White North",
@@ -1584,6 +2164,35 @@
    ]
   },
   {
+   "id": "q-e8e3101246",
+   "question": "In Roch Carrier’s The Hockey Sweater, which team’s sweater arrives by mistake?",
+   "answer": "Toronto Maple Leafs",
+   "wrong": [
+    "Boston Bruins",
+    "Chicago Blackhawks",
+    "New York Rangers"
+   ],
+   "category": "canadian-pop-culture",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/The_Hockey_Sweater",
+     "title": "The Hockey Sweater"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Roch_Carrier",
+     "title": "Roch Carrier"
+    }
+   ]
+  },
+  {
    "id": "q-02da136ab3",
    "question": "What breed is Snowy, the dog who travels with Tintin in Hergé’s comics?",
    "answer": "Wire Fox Terrier",
@@ -1638,6 +2247,93 @@
     {
      "url": "https://en.wikipedia.org/wiki/Wakanda",
      "title": "Wakanda"
+    }
+   ]
+  },
+  {
+   "id": "q-18769a4143",
+   "question": "Which band let listeners choose their own price to download its 2007 album In Rainbows?",
+   "answer": "Radiohead",
+   "wrong": [
+    "Keane",
+    "Travis",
+    "Snow Patrol"
+   ],
+   "category": "decades",
+   "decade": "00s",
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/In_Rainbows",
+     "title": "In Rainbows"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Radiohead",
+     "title": "Radiohead"
+    }
+   ]
+  },
+  {
+   "id": "q-3135adf010",
+   "question": "What kind of farm animal was Dolly, cloned from an adult cell in Scotland in 1996?",
+   "answer": "A sheep",
+   "wrong": [
+    "A cow",
+    "A pig",
+    "A goat"
+   ],
+   "category": "decades",
+   "decade": "90s",
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Dolly_%28sheep%29",
+     "title": "Dolly (sheep)"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Roslin_Institute",
+     "title": "Roslin Institute"
+    }
+   ]
+  },
+  {
+   "id": "q-3357898c5e",
+   "question": "Which word game did The New York Times buy in 2022 after players began sharing their results as grids of coloured squares?",
+   "answer": "Wordle",
+   "wrong": [
+    "Wordscapes",
+    "Boggle",
+    "Jumble"
+   ],
+   "category": "decades",
+   "decade": "20s",
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Wordle",
+     "title": "Wordle"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/The_New_York_Times_Games",
+     "title": "The New York Times Games"
     }
    ]
   },
@@ -1758,6 +2454,35 @@
    ]
   },
   {
+   "id": "q-b0a3937ca0",
+   "question": "Which spacecraft carried the Philae lander to the comet where it touched down in 2014?",
+   "answer": "Rosetta",
+   "wrong": [
+    "Stardust",
+    "Deep Impact",
+    "Giotto"
+   ],
+   "category": "decades",
+   "decade": "10s",
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Rosetta_%28spacecraft%29",
+     "title": "Rosetta (spacecraft)"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/67P/Churyumov%E2%80%93Gerasimenko",
+     "title": "67P/Churyumov–Gerasimenko"
+    }
+   ]
+  },
+  {
    "id": "q-e5d4405257",
    "question": "Which rover landed on Mars in 2004 as Spirit’s twin?",
    "answer": "Opportunity",
@@ -1874,6 +2599,35 @@
    ]
   },
   {
+   "id": "q-3c9ff8c7bb",
+   "question": "Which flower’s English name comes from an Old English expression meaning “day’s eye”?",
+   "answer": "Daisy",
+   "wrong": [
+    "Dandelion",
+    "Daffodil",
+    "Dahlia"
+   ],
+   "category": "english",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Bellis_perennis",
+     "title": "Bellis perennis"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Daisy_%28given_name%29",
+     "title": "Daisy (given name)"
+    }
+   ]
+  },
+  {
    "id": "q-4fc4bafea9",
    "question": "Which symbol gets its English name from the phrase “and per se and”?",
    "answer": "Ampersand",
@@ -1899,6 +2653,35 @@
     {
      "url": "https://en.wiktionary.org/wiki/ampersand",
      "title": "ampersand"
+    }
+   ]
+  },
+  {
+   "id": "q-6a67f30d02",
+   "question": "What does the word “tittle” name in a printed lowercase i?",
+   "answer": "The dot",
+   "wrong": [
+    "The stem",
+    "The serif",
+    "The baseline"
+   ],
+   "category": "english",
+   "decade": null,
+   "difficulty": "hard",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Tittle",
+     "title": "Tittle"
+    },
+    {
+     "url": "https://en.wiktionary.org/wiki/tittle",
+     "title": "tittle"
     }
    ]
   },
@@ -2019,6 +2802,35 @@
    ]
   },
   {
+   "id": "q-3779e36845",
+   "question": "What does Scotland’s Falkirk Wheel lift from one canal to another?",
+   "answer": "Boats",
+   "wrong": [
+    "Railway wagons",
+    "Shipping containers",
+    "Timber rafts"
+   ],
+   "category": "europe",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Falkirk_Wheel",
+     "title": "Falkirk Wheel"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Forth_and_Clyde_Canal",
+     "title": "Forth and Clyde Canal"
+    }
+   ]
+  },
+  {
    "id": "q-538af86e7e",
    "question": "Through which Spanish city do bulls run during the festival of San Fermín?",
    "answer": "Pamplona",
@@ -2081,7 +2893,7 @@
    "question": "The spheres of the Atomium in Brussels represent atoms in a crystal of which metal?",
    "answer": "Iron",
    "wrong": [
-    "Aluminium",
+    "Aluminum",
     "Silver",
     "Titanium"
    ],
@@ -2193,18 +3005,18 @@
    ]
   },
   {
-   "id": "q-1d0f441f1d",
-   "question": "Which Canadian physician wrote the line “In Flanders fields the poppies blow”?",
-   "answer": "John McCrae",
+   "id": "q-4c2ad045d3",
+   "question": "Which poet wrote “Give me your tired, your poor” in the sonnet The New Colossus?",
+   "answer": "Emma Lazarus",
    "wrong": [
-    "William Osler",
-    "Frederick Banting",
-    "Norman Bethune"
+    "Emily Dickinson",
+    "Walt Whitman",
+    "Henry Wadsworth Longfellow"
    ],
    "category": "famous-quotes",
    "decade": null,
    "difficulty": "medium",
-   "canadian": true,
+   "canadian": false,
    "origin": {
     "kind": "original",
     "credit": null
@@ -2212,12 +3024,12 @@
    "checked_by": "model",
    "sources": [
     {
-     "url": "https://en.wikipedia.org/wiki/In_Flanders_Fields",
-     "title": "In Flanders Fields"
+     "url": "https://en.wikipedia.org/wiki/The_New_Colossus",
+     "title": "The New Colossus"
     },
     {
-     "url": "https://en.wikipedia.org/wiki/John_McCrae",
-     "title": "John McCrae"
+     "url": "https://en.wikipedia.org/wiki/Emma_Lazarus",
+     "title": "Emma Lazarus"
     }
    ]
   },
@@ -2309,6 +3121,64 @@
    ]
   },
   {
+   "id": "q-c739c2c8b7",
+   "question": "Which US president said “the only thing we have to fear is fear itself” in his first inaugural address?",
+   "answer": "Franklin D. Roosevelt",
+   "wrong": [
+    "Herbert Hoover",
+    "Harry S. Truman",
+    "Dwight D. Eisenhower"
+   ],
+   "category": "famous-quotes",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Franklin_D._Roosevelt",
+     "title": "Franklin D. Roosevelt"
+    },
+    {
+     "url": "https://en.wikiquote.org/wiki/Franklin_D._Roosevelt",
+     "title": "Franklin D. Roosevelt"
+    }
+   ]
+  },
+  {
+   "id": "q-08783adcf9",
+   "question": "In the 2010 film How to Train Your Dragon, what kind of dragon is Toothless?",
+   "answer": "Night Fury",
+   "wrong": [
+    "Deadly Nadder",
+    "Monstrous Nightmare",
+    "Gronckle"
+   ],
+   "category": "film",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/How_to_Train_Your_Dragon_%282010_film%29",
+     "title": "How to Train Your Dragon (2010 film)"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/How_to_Train_Your_Dragon_2",
+     "title": "How to Train Your Dragon 2"
+    }
+   ]
+  },
+  {
    "id": "q-96749d417a",
    "question": "Who voiced the robot that befriends Hogarth in the animated film The Iron Giant?",
    "answer": "Vin Diesel",
@@ -2363,6 +3233,64 @@
     {
      "url": "https://en.wikipedia.org/wiki/DeLorean_time_machine",
      "title": "DeLorean time machine"
+    }
+   ]
+  },
+  {
+   "id": "q-acb145f5ee",
+   "question": "In the silent comedy Safety Last!, which actor hangs from the hands of a clock high above the street?",
+   "answer": "Harold Lloyd",
+   "wrong": [
+    "Buster Keaton",
+    "Douglas Fairbanks",
+    "Harold Langdon"
+   ],
+   "category": "film",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Safety_Last%21",
+     "title": "Safety Last!"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Harold_Lloyd",
+     "title": "Harold Lloyd"
+    }
+   ]
+  },
+  {
+   "id": "q-04a0bbd639",
+   "question": "Which seeds do cooks grind to make tahini for hummus?",
+   "answer": "Sesame seeds",
+   "wrong": [
+    "Sunflower seeds",
+    "Pumpkin seeds",
+    "Poppy seeds"
+   ],
+   "category": "food",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Tahini",
+     "title": "Tahini"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Sesame",
+     "title": "Sesame"
     }
    ]
   },
@@ -2483,6 +3411,35 @@
    ]
   },
   {
+   "id": "q-1d9b14e83d",
+   "question": "Leaves from which tree are the preferred food of the domesticated silkworm?",
+   "answer": "White mulberry",
+   "wrong": [
+    "Silver birch",
+    "Sweet chestnut",
+    "Weeping willow"
+   ],
+   "category": "general",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Bombyx_mori",
+     "title": "Bombyx mori"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Morus_alba",
+     "title": "Morus alba"
+    }
+   ]
+  },
+  {
    "id": "q-31cafc8c60",
    "question": "Which spice consists of the dried red stigmas that growers pick from crocus flowers?",
    "answer": "Saffron",
@@ -2595,6 +3552,35 @@
     {
      "url": "https://en.wikipedia.org/wiki/Graphite",
      "title": "Graphite"
+    }
+   ]
+  },
+  {
+   "id": "q-9fda87889c",
+   "question": "Which nuts do confectioners traditionally grind with sugar to make marzipan?",
+   "answer": "Almonds",
+   "wrong": [
+    "Hazelnuts",
+    "Pistachios",
+    "Cashews"
+   ],
+   "category": "general",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Marzipan",
+     "title": "Marzipan"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q106252",
+     "title": "Wikidata: marzipan"
     }
    ]
   },
@@ -2947,6 +3933,35 @@
    ]
   },
   {
+   "id": "q-1464e45007",
+   "question": "Which folk song plays as the character spins a vegetable in the Loituma Girl animation?",
+   "answer": "Ievan polkka",
+   "wrong": [
+    "Säkkijärven polkka",
+    "Kalinka",
+    "Trepak"
+   ],
+   "category": "internet-memes",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Loituma_Girl",
+     "title": "Loituma Girl"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Ievan_polkka",
+     "title": "Ievan polkka"
+    }
+   ]
+  },
+  {
    "id": "q-3125585234",
    "question": "In which video game do players find the words “the cake is a lie” scrawled on walls?",
    "answer": "Portal",
@@ -2972,6 +3987,35 @@
     {
      "url": "https://www.wikidata.org/wiki/Q104841082",
      "title": "Wikidata: The cake is a lie"
+    }
+   ]
+  },
+  {
+   "id": "q-67c0f2c03a",
+   "question": "Which Animal Crossing character did fans draw as Doomguy’s friend when New Horizons and Doom Eternal launched on the same day?",
+   "answer": "Isabelle",
+   "wrong": [
+    "Tom Nook",
+    "K.K. Slider",
+    "Blathers"
+   ],
+   "category": "internet-memes",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Isabelle_%28Animal_Crossing%29",
+     "title": "Isabelle (Animal Crossing)"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Doom_Eternal",
+     "title": "Doom Eternal"
     }
    ]
   },
@@ -3121,6 +4165,35 @@
    ]
   },
   {
+   "id": "q-e853d408a9",
+   "question": "In which online game does the character Leeroy Jenkins charge into battle while his group is still planning?",
+   "answer": "World of Warcraft",
+   "wrong": [
+    "EverQuest",
+    "RuneScape",
+    "Final Fantasy XI"
+   ],
+   "category": "internet-memes",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Leeroy_Jenkins",
+     "title": "Leeroy Jenkins"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q389312",
+     "title": "Wikidata: Leeroy Jenkins"
+    }
+   ]
+  },
+  {
    "id": "q-96c599893c",
    "question": "Which board game did Canadians Chris Haney and Scott Abbott invent after discovering pieces missing from a Scrabble set?",
    "answer": "Trivial Pursuit",
@@ -3204,6 +4277,35 @@
     {
      "url": "https://en.wikipedia.org/wiki/List_of_Tower_of_God_episodes",
      "title": "List of Tower of God episodes"
+    }
+   ]
+  },
+  {
+   "id": "q-5bc4a4a53a",
+   "question": "Which singer provided Rumi’s singing voice in KPop Demon Hunters?",
+   "answer": "Ejae",
+   "wrong": [
+    "Audrey Nuna",
+    "Rei Ami",
+    "Bibi"
+   ],
+   "category": "k-pop",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Ejae",
+     "title": "Ejae"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Huntrix",
+     "title": "Huntrix"
     }
    ]
   },
@@ -3701,6 +4803,64 @@
    ]
   },
   {
+   "id": "q-f154da7463",
+   "question": "Which volcano collapsed to form the basin that now holds Oregon’s Crater Lake?",
+   "answer": "Mount Mazama",
+   "wrong": [
+    "Mount Hood",
+    "South Sister",
+    "Mount Jefferson"
+   ],
+   "category": "nature",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Crater_Lake",
+     "title": "Crater Lake"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Mount_Mazama",
+     "title": "Mount Mazama"
+    }
+   ]
+  },
+  {
+   "id": "q-f7c8bd2ac6",
+   "question": "Which structures inside a Venus flytrap sense the touches that make it snap shut?",
+   "answer": "Trigger hairs",
+   "wrong": [
+    "Nectar glands",
+    "Leaf veins",
+    "Digestive glands"
+   ],
+   "category": "nature",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Venus_flytrap",
+     "title": "Venus flytrap"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Carnivorous_plant",
+     "title": "Carnivorous plant"
+    }
+   ]
+  },
+  {
    "id": "q-3d5920f707",
    "question": "Which sport took the Jamaican team that inspired the film Cool Runnings to the 1988 Winter Olympics?",
    "answer": "Bobsleigh",
@@ -3784,6 +4944,35 @@
     {
      "url": "https://en.wikipedia.org/wiki/2008_Summer_Olympics",
      "title": "2008 Summer Olympics"
+    }
+   ]
+  },
+  {
+   "id": "q-33e46dc0c0",
+   "question": "Which mineral sets the standard for a hardness of 10 on the Mohs scale?",
+   "answer": "Diamond",
+   "wrong": [
+    "Corundum",
+    "Topaz",
+    "Quartz"
+   ],
+   "category": "science",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Mohs_scale",
+     "title": "Mohs scale"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Blue_diamond",
+     "title": "Blue diamond"
     }
    ]
   },
@@ -3900,6 +5089,35 @@
     {
      "url": "https://en.wikipedia.org/wiki/Limestone",
      "title": "Limestone"
+    }
+   ]
+  },
+  {
+   "id": "q-c750fcc9ab",
+   "question": "What type of radiation does a thermal camera detect to show where a house is losing heat?",
+   "answer": "Infrared radiation",
+   "wrong": [
+    "Ultraviolet radiation",
+    "Microwaves",
+    "X-rays"
+   ],
+   "category": "science",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Thermography",
+     "title": "Thermography"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Infrared",
+     "title": "Infrared"
     }
    ]
   },
@@ -4045,6 +5263,93 @@
     {
      "url": "https://www.wikidata.org/wiki/Q920366",
      "title": "Wikidata: Vincent"
+    }
+   ]
+  },
+  {
+   "id": "q-a736aa4497",
+   "question": "What is the name of the land where Puff lives in “Puff, the Magic Dragon”?",
+   "answer": "Honalee",
+   "wrong": [
+    "Avalon",
+    "Neverland",
+    "Narnia"
+   ],
+   "category": "song-lyrics",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Puff%2C_the_Magic_Dragon",
+     "title": "Puff, the Magic Dragon"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Puff_the_Magic_Dragon_%28TV_special%29",
+     "title": "Puff the Magic Dragon (TV special)"
+    }
+   ]
+  },
+  {
+   "id": "q-bed18d7b62",
+   "question": "Which Hollywood star does Elton John address in the original 1973 version of “Candle in the Wind”?",
+   "answer": "Marilyn Monroe",
+   "wrong": [
+    "Judy Garland",
+    "Vivien Leigh",
+    "Carole Lombard"
+   ],
+   "category": "song-lyrics",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Candle_in_the_Wind_1997",
+     "title": "Candle in the Wind 1997"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q56071967",
+     "title": "Wikidata: Candle in the Wind"
+    }
+   ]
+  },
+  {
+   "id": "q-9c9089e3c4",
+   "question": "Which asteroid supplied the samples that NASA’s OSIRIS-REx spacecraft delivered to Earth in 2023?",
+   "answer": "Bennu",
+   "wrong": [
+    "Ryugu",
+    "Itokawa",
+    "Eros"
+   ],
+   "category": "space",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/OSIRIS-REx",
+     "title": "OSIRIS-REx"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/101955_Bennu",
+     "title": "101955 Bennu"
     }
    ]
   },
@@ -4397,6 +5702,35 @@
    ]
   },
   {
+   "id": "q-953d1ab145",
+   "question": "Which Canadian band recorded “I’m Just a Kid”, the song families used on TikTok while recreating old photographs?",
+   "answer": "Simple Plan",
+   "wrong": [
+    "Sum 41",
+    "Marianas Trench",
+    "Billy Talent"
+   ],
+   "category": "tiktok",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/I%27m_Just_a_Kid",
+     "title": "I'm Just a Kid"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Simple_Plan",
+     "title": "Simple Plan"
+    }
+   ]
+  },
+  {
    "id": "q-c5c9426e20",
    "question": "The whaling song “Wellerman” spread on TikTok in 2021. Which country does it come from?",
    "answer": "New Zealand",
@@ -4517,7 +5851,7 @@
    "question": "In the original Donkey Kong arcade game, what does the ape roll down the girders?",
    "answer": "Barrels",
    "wrong": [
-    "Tyres",
+    "Tires",
     "Boulders",
     "Cable reels"
    ],
@@ -4538,6 +5872,35 @@
     {
      "url": "https://en.wikipedia.org/wiki/Donkey_Kong_%28character%29",
      "title": "Donkey Kong (character)"
+    }
+   ]
+  },
+  {
+   "id": "q-ebb552a9fd",
+   "question": "In Sonic the Hedgehog 3, what kind of animal is Sonic’s rival Knuckles?",
+   "answer": "An echidna",
+   "wrong": [
+    "An armadillo",
+    "A porcupine",
+    "A badger"
+   ],
+   "category": "video-games",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Knuckles_the_Echidna",
+     "title": "Knuckles the Echidna"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Sonic_the_Hedgehog_3",
+     "title": "Sonic the Hedgehog 3"
     }
    ]
   },
@@ -4571,6 +5934,35 @@
    ]
   },
   {
+   "id": "q-0d5fd48215",
+   "question": "Which two continents face each other across the Bering Strait?",
+   "answer": "Asia and North America",
+   "wrong": [
+    "Europe and North America",
+    "Europe and Africa",
+    "Africa and Asia"
+   ],
+   "category": "world-geography",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Bering_Sea",
+     "title": "Bering Sea"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q11769",
+     "title": "Wikidata: Bering Strait"
+    }
+   ]
+  },
+  {
    "id": "q-1534bad67a",
    "question": "In which European capital can you cross the Vltava River on the medieval Charles Bridge?",
    "answer": "Prague",
@@ -4600,6 +5992,35 @@
    ]
   },
   {
+   "id": "q-3f07846590",
+   "question": "Which river flows between Buda and Pest, the two sides of Hungary’s capital?",
+   "answer": "Danube",
+   "wrong": [
+    "Rhine",
+    "Elbe",
+    "Vistula"
+   ],
+   "category": "world-geography",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Budapest",
+     "title": "Budapest"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Danube",
+     "title": "Danube"
+    }
+   ]
+  },
+  {
    "id": "q-4d44e25c50",
    "question": "Which river plunges over Victoria Falls on the border between Zambia and Zimbabwe?",
    "answer": "Zambezi",
@@ -4625,6 +6046,35 @@
     {
      "url": "https://en.wikipedia.org/wiki/Mosi-oa-Tunya_National_Park",
      "title": "Mosi-oa-Tunya National Park"
+    }
+   ]
+  },
+  {
+   "id": "q-7642875fe3",
+   "question": "Whichever road you take out of the mountain kingdom of Lesotho, which country do you enter?",
+   "answer": "South Africa",
+   "wrong": [
+    "Eswatini",
+    "Botswana",
+    "Mozambique"
+   ],
+   "category": "world-geography",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Lesotho",
+     "title": "Lesotho"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Geography_of_Lesotho",
+     "title": "Geography of Lesotho"
     }
    ]
   },
@@ -4832,6 +6282,64 @@
    ]
   },
   {
+   "id": "q-cb8a5482a0",
+   "question": "On which lake did the Mexica build their island capital, Tenochtitlan?",
+   "answer": "Lake Texcoco",
+   "wrong": [
+    "Lake Xochimilco",
+    "Lake Chalco",
+    "Lake Zumpango"
+   ],
+   "category": "world-history",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Tenochtitlan",
+     "title": "Tenochtitlan"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Lake_Texcoco",
+     "title": "Lake Texcoco"
+    }
+   ]
+  },
+  {
+   "id": "q-cce714057c",
+   "question": "Who won the Battle of Bosworth Field and became England’s first Tudor monarch?",
+   "answer": "Henry VII",
+   "wrong": [
+    "Richard III",
+    "Edward IV",
+    "Henry VI"
+   ],
+   "category": "world-history",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Richard_III_of_England",
+     "title": "Richard III of England"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Yeomen_of_the_Guard",
+     "title": "Yeomen of the Guard"
+    }
+   ]
+  },
+  {
    "id": "q-f76258ef17",
    "question": "By comparing the inscriptions on the Rosetta Stone, scholars learned to read which ancient picture-based script?",
    "answer": "Egyptian hieroglyphs",
@@ -5031,6 +6539,35 @@
     {
      "url": "https://www.wikidata.org/wiki/Q128667",
      "title": "Wikidata: Lindsey Stirling"
+    }
+   ]
+  },
+  {
+   "id": "q-98efbf3766",
+   "question": "Which Jane Austen novel does the YouTube series The Lizzie Bennet Diaries retell through video blogs?",
+   "answer": "Pride and Prejudice",
+   "wrong": [
+    "Sense and Sensibility",
+    "Mansfield Park",
+    "Persuasion"
+   ],
+   "category": "youtube",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/The_Lizzie_Bennet_Diaries",
+     "title": "The Lizzie Bennet Diaries"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q7747920",
+     "title": "Wikidata: The Lizzie Bennet Diaries"
     }
    ]
   },
