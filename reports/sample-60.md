@@ -20,11 +20,11 @@ BB-3 · R2-D2 · AA-A · BB-8
 
 Answer: **BB-8** (film, q-ed0a506aa3)
 
-**4. What are the first names of Canada’s first father and son to both serve as prime minister?**
+**4. Which father and son have both been prime minister of Canada?**
 
-John and Louis · Brian and Pierre · Justin and Pierre · Brian and Justin
+Brian and Ben Mulroney · Joe and Charles Clark · Pierre and Justin Trudeau · Paul Martin Sr. and Paul Martin Jr.
 
-Answer: **Justin and Pierre** (canadian-history, q-3f9ce17dea)
+Answer: **Pierre and Justin Trudeau** (canadian-history, q-3f9ce17dea)
 
 **5. What is the capital of South Korea?**
 
@@ -206,11 +206,11 @@ Silk Road · Salt Road · Clay Road · Spice Road
 
 Answer: **Silk Road** (world-history, q-e6b957298e)
 
-**35. Which of these can show that Earth spins on its axis?**
+**35. What did Léon Foucault hang in Paris in 1851 to show that Earth spins?**
 
-Polaris · Sundial · Foucault Pendulum · Tectonic Plates
+A giant magnet · A giant clock · A giant pendulum · A giant mirror
 
-Answer: **Foucault Pendulum** (science, q-6036effd90)
+Answer: **A giant pendulum** (science, q-6036effd90)
 
 **36. What’s on display at Madame Tussauds in London?**
 

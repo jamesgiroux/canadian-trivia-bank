@@ -5315,12 +5315,12 @@
   },
   {
    "id": "q-3f9ce17dea",
-   "question": "What are the first names of Canada’s first father and son to both serve as prime minister?",
-   "answer": "Justin and Pierre",
+   "question": "Which father and son have both been prime minister of Canada?",
+   "answer": "Pierre and Justin Trudeau",
    "wrong": [
-    "John and Louis",
-    "Brian and Justin",
-    "Brian and Pierre"
+    "Brian and Ben Mulroney",
+    "Paul Martin Sr. and Paul Martin Jr.",
+    "Joe and Charles Clark"
    ],
    "category": "canadian-history",
    "decade": null,
@@ -16582,12 +16582,12 @@
   },
   {
    "id": "q-6036effd90",
-   "question": "Which of these can show that Earth spins on its axis?",
-   "answer": "Foucault Pendulum",
+   "question": "What did Léon Foucault hang in Paris in 1851 to show that Earth spins?",
+   "answer": "A giant pendulum",
    "wrong": [
-    "Polaris",
-    "Sundial",
-    "Tectonic Plates"
+    "A giant magnet",
+    "A giant clock",
+    "A giant mirror"
    ],
    "category": "science",
    "decade": null,
