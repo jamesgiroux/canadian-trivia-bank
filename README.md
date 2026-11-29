@@ -116,6 +116,8 @@ On 28 November 2026, the checks started to use a second model too. `gpt-oss:20b`
    - **Last check.** If at least two sources agree, the model checks several things. Each wrong option is wrong. Every detail in the question is true. The fact is still current, and nobody could fairly argue for another answer. The wrong options are believable and of the same kind. The question is about its category, is fun, suits a family with teens, and is not about a private person. The model also sets `canadian` and the difficulty. At most 1 in 10 passed questions can ask for a date.
 3. **Decide.** A question passes only when every check passes and no source disagrees. If everything else passes but a source disagrees, the question goes on the review list, [`review.md`](review.md). Any other question is dropped.
 
+   Before a batch was added to the published bank, Claude (the AI agent that ran the tool) also read every question that had passed. It dropped weak ones, or fixed them and sent them for a new check. It also read each question whose sources share few words with it. If a question quotes 4 or more words, at least one counted source must have those words, and both must support the answer. These reads are not part of the automatic check, so running the tool again does not repeat them.
+
    The check cannot find a mistake that two sources share.
 4. **Build.** The tool writes the passed questions to `bank/questions.json` and a readable report for each batch to [`reports/`](reports).
 

@@ -3,7 +3,7 @@
  "generated": "2026-11-29",
  "license": "CC BY-SA 4.0",
  "credit": "Includes questions adapted from Open Trivia DB (https://opentdb.com), CC BY-SA 4.0",
- "count": 221,
+ "count": 281,
  "categories": [
   {
    "id": "canadian-pop-culture",
@@ -192,6 +192,35 @@
  ],
  "questions": [
   {
+   "id": "q-0da027c18a",
+   "question": "In which Florida city do Dorothy, Rose, Blanche and Sophia share a house on The Golden Girls?",
+   "answer": "Miami",
+   "wrong": [
+    "Tampa",
+    "Orlando",
+    "Jacksonville"
+   ],
+   "category": "american-pop-culture",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/The_Golden_Girls",
+     "title": "The Golden Girls"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q912467",
+     "title": "Wikidata: The Golden Girls"
+    }
+   ]
+  },
+  {
    "id": "q-0f27c5e256",
    "question": "Which musician played the Kid, a Minneapolis performer, in the 1984 film Purple Rain?",
    "answer": "Prince",
@@ -246,6 +275,35 @@
     {
      "url": "https://en.wikipedia.org/wiki/Ursula_%28The_Little_Mermaid%29",
      "title": "Ursula (The Little Mermaid)"
+    }
+   ]
+  },
+  {
+   "id": "q-456e15d158",
+   "question": "At which restaurant does SpongeBob SquarePants work as a fry cook?",
+   "answer": "The Krusty Krab",
+   "wrong": [
+    "The Chum Bucket",
+    "Weenie Hut Jr’s",
+    "The Rusty Spoon"
+   ],
+   "category": "american-pop-culture",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Krusty_Krab",
+     "title": "Krusty Krab"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/SpongeBob_SquarePants_%28character%29",
+     "title": "SpongeBob SquarePants (character)"
     }
    ]
   },
@@ -569,6 +627,35 @@
    ]
   },
   {
+   "id": "q-1b089584d4",
+   "question": "Which painting technique did Georges Seurat use to build up colour in A Sunday Afternoon on the Island of La Grande Jatte?",
+   "answer": "Pointillism",
+   "wrong": [
+    "Glazing",
+    "Sgraffito",
+    "Impasto"
+   ],
+   "category": "art",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://www.wikidata.org/wiki/Q1044742",
+     "title": "Wikidata: A Sunday Afternoon on the Island of La Grande Jatte"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Seine_%28Van_Gogh_series%29",
+     "title": "Seine (Van Gogh series)"
+    }
+   ]
+  },
+  {
    "id": "q-98dd07f6d8",
    "question": "Which mountain appears in the distance between the boats in Hokusai’s print The Great Wave off Kanagawa?",
    "answer": "Mount Fuji",
@@ -594,6 +681,35 @@
     {
      "url": "https://www.wikidata.org/wiki/Q252485",
      "title": "Wikidata: The Great Wave off Kanagawa"
+    }
+   ]
+  },
+  {
+   "id": "q-a15e6bd911",
+   "question": "Who designed the glass pyramid that visitors enter in the main courtyard of the Louvre?",
+   "answer": "I. M. Pei",
+   "wrong": [
+    "Norman Foster",
+    "Renzo Piano",
+    "Frank Gehry"
+   ],
+   "category": "art",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Louvre_Pyramid",
+     "title": "Louvre Pyramid"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/I._M._Pei",
+     "title": "I. M. Pei"
     }
    ]
   },
@@ -859,6 +975,35 @@
    ]
   },
   {
+   "id": "q-0b32f59a29",
+   "question": "In the Australian folk song “Waltzing Matilda”, beside what kind of water body does the swagman camp?",
+   "answer": "A billabong",
+   "wrong": [
+    "A tidal inlet",
+    "A salt lake",
+    "A mountain spring"
+   ],
+   "category": "australia",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Waltzing_Matilda",
+     "title": "Waltzing Matilda"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Billabong",
+     "title": "Billabong"
+    }
+   ]
+  },
+  {
    "id": "q-22f5dadcbd",
    "question": "Which strait would you sail across on a direct trip from Melbourne to northern Tasmania?",
    "answer": "Bass Strait",
@@ -971,6 +1116,35 @@
     {
      "url": "https://en.wikipedia.org/wiki/Cyril_Callister",
      "title": "Cyril Callister"
+    }
+   ]
+  },
+  {
+   "id": "q-a8f49e8cfb",
+   "question": "In which Tasmanian city do sailors finish the annual yacht race that leaves Sydney Harbour on Boxing Day?",
+   "answer": "Hobart",
+   "wrong": [
+    "Devonport",
+    "Burnie",
+    "Launceston"
+   ],
+   "category": "australia",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Sydney_to_Hobart_Yacht_Race",
+     "title": "Sydney to Hobart Yacht Race"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Hobart",
+     "title": "Hobart"
     }
    ]
   },
@@ -1236,6 +1410,64 @@
    ]
   },
   {
+   "id": "q-987616ac9a",
+   "question": "In one of Matthew’s parables, what does a merchant sell everything he owns to buy?",
+   "answer": "A pearl",
+   "wrong": [
+    "A ruby",
+    "An emerald",
+    "A sapphire"
+   ],
+   "category": "bible",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Parable_of_the_Pearl",
+     "title": "Parable of the Pearl"
+    },
+    {
+     "url": "https://bible-api.com/Matthew%2013%3A45-46?translation=web",
+     "title": "Matthew 13:45-46 (World English Bible)"
+    }
+   ]
+  },
+  {
+   "id": "q-9a6f9c37b4",
+   "question": "In Acts, which prophet’s book is the Ethiopian official reading when Philip comes alongside his chariot?",
+   "answer": "Isaiah",
+   "wrong": [
+    "Jeremiah",
+    "Ezekiel",
+    "Hosea"
+   ],
+   "category": "bible",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Ethiopian_eunuch",
+     "title": "Ethiopian eunuch"
+    },
+    {
+     "url": "https://bible-api.com/Acts%208%3A28-30?translation=web",
+     "title": "Acts 8:28-30 (World English Bible)"
+    }
+   ]
+  },
+  {
    "id": "q-9d6e1e5946",
    "question": "In the Book of Ruth, which grain is being harvested when Ruth first gleans in the fields of Boaz?",
    "answer": "Barley",
@@ -1261,6 +1493,35 @@
     {
      "url": "https://en.wikipedia.org/wiki/Ruth_%28biblical_figure%29",
      "title": "Ruth (biblical figure)"
+    }
+   ]
+  },
+  {
+   "id": "q-a9e5fc3cee",
+   "question": "In the Book of Judges, whom does Samson tell that cutting his hair would cost him his strength?",
+   "answer": "Delilah",
+   "wrong": [
+    "Deborah",
+    "Jael",
+    "Miriam"
+   ],
+   "category": "bible",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Samson",
+     "title": "Samson"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Delilah",
+     "title": "Delilah"
     }
    ]
   },
@@ -1468,6 +1729,35 @@
    ]
   },
   {
+   "id": "q-03e8ab9437",
+   "question": "In which British Columbia city do the North Thompson and South Thompson rivers meet?",
+   "answer": "Kamloops",
+   "wrong": [
+    "Kelowna",
+    "Vernon",
+    "Penticton"
+   ],
+   "category": "canadian-geography",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Thompson_River",
+     "title": "Thompson River"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Kamloops",
+     "title": "Kamloops"
+    }
+   ]
+  },
+  {
    "id": "q-0f1f157c40",
    "question": "If you stood on Manitoulin Island and looked across the open water to the south, which Great Lake would you see?",
    "answer": "Lake Huron",
@@ -1584,6 +1874,35 @@
    ]
   },
   {
+   "id": "q-6bc6ae344b",
+   "question": "Which river plunges over Virginia Falls in Nahanni National Park Reserve?",
+   "answer": "South Nahanni River",
+   "wrong": [
+    "Liard River",
+    "Peel River",
+    "Mountain River"
+   ],
+   "category": "canadian-geography",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Virginia_Falls_%28Northwest_Territories%29",
+     "title": "Virginia Falls (Northwest Territories)"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/South_Nahanni_River",
+     "title": "South Nahanni River"
+    }
+   ]
+  },
+  {
    "id": "q-8a570948a1",
    "question": "Which strait passes beneath the Confederation Bridge between Prince Edward Island and New Brunswick?",
    "answer": "Northumberland Strait",
@@ -1609,6 +1928,35 @@
     {
      "url": "https://en.wikipedia.org/wiki/Prince_Edward_Island",
      "title": "Prince Edward Island"
+    }
+   ]
+  },
+  {
+   "id": "q-b04408ceb1",
+   "question": "Which stretch of water separates Haida Gwaii from the British Columbia mainland?",
+   "answer": "Hecate Strait",
+   "wrong": [
+    "Johnstone Strait",
+    "Queen Charlotte Strait",
+    "Strait of Georgia"
+   ],
+   "category": "canadian-geography",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Hecate_Strait",
+     "title": "Hecate Strait"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Haida_Gwaii",
+     "title": "Haida Gwaii"
     }
    ]
   },
@@ -1671,6 +2019,35 @@
    ]
   },
   {
+   "id": "q-07413fa51f",
+   "question": "Which Arctic island did Canada and Denmark agree to divide between them in 2022?",
+   "answer": "Hans Island",
+   "wrong": [
+    "Pim Island",
+    "Coburg Island",
+    "Bylot Island"
+   ],
+   "category": "canadian-history",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Hans_Island",
+     "title": "Hans Island"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Geography_of_Canada",
+     "title": "Geography of Canada"
+    }
+   ]
+  },
+  {
    "id": "q-4a08955ae0",
    "question": "Which hormone did Frederick Banting and Charles Best help discover while studying the pancreas in Toronto?",
    "answer": "Insulin",
@@ -1729,6 +2106,35 @@
    ]
   },
   {
+   "id": "q-a66c2df73f",
+   "question": "Which part of Canada’s Centre Block survived the 1916 fire on Parliament Hill?",
+   "answer": "The Library of Parliament",
+   "wrong": [
+    "The Senate chamber",
+    "The House of Commons chamber",
+    "The Victoria Tower"
+   ],
+   "category": "canadian-history",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Centre_Block",
+     "title": "Centre Block"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Peace_Tower",
+     "title": "Peace Tower"
+    }
+   ]
+  },
+  {
    "id": "q-aeae283fa5",
    "question": "Whose portrait appeared on Canada’s first vertical ten-dollar banknote in 2018?",
    "answer": "Viola Desmond",
@@ -1754,6 +2160,35 @@
     {
      "url": "https://en.wikipedia.org/wiki/Viola_Desmond",
      "title": "Viola Desmond"
+    }
+   ]
+  },
+  {
+   "id": "q-d3aa1f5e09",
+   "question": "Which Canadian physician wrote the war poem “In Flanders Fields”?",
+   "answer": "John McCrae",
+   "wrong": [
+    "William Osler",
+    "Frederick Banting",
+    "Norman Bethune"
+   ],
+   "category": "canadian-history",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/In_Flanders_Fields",
+     "title": "In Flanders Fields"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/John_McCrae",
+     "title": "John McCrae"
     }
    ]
   },
@@ -1903,6 +2338,35 @@
    ]
   },
   {
+   "id": "q-7539ff5904",
+   "question": "Whose surname did organizers shorten to name Canada’s Juno Awards?",
+   "answer": "Pierre Juneau",
+   "wrong": [
+    "Walt Grealis",
+    "Stan Klees",
+    "Sam Sniderman"
+   ],
+   "category": "canadian-music",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Juno_Awards",
+     "title": "Juno Awards"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Pierre_Juneau",
+     "title": "Pierre Juneau"
+    }
+   ]
+  },
+  {
    "id": "q-790328ebab",
    "question": "Which Canadian songwriter wrote “Hallelujah”, later recorded by Jeff Buckley?",
    "answer": "Leonard Cohen",
@@ -1961,6 +2425,35 @@
    ]
   },
   {
+   "id": "q-97f59e8702",
+   "question": "Which Canadian singer recorded “Constant Craving” for the album Ingénue?",
+   "answer": "k.d. lang",
+   "wrong": [
+    "Jann Arden",
+    "Amanda Marshall",
+    "Sarah Harmer"
+   ],
+   "category": "canadian-music",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Constant_Craving",
+     "title": "Constant Craving"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q1276683",
+     "title": "Wikidata: Constant Craving"
+    }
+   ]
+  },
+  {
    "id": "q-9fca91081e",
    "question": "Which Canadian rocker recorded the original version of “Life Is a Highway”?",
    "answer": "Tom Cochrane",
@@ -1986,6 +2479,35 @@
     {
      "url": "https://www.wikidata.org/wiki/Q6544906",
      "title": "Wikidata: Life Is a Highway"
+    }
+   ]
+  },
+  {
+   "id": "q-df7b35fdb6",
+   "question": "Which Canadian band recorded the synth-pop hit “The Safety Dance”?",
+   "answer": "Men Without Hats",
+   "wrong": [
+    "Platinum Blonde",
+    "Strange Advance",
+    "Rational Youth"
+   ],
+   "category": "canadian-music",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/The_Safety_Dance",
+     "title": "The Safety Dance"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Men_Without_Hats",
+     "title": "Men Without Hats"
     }
    ]
   },
@@ -2077,6 +2599,35 @@
    ]
   },
   {
+   "id": "q-17bb219726",
+   "question": "Which Newfoundland town welcomes the passengers from diverted flights in the musical Come from Away?",
+   "answer": "Gander",
+   "wrong": [
+    "Deer Lake",
+    "Stephenville",
+    "Grand Falls-Windsor"
+   ],
+   "category": "canadian-pop-culture",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Come_from_Away",
+     "title": "Come from Away"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Gander%2C_Newfoundland_and_Labrador",
+     "title": "Gander, Newfoundland and Labrador"
+    }
+   ]
+  },
+  {
    "id": "q-33d4416f21",
    "question": "On the Canadian sitcom Corner Gas, what is the name of the town where Brent runs the gas station?",
    "answer": "Dog River",
@@ -2102,6 +2653,35 @@
     {
      "url": "https://en.wikipedia.org/wiki/Corner_Gas_Animated",
      "title": "Corner Gas Animated"
+    }
+   ]
+  },
+  {
+   "id": "q-742caa43ee",
+   "question": "Which Canadian comedian played both the secret agent and his enemy Dr. Evil in the first Austin Powers film?",
+   "answer": "Mike Myers",
+   "wrong": [
+    "Martin Short",
+    "Rick Moranis",
+    "Eugene Levy"
+   ],
+   "category": "canadian-pop-culture",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Austin_Powers%3A_International_Man_of_Mystery",
+     "title": "Austin Powers: International Man of Mystery"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Mike_Myers",
+     "title": "Mike Myers"
     }
    ]
   },
@@ -2247,6 +2827,35 @@
     {
      "url": "https://en.wikipedia.org/wiki/Wakanda",
      "title": "Wakanda"
+    }
+   ]
+  },
+  {
+   "id": "q-d5c3c9349f",
+   "question": "In the Teenage Mutant Ninja Turtles comics, what kind of animal is Splinter, the turtles’ martial arts teacher?",
+   "answer": "A rat",
+   "wrong": [
+    "A ferret",
+    "A raccoon",
+    "A badger"
+   ],
+   "category": "comics",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Splinter_%28Teenage_Mutant_Ninja_Turtles%29",
+     "title": "Splinter (Teenage Mutant Ninja Turtles)"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Teenage_Mutant_Ninja_Turtles",
+     "title": "Teenage Mutant Ninja Turtles"
     }
    ]
   },
@@ -2483,6 +3092,35 @@
    ]
   },
   {
+   "id": "q-cfb736d076",
+   "question": "In the 2016 film Hidden Figures, which astronaut asks Katherine Johnson to check his flight calculations?",
+   "answer": "John Glenn",
+   "wrong": [
+    "Alan Shepard",
+    "Scott Carpenter",
+    "Gus Grissom"
+   ],
+   "category": "decades",
+   "decade": "10s",
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Hidden_Figures",
+     "title": "Hidden Figures"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Katherine_Johnson",
+     "title": "Katherine Johnson"
+    }
+   ]
+  },
+  {
    "id": "q-e5d4405257",
    "question": "Which rover landed on Mars in 2004 as Spirit’s twin?",
    "answer": "Opportunity",
@@ -2508,6 +3146,64 @@
     {
      "url": "https://en.wikipedia.org/wiki/Spirit_%28rover%29",
      "title": "Spirit (rover)"
+    }
+   ]
+  },
+  {
+   "id": "q-ef54a33272",
+   "question": "Which world chess champion lost a six-game rematch to IBM’s Deep Blue computer in 1997?",
+   "answer": "Garry Kasparov",
+   "wrong": [
+    "Anatoly Karpov",
+    "Vladimir Kramnik",
+    "Viswanathan Anand"
+   ],
+   "category": "decades",
+   "decade": "90s",
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Deep_Blue_versus_Garry_Kasparov",
+     "title": "Deep Blue versus Garry Kasparov"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Deep_Blue_%28chess_computer%29",
+     "title": "Deep Blue (chess computer)"
+    }
+   ]
+  },
+  {
+   "id": "q-a881097e0a",
+   "question": "The iridescent gemstone ammolite found in southern Alberta comes from the fossil shells of which animals?",
+   "answer": "Ammonites",
+   "wrong": [
+    "Nautiluses",
+    "Abalones",
+    "Oysters"
+   ],
+   "category": "dinosaurs",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Ammolite",
+     "title": "Ammolite"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Bearpaw_Formation",
+     "title": "Bearpaw Formation"
     }
    ]
   },
@@ -2715,6 +3411,35 @@
    ]
   },
   {
+   "id": "q-b702bc1096",
+   "question": "Which fabric takes its English name from the French city of Nîmes?",
+   "answer": "Denim",
+   "wrong": [
+    "Chambray",
+    "Muslin",
+    "Calico"
+   ],
+   "category": "english",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Denim",
+     "title": "Denim"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/N%C3%AEmes",
+     "title": "Nîmes"
+    }
+   ]
+  },
+  {
    "id": "q-d268e89e07",
    "question": "Which symbol takes its English name from a Greek word meaning “little star”?",
    "answer": "Asterisk",
@@ -2740,6 +3465,35 @@
     {
      "url": "https://en.wiktionary.org/wiki/asterisk",
      "title": "asterisk"
+    }
+   ]
+  },
+  {
+   "id": "q-d6043f2544",
+   "question": "Which English word for facial hair comes from the rearranged surname of an American Civil War general?",
+   "answer": "Sideburns",
+   "wrong": [
+    "Goatee",
+    "Moustache",
+    "Whiskers"
+   ],
+   "category": "english",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Sideburns",
+     "title": "Sideburns"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Ambrose_Burnside",
+     "title": "Ambrose Burnside"
     }
    ]
   },
@@ -2918,6 +3672,35 @@
    ]
   },
   {
+   "id": "q-92b7f2d816",
+   "question": "In which Swedish city can visitors see the warship Vasa, raised from the harbour where it sank on its maiden voyage?",
+   "answer": "Stockholm",
+   "wrong": [
+    "Gothenburg",
+    "Malmö",
+    "Karlskrona"
+   ],
+   "category": "europe",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Vasa_%28ship%29",
+     "title": "Vasa (ship)"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Vasa_Museum",
+     "title": "Vasa Museum"
+    }
+   ]
+  },
+  {
    "id": "q-95e5f77511",
    "question": "What kind of race brings Siena’s neighbourhoods to the Piazza del Campo for the Palio?",
    "answer": "A horse race",
@@ -2947,6 +3730,35 @@
    ]
   },
   {
+   "id": "q-9febf670e0",
+   "question": "In the Brothers Grimm tale, which German city do a donkey, a dog, a cat and a rooster hope to reach as musicians?",
+   "answer": "Bremen",
+   "wrong": [
+    "Hameln",
+    "Lübeck",
+    "Dresden"
+   ],
+   "category": "europe",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Town_Musicians_of_Bremen",
+     "title": "Town Musicians of Bremen"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Bremen",
+     "title": "Bremen"
+    }
+   ]
+  },
+  {
    "id": "q-b6e3c3c6d6",
    "question": "Which vegetable do Swiss cooks grate and fry to make rösti?",
    "answer": "Potatoes",
@@ -2972,6 +3784,35 @@
     {
      "url": "https://en.wikipedia.org/wiki/Swiss_cuisine",
      "title": "Swiss cuisine"
+    }
+   ]
+  },
+  {
+   "id": "q-c46ebce8c4",
+   "question": "Which English cheese do runners chase down Cooper’s Hill in Gloucestershire?",
+   "answer": "Double Gloucester",
+   "wrong": [
+    "Red Leicester",
+    "Wensleydale",
+    "Cheshire"
+   ],
+   "category": "europe",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Cooper%27s_Hill_Cheese-Rolling_and_Wake",
+     "title": "Cooper's Hill Cheese-Rolling and Wake"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Gloucester_cheese",
+     "title": "Gloucester cheese"
     }
    ]
   },
@@ -3092,6 +3933,35 @@
    ]
   },
   {
+   "id": "q-b2e0ac85d3",
+   "question": "Which novel by Edward Bulwer-Lytton opens with “It was a dark and stormy night”?",
+   "answer": "Paul Clifford",
+   "wrong": [
+    "Eugene Aram",
+    "The Last of the Barons",
+    "The Last Days of Pompeii"
+   ],
+   "category": "famous-quotes",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Paul_Clifford",
+     "title": "Paul Clifford"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/It_was_a_dark_and_stormy_night",
+     "title": "It was a dark and stormy night"
+    }
+   ]
+  },
+  {
    "id": "q-ba5fd26e58",
    "question": "Which philosopher wrote the statement usually translated into English as “I think, therefore I am”?",
    "answer": "René Descartes",
@@ -3146,6 +4016,35 @@
     {
      "url": "https://en.wikiquote.org/wiki/Franklin_D._Roosevelt",
      "title": "Franklin D. Roosevelt"
+    }
+   ]
+  },
+  {
+   "id": "q-fd8293fbc7",
+   "question": "Which astronaut described the lunar landscape as “magnificent desolation” while standing on the Moon?",
+   "answer": "Buzz Aldrin",
+   "wrong": [
+    "Neil Armstrong",
+    "Pete Conrad",
+    "Alan Bean"
+   ],
+   "category": "famous-quotes",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Buzz_Aldrin",
+     "title": "Buzz Aldrin"
+    },
+    {
+     "url": "https://en.wikiquote.org/wiki/Buzz_Aldrin",
+     "title": "Buzz Aldrin"
     }
    ]
   },
@@ -3440,6 +4339,64 @@
    ]
   },
   {
+   "id": "q-2df833fe70",
+   "question": "Which bird do people fold from paper for the Japanese tradition of senbazuru?",
+   "answer": "Crane",
+   "wrong": [
+    "Heron",
+    "Swan",
+    "Stork"
+   ],
+   "category": "general",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/One_thousand_origami_cranes",
+     "title": "One thousand origami cranes"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Orizuru",
+     "title": "Orizuru"
+    }
+   ]
+  },
+  {
+   "id": "q-30d8354db8",
+   "question": "Which gemstone sometimes preserves insects that got stuck in tree resin millions of years ago?",
+   "answer": "Amber",
+   "wrong": [
+    "Opal",
+    "Jasper",
+    "Agate"
+   ],
+   "category": "general",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Amber",
+     "title": "Amber"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Fossil",
+     "title": "Fossil"
+    }
+   ]
+  },
+  {
    "id": "q-31cafc8c60",
    "question": "Which spice consists of the dried red stigmas that growers pick from crocus flowers?",
    "answer": "Saffron",
@@ -3730,6 +4687,35 @@
    ]
   },
   {
+   "id": "q-066dd5f565",
+   "question": "What do people throw at one another during La Tomatina in the Spanish town of Buñol?",
+   "answer": "Tomatoes",
+   "wrong": [
+    "Oranges",
+    "Grapes",
+    "Olives"
+   ],
+   "category": "holidays",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/La_Tomatina",
+     "title": "La Tomatina"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Bu%C3%B1ol",
+     "title": "Buñol"
+    }
+   ]
+  },
+  {
    "id": "q-15d4de06a1",
    "question": "Which Chinese festival do families traditionally celebrate by sharing mooncakes?",
    "answer": "Mid-Autumn Festival",
@@ -3929,6 +4915,35 @@
     {
      "url": "https://en.wikipedia.org/wiki/Inuit_Nunangat",
      "title": "Inuit Nunangat"
+    }
+   ]
+  },
+  {
+   "id": "q-6145418bef",
+   "question": "Which Canadian province includes the self-governing Inuit region of Nunatsiavut?",
+   "answer": "Newfoundland and Labrador",
+   "wrong": [
+    "Manitoba",
+    "Ontario",
+    "Quebec"
+   ],
+   "category": "indigenous-peoples",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://itk.ca/about-canadian-inuit/",
+     "title": "https://itk.ca/about-canadian-inuit/"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Nunatsiavut",
+     "title": "Nunatsiavut"
     }
    ]
   },
@@ -4136,6 +5151,35 @@
    ]
   },
   {
+   "id": "q-cc66869a53",
+   "question": "Which Swedish pop group recorded “Caramelldansen” before a sped-up version became an online dance meme?",
+   "answer": "Caramell",
+   "wrong": [
+    "Alcazar",
+    "A-Teens",
+    "Smile.dk"
+   ],
+   "category": "internet-memes",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Caramelldansen",
+     "title": "Caramelldansen"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Caramell",
+     "title": "Caramell"
+    }
+   ]
+  },
+  {
    "id": "q-d3a26a8bbb",
    "question": "Which video game gave the internet the funeral prompt “Press F to pay respects”?",
    "answer": "Call of Duty: Advanced Warfare",
@@ -4161,6 +5205,35 @@
     {
      "url": "https://en.wikipedia.org/wiki/Call_of_Duty%3A_Advanced_Warfare",
      "title": "Call of Duty: Advanced Warfare"
+    }
+   ]
+  },
+  {
+   "id": "q-e6b0e65e6d",
+   "question": "Whose recording plays in the 2013 “Harlem Shake” meme as the scene cuts from one dancer to a whole group dancing?",
+   "answer": "Baauer",
+   "wrong": [
+    "Avicii",
+    "Skrillex",
+    "deadmau5"
+   ],
+   "category": "internet-memes",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Harlem_Shake_%28meme%29",
+     "title": "Harlem Shake (meme)"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Harlem_Shake_%28song%29",
+     "title": "Harlem Shake (song)"
     }
    ]
   },
@@ -4223,6 +5296,35 @@
    ]
   },
   {
+   "id": "q-9c0803092b",
+   "question": "Who patented a windshield wiper in 1903 that a driver could operate from inside the vehicle?",
+   "answer": "Mary Anderson",
+   "wrong": [
+    "Margaret E. Knight",
+    "Beulah Louise Henry",
+    "Sarah E. Goode"
+   ],
+   "category": "inventions",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Mary_Anderson_%28inventor%29",
+     "title": "Mary Anderson (inventor)"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Windscreen_wiper",
+     "title": "Windscreen wiper"
+    }
+   ]
+  },
+  {
    "id": "q-a31031a36c",
    "question": "Which topping did Sam Panopoulos try on a pizza at his Ontario restaurant to create the variety he called Hawaiian?",
    "answer": "Pineapple",
@@ -4248,6 +5350,64 @@
     {
      "url": "https://en.wikipedia.org/wiki/Sam_Panopoulos",
      "title": "Sam Panopoulos"
+    }
+   ]
+  },
+  {
+   "id": "q-1a434dee4d",
+   "question": "Which K-pop group came together in the finale of the 2020 competition show I-Land?",
+   "answer": "Enhypen",
+   "wrong": [
+    "Treasure",
+    "Cravity",
+    "Drippin"
+   ],
+   "category": "k-pop",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/I-Land",
+     "title": "I-Land"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Enhypen",
+     "title": "Enhypen"
+    }
+   ]
+  },
+  {
+   "id": "q-49000ddf69",
+   "question": "What food do the members of Orange Caramel become in their music video for Catallena?",
+   "answer": "Sushi",
+   "wrong": [
+    "Dumplings",
+    "Rice cakes",
+    "Spring rolls"
+   ],
+   "category": "k-pop",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Catallena",
+     "title": "Catallena"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Orange_Caramel",
+     "title": "Orange Caramel"
     }
    ]
   },
@@ -4364,6 +5524,35 @@
     {
      "url": "https://en.wikipedia.org/wiki/League_of_Legends",
      "title": "League of Legends"
+    }
+   ]
+  },
+  {
+   "id": "q-70f15685b7",
+   "question": "Which K-pop girl group popularized the hip-swaying “arrogant dance” with its music video for “Abracadabra”?",
+   "answer": "Brown Eyed Girls",
+   "wrong": [
+    "After School",
+    "Rainbow",
+    "Secret"
+   ],
+   "category": "k-pop",
+   "decade": null,
+   "difficulty": "hard",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Abracadabra_%28Brown_Eyed_Girls_song%29",
+     "title": "Abracadabra (Brown Eyed Girls song)"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Brown_Eyed_Girls",
+     "title": "Brown Eyed Girls"
     }
    ]
   },
@@ -4538,6 +5727,64 @@
     {
      "url": "https://en.wikipedia.org/wiki/Korean_language",
      "title": "Korean language"
+    }
+   ]
+  },
+  {
+   "id": "q-6ca2902f38",
+   "question": "What does each character in the Cherokee writing system devised by Sequoyah stand for?",
+   "answer": "A syllable",
+   "wrong": [
+    "A whole word",
+    "A single consonant",
+    "A complete sentence"
+   ],
+   "category": "languages",
+   "decade": null,
+   "difficulty": "hard",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Cherokee_syllabary",
+     "title": "Cherokee syllabary"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Sequoyah",
+     "title": "Sequoyah"
+    }
+   ]
+  },
+  {
+   "id": "q-a3a172fd56",
+   "question": "Which alphabet would you need to read a newspaper printed in Maltese?",
+   "answer": "The Latin alphabet",
+   "wrong": [
+    "The Arabic alphabet",
+    "The Greek alphabet",
+    "The Cyrillic alphabet"
+   ],
+   "category": "languages",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Maltese_alphabet",
+     "title": "Maltese alphabet"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q2335779",
+     "title": "Wikidata: Maltese alphabet"
     }
    ]
   },
@@ -5064,6 +6311,35 @@
    ]
   },
   {
+   "id": "q-ae919d4544",
+   "question": "Lodestones helped people navigate before they could make their own compass needles. Which naturally magnetized mineral are lodestones made of?",
+   "answer": "Magnetite",
+   "wrong": [
+    "Hematite",
+    "Pyrite",
+    "Galena"
+   ],
+   "category": "science",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Lodestone",
+     "title": "Lodestone"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Magnetite",
+     "title": "Magnetite"
+    }
+   ]
+  },
+  {
    "id": "q-bee31277c6",
    "question": "What kind of rock can limestone become when heat and pressure cause its crystals to grow and interlock?",
    "answer": "Marble",
@@ -5180,6 +6456,35 @@
    ]
   },
   {
+   "id": "q-e21c4ae007",
+   "question": "In the gold foil experiment, what did Geiger and Marsden fire at the foil to probe the structure of atoms?",
+   "answer": "Alpha particles",
+   "wrong": [
+    "Electrons",
+    "Protons",
+    "Neutrons"
+   ],
+   "category": "science",
+   "decade": null,
+   "difficulty": "hard",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Rutherford_scattering_experiments",
+     "title": "Rutherford scattering experiments"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Rutherford_model",
+     "title": "Rutherford model"
+    }
+   ]
+  },
+  {
    "id": "q-f2c8d6c3e2",
    "question": "In a lichen, what kind of organism forms a partnership with an alga or a cyanobacterium?",
    "answer": "A fungus",
@@ -5267,6 +6572,35 @@
    ]
   },
   {
+   "id": "q-889dd1c065",
+   "question": "Which English castle does Ed Sheeran remember in his song “Castle on the Hill”?",
+   "answer": "Framlingham Castle",
+   "wrong": [
+    "Orford Castle",
+    "Norwich Castle",
+    "Colchester Castle"
+   ],
+   "category": "song-lyrics",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Castle_on_the_Hill",
+     "title": "Castle on the Hill"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Framlingham_Castle",
+     "title": "Framlingham Castle"
+    }
+   ]
+  },
+  {
    "id": "q-a736aa4497",
    "question": "What is the name of the land where Puff lives in “Puff, the Magic Dragon”?",
    "answer": "Honalee",
@@ -5321,6 +6655,35 @@
     {
      "url": "https://www.wikidata.org/wiki/Q56071967",
      "title": "Wikidata: Candle in the Wind"
+    }
+   ]
+  },
+  {
+   "id": "q-c0c1adf2d5",
+   "question": "In Coco, which song does Miguel sing to his great-grandmother to help her recall her father?",
+   "answer": "Remember Me",
+   "wrong": [
+    "Un Poco Loco",
+    "The World Es Mi Familia",
+    "Proud Corazón"
+   ],
+   "category": "song-lyrics",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Remember_Me_%28Coco_song%29",
+     "title": "Remember Me (Coco song)"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Coco_%282017_film%29",
+     "title": "Coco (2017 film)"
     }
    ]
   },
@@ -5673,6 +7036,64 @@
    ]
   },
   {
+   "id": "q-6ac85676a2",
+   "question": "Which documentary presenter performed the rap that producers turned into the TikTok hit “Jiggle Jiggle”?",
+   "answer": "Louis Theroux",
+   "wrong": [
+    "Michael Palin",
+    "James May",
+    "Simon Reeve"
+   ],
+   "category": "tiktok",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Jiggle_Jiggle",
+     "title": "Jiggle Jiggle"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Louis_Theroux",
+     "title": "Louis Theroux"
+    }
+   ]
+  },
+  {
+   "id": "q-6ea945ee55",
+   "question": "Which singer recorded “Running Up That Hill”, the song that spread on TikTok after Stranger Things featured it in 2022?",
+   "answer": "Kate Bush",
+   "wrong": [
+    "Annie Lennox",
+    "Bonnie Tyler",
+    "Kim Wilde"
+   ],
+   "category": "tiktok",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Kate_Bush",
+     "title": "Kate Bush"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Hounds_of_Love",
+     "title": "Hounds of Love"
+    }
+   ]
+  },
+  {
    "id": "q-7b2d6c1f7d",
    "question": "Which Pixar film inspired TikTok users to write a musical that began with a song praising Remy?",
    "answer": "Ratatouille",
@@ -5731,6 +7152,35 @@
    ]
   },
   {
+   "id": "q-bc8c629315",
+   "question": "Which author imagined the Death-Cast phone service in They Both Die at the End, a novel readers helped revive on TikTok?",
+   "answer": "Adam Silvera",
+   "wrong": [
+    "Neal Shusterman",
+    "Patrick Ness",
+    "Nicola Yoon"
+   ],
+   "category": "tiktok",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/They_Both_Die_at_the_End",
+     "title": "They Both Die at the End"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q96409754",
+     "title": "Wikidata: They Both Die at the End"
+    }
+   ]
+  },
+  {
    "id": "q-c5c9426e20",
    "question": "The whaling song “Wellerman” spread on TikTok in 2021. Which country does it come from?",
    "answer": "New Zealand",
@@ -5756,6 +7206,64 @@
     {
      "url": "https://www.wikidata.org/wiki/Q104837613",
      "title": "Wikidata: Soon May the Wellerman Come"
+    }
+   ]
+  },
+  {
+   "id": "q-e197f4e00e",
+   "question": "Which pop duo recorded “Potential Breakup Song”, the track TikTok users brought back by lip-syncing to it in 2020?",
+   "answer": "Aly & AJ",
+   "wrong": [
+    "The Veronicas",
+    "Tegan and Sara",
+    "The Ting Tings"
+   ],
+   "category": "tiktok",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Potential_Breakup_Song",
+     "title": "Potential Breakup Song"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q2569998",
+     "title": "Wikidata: Potential Breakup Song"
+    }
+   ]
+  },
+  {
+   "id": "q-0463ae3a01",
+   "question": "What kind of ride takes passengers up the cliff from Rue du Petit-Champlain to Dufferin Terrace in Quebec City?",
+   "answer": "A funicular",
+   "wrong": [
+    "A gondola lift",
+    "A chairlift",
+    "An escalator"
+   ],
+   "category": "transport",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Old_Quebec_Funicular",
+     "title": "Old Quebec Funicular"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q3090930",
+     "title": "Wikidata: Old Quebec Funicular"
     }
    ]
   },
@@ -5992,6 +7500,35 @@
    ]
   },
   {
+   "id": "q-27cb1f2c69",
+   "question": "Which island lies directly across the Mozambique Channel from mainland Africa?",
+   "answer": "Madagascar",
+   "wrong": [
+    "Zanzibar",
+    "Socotra",
+    "Pemba Island"
+   ],
+   "category": "world-geography",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Mozambique_Channel",
+     "title": "Mozambique Channel"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Madagascar",
+     "title": "Madagascar"
+    }
+   ]
+  },
+  {
    "id": "q-3f07846590",
    "question": "Which river flows between Buda and Pest, the two sides of Hungary’s capital?",
    "answer": "Danube",
@@ -6195,6 +7732,93 @@
    ]
   },
   {
+   "id": "q-ed2e7ca70b",
+   "question": "Which mountain range would you visit to climb K2?",
+   "answer": "Karakoram",
+   "wrong": [
+    "Hindu Kush",
+    "Pamir Mountains",
+    "Tian Shan"
+   ],
+   "category": "world-geography",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/K2",
+     "title": "K2"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Karakoram",
+     "title": "Karakoram"
+    }
+   ]
+  },
+  {
+   "id": "q-ff3d92ddd8",
+   "question": "Which sea would you reach by following the Volga River downstream through its delta?",
+   "answer": "Caspian Sea",
+   "wrong": [
+    "Black Sea",
+    "Sea of Azov",
+    "Baltic Sea"
+   ],
+   "category": "world-geography",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Volga_Delta",
+     "title": "Volga Delta"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q626",
+     "title": "Wikidata: Volga"
+    }
+   ]
+  },
+  {
+   "id": "q-62a7ddd113",
+   "question": "Which archaeologist led the team that discovered Tutankhamun’s tomb in 1922?",
+   "answer": "Howard Carter",
+   "wrong": [
+    "Arthur Evans",
+    "Flinders Petrie",
+    "Leonard Woolley"
+   ],
+   "category": "world-history",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Tomb_of_Tutankhamun",
+     "title": "Tomb of Tutankhamun"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Discovery_of_the_tomb_of_Tutankhamun",
+     "title": "Discovery of the tomb of Tutankhamun"
+    }
+   ]
+  },
+  {
    "id": "q-733879bc23",
    "question": "Where was Portuguese explorer Ferdinand Magellan killed in 1521?",
    "answer": "The Philippines",
@@ -6220,6 +7844,35 @@
     {
      "url": "https://en.wikipedia.org/wiki/Philippines",
      "title": "Philippines"
+    }
+   ]
+  },
+  {
+   "id": "q-ac87d78bd1",
+   "question": "Which city’s mayor gave Washington, D.C., the cherry trees celebrated by the National Cherry Blossom Festival?",
+   "answer": "Tokyo",
+   "wrong": [
+    "Kyoto",
+    "Osaka",
+    "Yokohama"
+   ],
+   "category": "world-history",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/National_Cherry_Blossom_Festival",
+     "title": "National Cherry Blossom Festival"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Yukio_Ozaki",
+     "title": "Yukio Ozaki"
     }
    ]
   },
@@ -6369,6 +8022,35 @@
    ]
   },
   {
+   "id": "q-46b3de60ca",
+   "question": "Which style of dance music did Argentine composer Astor Piazzolla transform by adding elements of jazz?",
+   "answer": "Tango",
+   "wrong": [
+    "Samba",
+    "Merengue",
+    "Cumbia"
+   ],
+   "category": "world-music",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Astor_Piazzolla",
+     "title": "Astor Piazzolla"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Pablo_Ziegler",
+     "title": "Pablo Ziegler"
+    }
+   ]
+  },
+  {
    "id": "q-eb3d7c6055",
    "question": "Whose songs make up the score of Mamma Mia!, the stage musical?",
    "answer": "ABBA",
@@ -6427,6 +8109,35 @@
    ]
   },
   {
+   "id": "q-0dd78a715c",
+   "question": "Who played Harry Potter in the original stage production of A Very Potter Musical that became a hit on YouTube?",
+   "answer": "Darren Criss",
+   "wrong": [
+    "Jonathan Groff",
+    "Jeremy Jordan",
+    "Andrew Rannells"
+   ],
+   "category": "youtube",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/A_Very_Potter_Musical",
+     "title": "A Very Potter Musical"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q2915147",
+     "title": "Wikidata: A Very Potter Musical"
+    }
+   ]
+  },
+  {
    "id": "q-19224a3143",
    "question": "Which airline did Canadian musician Dave Carroll name in his YouTube song about his damaged instrument?",
    "answer": "United Airlines",
@@ -6481,6 +8192,35 @@
     {
      "url": "https://en.wikipedia.org/wiki/Somebody_That_I_Used_to_Know",
      "title": "Somebody That I Used to Know"
+    }
+   ]
+  },
+  {
+   "id": "q-5871cd5e98",
+   "question": "In the YouTube series Carmilla, what supernatural creature does Laura discover her new university roommate is?",
+   "answer": "A vampire",
+   "wrong": [
+    "A ghost",
+    "A werewolf",
+    "A witch"
+   ],
+   "category": "youtube",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Carmilla_%28web_series%29",
+     "title": "Carmilla (web series)"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Natasha_Negovanlis",
+     "title": "Natasha Negovanlis"
     }
    ]
   },
