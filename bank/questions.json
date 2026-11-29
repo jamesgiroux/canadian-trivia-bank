@@ -3,11 +3,15 @@
  "generated": "2026-11-28",
  "license": "CC BY-SA 4.0",
  "credit": "Includes questions adapted from Open Trivia DB (https://opentdb.com), CC BY-SA 4.0",
- "count": 17,
+ "count": 54,
  "categories": [
   {
    "id": "canadian-pop-culture",
    "name": "Canadian pop culture"
+  },
+  {
+   "id": "decades",
+   "name": "Decades: the 80s, 90s, 00s, 10s and 20s"
   },
   {
    "id": "canadian-history",
@@ -18,12 +22,28 @@
    "name": "World history"
   },
   {
+   "id": "canadian-geography",
+   "name": "Geography of Canada"
+  },
+  {
    "id": "world-geography",
    "name": "World geography"
   },
   {
    "id": "american-pop-culture",
    "name": "American pop culture"
+  },
+  {
+   "id": "internet-memes",
+   "name": "Internet and internet memes"
+  },
+  {
+   "id": "tiktok",
+   "name": "TikTok trends"
+  },
+  {
+   "id": "youtube",
+   "name": "YouTube trends"
   },
   {
    "id": "canadian-music",
@@ -46,8 +66,36 @@
    "name": "Europe"
   },
   {
+   "id": "general",
+   "name": "General knowledge"
+  },
+  {
+   "id": "science",
+   "name": "Science"
+  },
+  {
+   "id": "english",
+   "name": "English, grammar and spelling"
+  },
+  {
    "id": "bible",
    "name": "Bible trivia"
+  },
+  {
+   "id": "famous-quotes",
+   "name": "Famous quotes"
+  },
+  {
+   "id": "movie-quotes",
+   "name": "Movie quotes"
+  },
+  {
+   "id": "song-lyrics",
+   "name": "Song lyrics"
+  },
+  {
+   "id": "hockey",
+   "name": "Hockey"
   },
   {
    "id": "sports",
@@ -58,11 +106,88 @@
    "name": "Olympics and Paralympics"
   },
   {
+   "id": "food",
+   "name": "Food and drink"
+  },
+  {
+   "id": "animals",
+   "name": "Animals"
+  },
+  {
+   "id": "nature",
+   "name": "Nature, weather and the environment"
+  },
+  {
+   "id": "film",
+   "name": "Films"
+  },
+  {
+   "id": "television",
+   "name": "Television"
+  },
+  {
    "id": "books",
    "name": "Books"
+  },
+  {
+   "id": "video-games",
+   "name": "Video games"
+  },
+  {
+   "id": "board-games",
+   "name": "Board games and toys"
+  },
+  {
+   "id": "space",
+   "name": "Space"
+  },
+  {
+   "id": "inventions",
+   "name": "Inventions"
+  },
+  {
+   "id": "mythology",
+   "name": "Mythology"
+  },
+  {
+   "id": "languages",
+   "name": "Languages"
+  },
+  {
+   "id": "holidays",
+   "name": "Holidays and celebrations"
   }
  ],
  "questions": [
+  {
+   "id": "q-49f6e677dd",
+   "question": "What is the setting of the show “Parks and Recreation”?",
+   "answer": "Pawnee, Indiana",
+   "wrong": [
+    "Scranton, Pennsylvania",
+    "Springfield, Illinois",
+    "Hawkins, Indiana"
+   ],
+   "category": "american-pop-culture",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "opentdb",
+    "credit": "Open Trivia DB (https://opentdb.com), CC BY-SA 4.0"
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Parks_and_Recreation",
+     "title": "Parks and Recreation"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Pawnee_%28Parks_and_Recreation%29",
+     "title": "Pawnee (Parks and Recreation)"
+    }
+   ]
+  },
   {
    "id": "q-927b92287e",
    "question": "Which Batman villain is Mark Hamill known for having voiced?",
@@ -93,31 +218,31 @@
    ]
   },
   {
-   "id": "q-a0e1659bde",
-   "question": "Who painted the ceiling of the Sistine Chapel?",
-   "answer": "Michelangelo",
+   "id": "q-c581df730d",
+   "question": "What is the largest land-dwelling member of the weasel family?",
+   "answer": "Wolverine",
    "wrong": [
-    "Leonardo da Vinci",
-    "Pablo Picasso",
-    "Raphael"
+    "Fisher",
+    "American badger",
+    "Honey badger"
    ],
-   "category": "art",
+   "category": "animals",
    "decade": null,
-   "difficulty": "easy",
+   "difficulty": "medium",
    "canadian": false,
    "origin": {
-    "kind": "opentdb",
-    "credit": "Open Trivia DB (https://opentdb.com), CC BY-SA 4.0"
+    "kind": "original",
+    "credit": null
    },
    "checked_by": "model",
    "sources": [
     {
-     "url": "https://en.wikipedia.org/wiki/Michelangelo",
-     "title": "Michelangelo"
+     "url": "https://en.wikipedia.org/wiki/Wolverine",
+     "title": "Wolverine"
     },
     {
-     "url": "https://en.wikipedia.org/wiki/Sistine_Chapel",
-     "title": "Sistine Chapel"
+     "url": "https://www.wikidata.org/wiki/Q14334",
+     "title": "Wikidata: wolverine"
     }
    ]
   },
@@ -151,46 +276,17 @@
    ]
   },
   {
-   "id": "q-b4ff1dd7c3",
-   "question": "Broome is a town in which state of Australia?",
-   "answer": "Western Australia",
+   "id": "q-4a73272bb1",
+   "question": "Which Australian city is the largest inland city?",
+   "answer": "Canberra",
    "wrong": [
-    "Northern Territory",
-    "South Australia",
-    "Tasmania"
+    "Toowoomba",
+    "Ballarat",
+    "Bendigo"
    ],
    "category": "australia",
    "decade": null,
-   "difficulty": "hard",
-   "canadian": false,
-   "origin": {
-    "kind": "opentdb",
-    "credit": "Open Trivia DB (https://opentdb.com), CC BY-SA 4.0"
-   },
-   "checked_by": "model",
-   "sources": [
-    {
-     "url": "https://en.wikipedia.org/wiki/Attack_on_Broome",
-     "title": "Attack on Broome"
-    },
-    {
-     "url": "https://www.wikidata.org/wiki/Q3206",
-     "title": "Wikidata: Western Australia"
-    }
-   ]
-  },
-  {
-   "id": "q-e4787c8d5c",
-   "question": "At what age did Abraham leave Haran with his wife Sarah?",
-   "answer": "75",
-   "wrong": [
-    "50",
-    "60",
-    "85"
-   ],
-   "category": "bible",
-   "decade": null,
-   "difficulty": "hard",
+   "difficulty": "medium",
    "canadian": false,
    "origin": {
     "kind": "original",
@@ -199,12 +295,70 @@
    "checked_by": "model",
    "sources": [
     {
-     "url": "https://en.wikipedia.org/wiki/Abraham",
-     "title": "Abraham"
+     "url": "https://en.wikipedia.org/wiki/Canberra",
+     "title": "Canberra"
     },
     {
-     "url": "https://www.wikidata.org/wiki/Q9181",
-     "title": "Wikidata: Abraham"
+     "url": "https://en.wikipedia.org/wiki/Demographics_of_Canberra",
+     "title": "Demographics of Canberra"
+    }
+   ]
+  },
+  {
+   "id": "q-4e15a1fa30",
+   "question": "In the Book of Judges, what does Gideon leave on a threshing floor when he asks for a sign involving dew?",
+   "answer": "A wool fleece",
+   "wrong": [
+    "A linen sash",
+    "A sheaf of barley",
+    "A reed mat"
+   ],
+   "category": "bible",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Judges_6",
+     "title": "Judges 6"
+    },
+    {
+     "url": "https://bible-api.com/Judges%206%3A36-40?translation=web",
+     "title": "Judges 6:36-40 (World English Bible)"
+    }
+   ]
+  },
+  {
+   "id": "q-2ebc009060",
+   "question": "Which board game grew out of Elizabeth Magie’s invention The Landlord’s Game?",
+   "answer": "Monopoly",
+   "wrong": [
+    "Pay Day",
+    "Acquire",
+    "The Game of Life"
+   ],
+   "category": "board-games",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/The_Landlord%27s_Game",
+     "title": "The Landlord's Game"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Monopoly_%28game%29",
+     "title": "Monopoly (game)"
     }
    ]
   },
@@ -234,6 +388,64 @@
     {
      "url": "https://en.wikipedia.org/wiki/The_Handmaid%27s_Tale_%28TV_series%29",
      "title": "The Handmaid's Tale (TV series)"
+    }
+   ]
+  },
+  {
+   "id": "q-4c019e04a8",
+   "question": "In which New Brunswick city can you watch the Reversing Falls rapids change direction as the tide rises?",
+   "answer": "Saint John",
+   "wrong": [
+    "Moncton",
+    "Miramichi",
+    "Bathurst"
+   ],
+   "category": "canadian-geography",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Reversing_Falls",
+     "title": "Reversing Falls"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Saint_John%2C_New_Brunswick",
+     "title": "Saint John, New Brunswick"
+    }
+   ]
+  },
+  {
+   "id": "q-8a570948a1",
+   "question": "Which strait passes beneath the Confederation Bridge between Prince Edward Island and New Brunswick?",
+   "answer": "Northumberland Strait",
+   "wrong": [
+    "Cabot Strait",
+    "Strait of Canso",
+    "Strait of Belle Isle"
+   ],
+   "category": "canadian-geography",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Confederation_Bridge",
+     "title": "Confederation Bridge"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Prince_Edward_Island",
+     "title": "Prince Edward Island"
     }
    ]
   },
@@ -296,17 +508,17 @@
    ]
   },
   {
-   "id": "q-f0c888cbeb",
-   "question": "Which award did The Sweet Hereafter win at the 1997 Cannes Film Festival?",
-   "answer": "Grand Prix",
+   "id": "q-9fca91081e",
+   "question": "Which Canadian rocker recorded the original version of “Life Is a Highway”?",
+   "answer": "Tom Cochrane",
    "wrong": [
-    "Palme d’Or",
-    "Jury Prize",
-    "Best Actor"
+    "Bryan Adams",
+    "Kim Mitchell",
+    "Corey Hart"
    ],
-   "category": "canadian-pop-culture",
+   "category": "canadian-music",
    "decade": null,
-   "difficulty": "hard",
+   "difficulty": "medium",
    "canadian": true,
    "origin": {
     "kind": "original",
@@ -315,12 +527,215 @@
    "checked_by": "model",
    "sources": [
     {
-     "url": "https://en.wikipedia.org/wiki/The_Sweet_Hereafter_%28film%29",
-     "title": "The Sweet Hereafter (film)"
+     "url": "https://en.wikipedia.org/wiki/Life_Is_a_Highway",
+     "title": "Life Is a Highway"
     },
     {
-     "url": "https://www.wikidata.org/wiki/Q135315",
-     "title": "Wikidata: The Sweet Hereafter"
+     "url": "https://www.wikidata.org/wiki/Q6544906",
+     "title": "Wikidata: Life Is a Highway"
+    }
+   ]
+  },
+  {
+   "id": "q-33d4416f21",
+   "question": "On the Canadian sitcom Corner Gas, what is the name of the town where Brent runs the gas station?",
+   "answer": "Dog River",
+   "wrong": [
+    "Wullerton",
+    "Pine Falls",
+    "Moose Creek"
+   ],
+   "category": "canadian-pop-culture",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Corner_Gas",
+     "title": "Corner Gas"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Corner_Gas_Animated",
+     "title": "Corner Gas Animated"
+    }
+   ]
+  },
+  {
+   "id": "q-4293c3b95c",
+   "question": "Which dwarf planet did the New Horizons spacecraft photograph up close during its 2015 flyby?",
+   "answer": "Pluto",
+   "wrong": [
+    "Ceres",
+    "Eris",
+    "Makemake"
+   ],
+   "category": "decades",
+   "decade": "10s",
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/New_Horizons",
+     "title": "New Horizons"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Pluto",
+     "title": "Pluto"
+    }
+   ]
+  },
+  {
+   "id": "q-57c869e096",
+   "question": "Which waterway did the container ship Ever Given block when it ran aground in 2021?",
+   "answer": "Suez Canal",
+   "wrong": [
+    "Panama Canal",
+    "Kiel Canal",
+    "Strait of Malacca"
+   ],
+   "category": "decades",
+   "decade": "20s",
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Ever_Given",
+     "title": "Ever Given"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/2021_Suez_Canal_obstruction",
+     "title": "2021 Suez Canal obstruction"
+    }
+   ]
+  },
+  {
+   "id": "q-a35fb56499",
+   "question": "In Pixar’s 2022 film Turning Red, what animal does Mei turn into when her emotions get the better of her?",
+   "answer": "A red panda",
+   "wrong": [
+    "A red fox",
+    "A red squirrel",
+    "A red kangaroo"
+   ],
+   "category": "decades",
+   "decade": "20s",
+   "difficulty": "easy",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Turning_Red",
+     "title": "Turning Red"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Red_panda",
+     "title": "Red panda"
+    }
+   ]
+  },
+  {
+   "id": "q-4fc4bafea9",
+   "question": "Which symbol gets its English name from the phrase “and per se and”?",
+   "answer": "Ampersand",
+   "wrong": [
+    "Apostrophe",
+    "Asterisk",
+    "Underscore"
+   ],
+   "category": "english",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Ampersand",
+     "title": "Ampersand"
+    },
+    {
+     "url": "https://en.wiktionary.org/wiki/ampersand",
+     "title": "ampersand"
+    }
+   ]
+  },
+  {
+   "id": "q-d268e89e07",
+   "question": "Which symbol takes its English name from a Greek word meaning “little star”?",
+   "answer": "Asterisk",
+   "wrong": [
+    "Apostrophe",
+    "Ampersand",
+    "Hyphen"
+   ],
+   "category": "english",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Asterisk",
+     "title": "Asterisk"
+    },
+    {
+     "url": "https://en.wiktionary.org/wiki/asterisk",
+     "title": "asterisk"
+    }
+   ]
+  },
+  {
+   "id": "q-19a3aae9b6",
+   "question": "Which church became the tallest in the world in 2025?",
+   "answer": "Sagrada Família",
+   "wrong": [
+    "Ulm Minster",
+    "Cologne Cathedral",
+    "Rouen Cathedral"
+   ],
+   "category": "europe",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Sagrada_Fam%C3%ADlia",
+     "title": "Sagrada Família"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/List_of_tallest_church_buildings",
+     "title": "List of tallest church buildings"
     }
    ]
   },
@@ -335,7 +750,7 @@
    ],
    "category": "europe",
    "decade": null,
-   "difficulty": "easy",
+   "difficulty": "medium",
    "canadian": false,
    "origin": {
     "kind": "original",
@@ -354,17 +769,46 @@
    ]
   },
   {
-   "id": "q-b7fe724be4",
-   "question": "Which album was Exo’s first studio album released in 2013?",
-   "answer": "XOXO",
+   "id": "q-85dc649ed7",
+   "question": "Which Canadian writer coined the phrase “the medium is the message”?",
+   "answer": "Marshall McLuhan",
    "wrong": [
-    "Growl",
-    "Don’t Mess Up My Tempo",
-    "Exist"
+    "Northrop Frye",
+    "Harold Innis",
+    "Pierre Berton"
    ],
-   "category": "k-pop",
+   "category": "famous-quotes",
    "decade": null,
-   "difficulty": "hard",
+   "difficulty": "medium",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/The_medium_is_the_message",
+     "title": "The medium is the message"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Marshall_McLuhan",
+     "title": "Marshall McLuhan"
+    }
+   ]
+  },
+  {
+   "id": "q-ba5fd26e58",
+   "question": "Which philosopher wrote the statement usually translated into English as “I think, therefore I am”?",
+   "answer": "René Descartes",
+   "wrong": [
+    "Blaise Pascal",
+    "John Locke",
+    "David Hume"
+   ],
+   "category": "famous-quotes",
+   "decade": null,
+   "difficulty": "medium",
    "canadian": false,
    "origin": {
     "kind": "original",
@@ -373,12 +817,331 @@
    "checked_by": "model",
    "sources": [
     {
-     "url": "https://en.wikipedia.org/wiki/Exo",
-     "title": "Exo"
+     "url": "https://en.wikipedia.org/wiki/Cogito%2C_ergo_sum",
+     "title": "Cogito, ergo sum"
     },
     {
-     "url": "https://en.wikipedia.org/wiki/XOXO_%28Exo_album%29",
-     "title": "XOXO (Exo album)"
+     "url": "https://www.wikidata.org/wiki/Q192325",
+     "title": "Wikidata: cogito ergo sum"
+    }
+   ]
+  },
+  {
+   "id": "q-96749d417a",
+   "question": "Who voiced the robot that befriends Hogarth in the animated film The Iron Giant?",
+   "answer": "Vin Diesel",
+   "wrong": [
+    "Brad Garrett",
+    "John Goodman",
+    "Patrick Warburton"
+   ],
+   "category": "film",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/The_Iron_Giant",
+     "title": "The Iron Giant"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Vin_Diesel",
+     "title": "Vin Diesel"
+    }
+   ]
+  },
+  {
+   "id": "q-6ca0f96e5d",
+   "question": "Which Canadian province makes the most maple syrup?",
+   "answer": "Quebec",
+   "wrong": [
+    "Ontario",
+    "New Brunswick",
+    "Nova Scotia"
+   ],
+   "category": "food",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Quebec",
+     "title": "Quebec"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Maple_syrup",
+     "title": "Maple syrup"
+    }
+   ]
+  },
+  {
+   "id": "q-17e34c6389",
+   "question": "Which Arctic animal supplied the long spiral tusks once sold in Europe as unicorn horns?",
+   "answer": "Narwhal",
+   "wrong": [
+    "Walrus",
+    "Beluga whale",
+    "Bowhead whale"
+   ],
+   "category": "general",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Unicorn_horn",
+     "title": "Unicorn horn"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Narwhal",
+     "title": "Narwhal"
+    }
+   ]
+  },
+  {
+   "id": "q-31cafc8c60",
+   "question": "Which spice consists of the dried red stigmas that growers pick from crocus flowers?",
+   "answer": "Saffron",
+   "wrong": [
+    "Cloves",
+    "Sumac",
+    "Cardamom"
+   ],
+   "category": "general",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Saffron",
+     "title": "Saffron"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Saffron_trade",
+     "title": "Saffron trade"
+    }
+   ]
+  },
+  {
+   "id": "q-e28a4b650b",
+   "question": "Which mountain is the highest point in the Canadian Rockies?",
+   "answer": "Mount Robson",
+   "wrong": [
+    "Mount Columbia",
+    "Mount Assiniboine",
+    "Mount Temple"
+   ],
+   "category": "general",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Mount_Robson",
+     "title": "Mount Robson"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Canadian_Rockies",
+     "title": "Canadian Rockies"
+    }
+   ]
+  },
+  {
+   "id": "q-c7b7680a01",
+   "question": "By the end of 2025, which NHL team had won the most Stanley Cups?",
+   "answer": "Montreal Canadiens",
+   "wrong": [
+    "Toronto Maple Leafs",
+    "Detroit Red Wings",
+    "Chicago Blackhawks"
+   ],
+   "category": "hockey",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Montreal_Canadiens",
+     "title": "Montreal Canadiens"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Stanley_Cup",
+     "title": "Stanley Cup"
+    }
+   ]
+  },
+  {
+   "id": "q-15d4de06a1",
+   "question": "Which Chinese festival do families traditionally celebrate by sharing mooncakes?",
+   "answer": "Mid-Autumn Festival",
+   "wrong": [
+    "Lantern Festival",
+    "Dragon Boat Festival",
+    "Double Ninth Festival"
+   ],
+   "category": "holidays",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Mid-Autumn_Festival",
+     "title": "Mid-Autumn Festival"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Mooncake",
+     "title": "Mooncake"
+    }
+   ]
+  },
+  {
+   "id": "q-c06909b5d3",
+   "question": "At which Indian festival do revellers toss handfuls of coloured powder at one another?",
+   "answer": "Holi",
+   "wrong": [
+    "Diwali",
+    "Pongal",
+    "Onam"
+   ],
+   "category": "holidays",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Holi",
+     "title": "Holi"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Gulal",
+     "title": "Gulal"
+    }
+   ]
+  },
+  {
+   "id": "q-b0a9435aa2",
+   "question": "Which comic introduced Pepe the Frog before he became an internet meme?",
+   "answer": "Boy’s Club",
+   "wrong": [
+    "The Perry Bible Fellowship",
+    "Achewood",
+    "Dinosaur Comics"
+   ],
+   "category": "internet-memes",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Pepe_the_Frog",
+     "title": "Pepe the Frog"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Matt_Furie",
+     "title": "Matt Furie"
+    }
+   ]
+  },
+  {
+   "id": "q-bc0c059a6e",
+   "question": "Which video game gave the internet the awkwardly translated phrase “All your base are belong to us”?",
+   "answer": "Zero Wing",
+   "wrong": [
+    "Gradius",
+    "R-Type",
+    "Thunder Force III"
+   ],
+   "category": "internet-memes",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/All_your_base_are_belong_to_us",
+     "title": "All your base are belong to us"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Zero_Wing",
+     "title": "Zero Wing"
+    }
+   ]
+  },
+  {
+   "id": "q-a31031a36c",
+   "question": "Which topping did Sam Panopoulos try on a pizza at his Ontario restaurant to create the variety he called Hawaiian?",
+   "answer": "Pineapple",
+   "wrong": [
+    "Mango",
+    "Mandarin orange",
+    "Peach"
+   ],
+   "category": "inventions",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Hawaiian_pizza",
+     "title": "Hawaiian pizza"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Sam_Panopoulos",
+     "title": "Sam Panopoulos"
     }
    ]
   },
@@ -412,6 +1175,122 @@
    ]
   },
   {
+   "id": "q-05af7559b6",
+   "question": "Which language was the alphabet known as Hangul designed to write?",
+   "answer": "Korean",
+   "wrong": [
+    "Japanese",
+    "Vietnamese",
+    "Mongolian"
+   ],
+   "category": "languages",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Hangul",
+     "title": "Hangul"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Korean_language",
+     "title": "Korean language"
+    }
+   ]
+  },
+  {
+   "id": "q-7394165f1b",
+   "question": "Which film ends with Rick saying, “Louis, I think this is the beginning of a beautiful friendship”?",
+   "answer": "Casablanca",
+   "wrong": [
+    "The Maltese Falcon",
+    "The Big Sleep",
+    "To Have and Have Not"
+   ],
+   "category": "movie-quotes",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Casablanca_%28film%29",
+     "title": "Casablanca (film)"
+    },
+    {
+     "url": "https://en.wikiquote.org/wiki/Casablanca_%28film%29",
+     "title": "Casablanca (film)"
+    }
+   ]
+  },
+  {
+   "id": "q-ce5ad4f7eb",
+   "question": "In Greek mythology, which creature did King Minos keep inside the Labyrinth?",
+   "answer": "The Minotaur",
+   "wrong": [
+    "The Chimera",
+    "The Hydra",
+    "Cerberus"
+   ],
+   "category": "mythology",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Minotaur",
+     "title": "Minotaur"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Labyrinth",
+     "title": "Labyrinth"
+    }
+   ]
+  },
+  {
+   "id": "q-c02fc3dd28",
+   "question": "What kind of tree is General Sherman, the California giant famous for the volume of its trunk?",
+   "answer": "Giant sequoia",
+   "wrong": [
+    "Coast redwood",
+    "Douglas fir",
+    "Sitka spruce"
+   ],
+   "category": "nature",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/General_Sherman_Tree",
+     "title": "General Sherman Tree"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Sequoiadendron_giganteum",
+     "title": "Sequoiadendron giganteum"
+    }
+   ]
+  },
+  {
    "id": "q-65523d3a41",
    "question": "Which sport made its Olympic debut at the 1996 Atlanta Games?",
    "answer": "beach volleyball",
@@ -441,6 +1320,93 @@
    ]
   },
   {
+   "id": "q-cf49861a27",
+   "question": "A block of dry ice turns straight into gas at ordinary air pressure. What substance is the block made of?",
+   "answer": "Carbon dioxide",
+   "wrong": [
+    "Nitrogen",
+    "Argon",
+    "Oxygen"
+   ],
+   "category": "science",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Dry_ice",
+     "title": "Dry ice"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q194306",
+     "title": "Wikidata: dry ice"
+    }
+   ]
+  },
+  {
+   "id": "q-7942621419",
+   "question": "Which painting by Vincent van Gogh does Don McLean evoke at the start of his song “Vincent”?",
+   "answer": "The Starry Night",
+   "wrong": [
+    "The Potato Eaters",
+    "Café Terrace at Night",
+    "The Yellow House"
+   ],
+   "category": "song-lyrics",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Vincent_%28Don_McLean_song%29",
+     "title": "Vincent (Don McLean song)"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q920366",
+     "title": "Wikidata: Vincent"
+    }
+   ]
+  },
+  {
+   "id": "q-f4380fa629",
+   "question": "What did astronaut David Scott drop alongside a hammer to show that both would reach the Moon’s surface together?",
+   "answer": "A feather",
+   "wrong": [
+    "A coin",
+    "A sheet of paper",
+    "A rubber ball"
+   ],
+   "category": "space",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Apollo_15",
+     "title": "Apollo 15"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/David_Scott",
+     "title": "David Scott"
+    }
+   ]
+  },
+  {
    "id": "q-8efecdf005",
    "question": "Which country hosted the 2018 FIFA World Cup?",
    "answer": "Russia",
@@ -466,6 +1432,122 @@
     {
      "url": "https://en.wikipedia.org/wiki/Russia",
      "title": "Russia"
+    }
+   ]
+  },
+  {
+   "id": "q-b3c5172266",
+   "question": "Who created the Canadian series Anne with an E?",
+   "answer": "Moira Walley-Beckett",
+   "wrong": [
+    "Dan Levy",
+    "Catherine Reitman",
+    "Brent Butt"
+   ],
+   "category": "television",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Moira_Walley-Beckett",
+     "title": "Moira Walley-Beckett"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Anne_with_an_E",
+     "title": "Anne with an E"
+    }
+   ]
+  },
+  {
+   "id": "q-3c76f07f0d",
+   "question": "Which singer recorded “Makeba”, the tribute to South African musician Miriam Makeba that became a TikTok hit in 2023?",
+   "answer": "Jain",
+   "wrong": [
+    "Zaz",
+    "Angèle",
+    "Christine and the Queens"
+   ],
+   "category": "tiktok",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Makeba_%28song%29",
+     "title": "Makeba (song)"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q22056760",
+     "title": "Wikidata: Makeba"
+    }
+   ]
+  },
+  {
+   "id": "q-c5c9426e20",
+   "question": "The whaling song “Wellerman” spread on TikTok in 2021. Which country does it come from?",
+   "answer": "New Zealand",
+   "wrong": [
+    "Australia",
+    "Canada",
+    "Ireland"
+   ],
+   "category": "tiktok",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Wellerman",
+     "title": "Wellerman"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q104837613",
+     "title": "Wikidata: Soon May the Wellerman Come"
+    }
+   ]
+  },
+  {
+   "id": "q-07f5039102",
+   "question": "In Splatoon, what can an Inkling turn into to swim through ink?",
+   "answer": "A squid",
+   "wrong": [
+    "An octopus",
+    "A jellyfish",
+    "A cuttlefish"
+   ],
+   "category": "video-games",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Splatoon_%28video_game%29",
+     "title": "Splatoon (video game)"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Splatoon",
+     "title": "Splatoon"
     }
    ]
   },
@@ -553,6 +1635,93 @@
     {
      "url": "https://en.wikipedia.org/wiki/Philippines",
      "title": "Philippines"
+    }
+   ]
+  },
+  {
+   "id": "q-f76258ef17",
+   "question": "By comparing the inscriptions on the Rosetta Stone, scholars learned to read which ancient picture-based script?",
+   "answer": "Egyptian hieroglyphs",
+   "wrong": [
+    "Maya glyphs",
+    "Cretan hieroglyphs",
+    "Anatolian hieroglyphs"
+   ],
+   "category": "world-history",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Egyptian_hieroglyphs",
+     "title": "Egyptian hieroglyphs"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Thomas_Young_%28scientist%29",
+     "title": "Thomas Young (scientist)"
+    }
+   ]
+  },
+  {
+   "id": "q-19224a3143",
+   "question": "Which airline did Canadian musician Dave Carroll name in his YouTube song about his damaged instrument?",
+   "answer": "United Airlines",
+   "wrong": [
+    "Air Canada",
+    "American Airlines",
+    "Delta Air Lines"
+   ],
+   "category": "youtube",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/United_Breaks_Guitars",
+     "title": "United Breaks Guitars"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Sons_of_Maxwell",
+     "title": "Sons of Maxwell"
+    }
+   ]
+  },
+  {
+   "id": "q-72b71beffe",
+   "question": "Which Canadian astronaut filmed a YouTube cover of David Bowie’s “Space Oddity” aboard the International Space Station?",
+   "answer": "Chris Hadfield",
+   "wrong": [
+    "David Saint-Jacques",
+    "Robert Thirsk",
+    "Steve MacLean"
+   ],
+   "category": "youtube",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Space_Oddity",
+     "title": "Space Oddity"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Chris_Hadfield",
+     "title": "Chris Hadfield"
     }
    ]
   }

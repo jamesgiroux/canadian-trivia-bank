@@ -2,7 +2,7 @@
 
 Open multiple-choice trivia questions for Canadian families. Each question has four options, one correct answer, a category and a difficulty. The questions suit players aged 13 and older.
 
-A local AI model checks every question against free, public sources. It passes a question only when two sources agree with the answer. Almost every other question is dropped. A question goes to a short review list only when good sources disagree. A person can pass one of those with at least one source link. Each question lists its sources and says who passed it.
+An AI model checks every question against free, public sources. A different model writes most of the new questions. It passes a question only when two sources agree with the answer. Almost every other question is dropped. A question goes to a short review list only when good sources disagree. A person can pass one of those with at least one source link. Each question lists its sources and says who passed it.
 
 The bank feeds the pub quiz in Girapp, a family iPhone app. Anyone can use it under the licence below.
 
@@ -95,7 +95,7 @@ A change that breaks this shape raises `schema_version`.
 
 The bank is shared under [CC BY-SA 4.0](LICENSE). If you share it or a changed copy, credit this project and Open Trivia DB, and use the same licence.
 
-Some questions are adapted from [Open Trivia DB](https://opentdb.com), which is also CC BY-SA 4.0. Each of those questions names Open Trivia DB in `origin.credit`. The other questions were written for this bank by a local AI model, from facts in Wikipedia articles (also CC BY-SA 4.0). No question is copied from a quiz website or book.
+Some questions are adapted from [Open Trivia DB](https://opentdb.com), which is also CC BY-SA 4.0. Each of those questions names Open Trivia DB in `origin.credit`. The other questions were written for this bank by AI models: a local one, and an OpenAI one through Codex. Their facts are checked against the sources that each question lists. No question is copied from a quiz website or book.
 
 ## Categories
 
@@ -103,14 +103,16 @@ Some questions are adapted from [Open Trivia DB](https://opentdb.com), which is 
 
 ## How the bank is built
 
-The tool in [`triviabank/`](triviabank) builds the bank. It uses Python 3.11 or newer on macOS or Linux, and no other packages. All AI work runs on your own computer with [Ollama](https://ollama.com) and the `gpt-oss:20b` model, so a run costs nothing. It needs no account or key.
+The tool in [`triviabank/`](triviabank) builds the bank. It uses Python 3.11 or newer on macOS or Linux, and no other packages. It runs its AI work on your own computer with [Ollama](https://ollama.com) and the `gpt-oss:20b` model, so a run costs nothing. It needs no account or key.
+
+On 28 November 2026, the checks started to use a second model too. `gpt-oss:20b` checked the first part of the bank. OpenAI's `gpt-6-luna` checks the rest through Codex, with web search and its other tools blocked. Another Codex model, `gpt-6.2-astra`, writes those questions. Both checkers follow the same rules. The script that calls Codex is not in this repo, and you do not need it to rebuild the bank with the tool here. In the batch files, `checker` names the model when it was `gpt-6-luna`.
 
 1. **Draft.** The tool gets a question from Open Trivia DB, or writes a new one. You can also import questions that another writer, such as a person or a bigger AI model, wrote from the [candidate brief](docs/candidate-brief.md). The writer never checks its own questions.
    - The model keeps an Open Trivia DB question, rewrites it, or drops it. It changes US spelling and units to Canadian spelling and metric units. It drops niche facts, facts that go out of date, and most facts that only people in the United States know.
    - For a new question, the model picks a well-known topic. The tool gets the Wikipedia article, and the model writes a question from its text, in its own words.
 2. **Check.** The checks run in this order:
    - **Wording.** The model sees only the question and its options, like a player. A question that is not clear is dropped.
-   - **Sources.** The model suggests articles to read, and the tool also searches Wikipedia. It reads up to five articles and up to two Wikidata records. The model reads each source on its own, and does not know which option is marked correct. It picks the option that the source states and copies the exact sentence. The tool confirms that the sentence is in the source. It also confirms that the sentence, or the title of the page, names the option. A second model call checks that the sentence proves the answer. If only one source agrees, the tool searches once more.
+   - **Sources.** The model suggests articles to read, and the tool also searches Wikipedia. It reads up to five articles and up to two Wikidata records. The model reads each source on its own, and does not know which option is marked correct. It picks the option that the source states and copies the exact sentence. The tool confirms that the sentence is in the source. It also confirms that its paragraph, or the title of the page, names the option. A second model call checks that the paragraph proves the main fact: the link between the answer and the main thing that the question asks about. A source can leave out other details, but it must not contradict them. If only one source agrees, the tool searches once more.
    - **Last check.** If at least two sources agree, the model checks several things. Each wrong option is wrong. Every detail in the question is true. The fact is still current, and nobody could fairly argue for another answer. The wrong options are believable and of the same kind. The question is about its category, is fun, suits a family with teens, and is not about a private person. The model also sets `canadian` and the difficulty. At most 1 in 10 passed questions can ask for a date.
 3. **Decide.** A question passes only when every check passes and no source disagrees. If everything else passes but a source disagrees, the question goes on the review list, [`review.md`](review.md). Any other question is dropped.
 
