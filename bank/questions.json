@@ -3,7 +3,7 @@
  "generated": "2026-11-29",
  "license": "CC BY-SA 4.0",
  "credit": "Includes questions adapted from Open Trivia DB (https://opentdb.com), CC BY-SA 4.0",
- "count": 281,
+ "count": 300,
  "categories": [
   {
    "id": "canadian-pop-culture",
@@ -1207,6 +1207,35 @@
    ]
   },
   {
+   "id": "q-cc205d1348",
+   "question": "Which predators was the long fence across southeastern Australia built to keep out of sheep country?",
+   "answer": "Dingoes",
+   "wrong": [
+    "Red foxes",
+    "Wedge-tailed eagles",
+    "Feral cats"
+   ],
+   "category": "australia",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Dingo_Fence",
+     "title": "Dingo Fence"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Dingo",
+     "title": "Dingo"
+    }
+   ]
+  },
+  {
    "id": "q-e4ca06fa86",
    "question": "What kind of object is the tiny trophy associated with the Ashes cricket series between Australia and England?",
    "answer": "An urn",
@@ -2048,6 +2077,35 @@
    ]
   },
   {
+   "id": "q-085aae7680",
+   "question": "Which Montreal landmark grew out of architect Moshe Safdie’s university thesis?",
+   "answer": "Habitat 67",
+   "wrong": [
+    "Place Ville Marie",
+    "Westmount Square",
+    "Olympic Stadium"
+   ],
+   "category": "canadian-history",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Habitat_67",
+     "title": "Habitat 67"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Moshe_Safdie",
+     "title": "Moshe Safdie"
+    }
+   ]
+  },
+  {
    "id": "q-4a08955ae0",
    "question": "Which hormone did Frederick Banting and Charles Best help discover while studying the pancreas in Toronto?",
    "answer": "Insulin",
@@ -2102,6 +2160,64 @@
     {
      "url": "https://en.wikipedia.org/wiki/Proclamation_of_the_Constitution_Act%2C_1867",
      "title": "Proclamation of the Constitution Act, 1867"
+    }
+   ]
+  },
+  {
+   "id": "q-7ccf6751d3",
+   "question": "Which Toronto mansion did Sir Henry Pellatt have built as his home?",
+   "answer": "Casa Loma",
+   "wrong": [
+    "Spadina House",
+    "Campbell House",
+    "George Brown House"
+   ],
+   "category": "canadian-history",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Casa_Loma",
+     "title": "Casa Loma"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Henry_Pellatt",
+     "title": "Henry Pellatt"
+    }
+   ]
+  },
+  {
+   "id": "q-94e258d7e6",
+   "question": "At which site in Newfoundland did archaeologists uncover the remains of a Norse settlement?",
+   "answer": "L’Anse aux Meadows",
+   "wrong": [
+    "Port au Choix",
+    "Ferryland",
+    "Boyd’s Cove"
+   ],
+   "category": "canadian-history",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/L%27Anse_aux_Meadows",
+     "title": "L'Anse aux Meadows"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Norse_settlement_of_North_America",
+     "title": "Norse settlement of North America"
     }
    ]
   },
@@ -2686,6 +2802,35 @@
    ]
   },
   {
+   "id": "q-7b3791e6aa",
+   "question": "Which Canadian actor plays Sarah, Alison, Cosima and several other clones in Orphan Black?",
+   "answer": "Tatiana Maslany",
+   "wrong": [
+    "Emily Hampshire",
+    "Caroline Dhavernas",
+    "Erica Durance"
+   ],
+   "category": "canadian-pop-culture",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Tatiana_Maslany",
+     "title": "Tatiana Maslany"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Variable_and_Full_of_Perturbation",
+     "title": "Variable and Full of Perturbation"
+    }
+   ]
+  },
+  {
    "id": "q-8a55edd577",
    "question": "On the Canadian television show The Friendly Giant, what kind of animal was Jerome, the puppet who visited the castle window?",
    "answer": "A giraffe",
@@ -2744,6 +2889,35 @@
    ]
   },
   {
+   "id": "q-960811762f",
+   "question": "Which Canadian pianist did Colm Feore portray in a movie made up of 32 short films?",
+   "answer": "Glenn Gould",
+   "wrong": [
+    "André Mathieu",
+    "Anton Kuerti",
+    "Louis Lortie"
+   ],
+   "category": "canadian-pop-culture",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Thirty_Two_Short_Films_About_Glenn_Gould",
+     "title": "Thirty Two Short Films About Glenn Gould"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Colm_Feore",
+     "title": "Colm Feore"
+    }
+   ]
+  },
+  {
    "id": "q-e8e3101246",
    "question": "In Roch Carrier’s The Hockey Sweater, which team’s sweater arrives by mistake?",
    "answer": "Toronto Maple Leafs",
@@ -2769,6 +2943,35 @@
     {
      "url": "https://en.wikipedia.org/wiki/Roch_Carrier",
      "title": "Roch Carrier"
+    }
+   ]
+  },
+  {
+   "id": "q-fea3de613f",
+   "question": "Which detective does Yannick Bisson play as he solves crimes in Toronto around the turn of the twentieth century?",
+   "answer": "William Murdoch",
+   "wrong": [
+    "Frankie Drake",
+    "Benoit Blanc",
+    "Ellery Queen"
+   ],
+   "category": "canadian-pop-culture",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Murdoch_Mysteries",
+     "title": "Murdoch Mysteries"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Yannick_Bisson",
+     "title": "Yannick Bisson"
     }
    ]
   },
@@ -3498,6 +3701,35 @@
    ]
   },
   {
+   "id": "q-f8a1b3eeb3",
+   "question": "Which winter head covering takes its English name from the site of a Crimean War battle?",
+   "answer": "Balaclava",
+   "wrong": [
+    "Tuque",
+    "Ushanka",
+    "Kepi"
+   ],
+   "category": "english",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Balaclava_%28clothing%29",
+     "title": "Balaclava (clothing)"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q211003",
+     "title": "Wikidata: balaclava"
+    }
+   ]
+  },
+  {
    "id": "q-fd19978be6",
    "question": "Which English word for a mechanical worker came from Karel Čapek’s play R.U.R.?",
    "answer": "Robot",
@@ -3875,6 +4107,35 @@
    ]
   },
   {
+   "id": "q-672478db49",
+   "question": "Which US president described his approach to foreign policy with the words “Speak softly and carry a big stick”?",
+   "answer": "Theodore Roosevelt",
+   "wrong": [
+    "William Howard Taft",
+    "Calvin Coolidge",
+    "Benjamin Harrison"
+   ],
+   "category": "famous-quotes",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Big_stick_ideology",
+     "title": "Big stick ideology"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q859365",
+     "title": "Wikidata: Big Stick ideology"
+    }
+   ]
+  },
+  {
    "id": "q-7c261cb8cb",
    "question": "In which Shakespeare comedy does Jaques say, “All the world’s a stage”?",
    "answer": "As You Like It",
@@ -4016,6 +4277,35 @@
     {
      "url": "https://en.wikiquote.org/wiki/Franklin_D._Roosevelt",
      "title": "Franklin D. Roosevelt"
+    }
+   ]
+  },
+  {
+   "id": "q-e9454f7172",
+   "question": "Which Welsh poet addressed his father with the line “Do not go gentle into that good night”?",
+   "answer": "Dylan Thomas",
+   "wrong": [
+    "R. S. Thomas",
+    "Vernon Watkins",
+    "Alun Lewis"
+   ],
+   "category": "famous-quotes",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Do_not_go_gentle_into_that_good_night",
+     "title": "Do not go gentle into that good night"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Dylan_Thomas",
+     "title": "Dylan Thomas"
     }
    ]
   },
@@ -4484,6 +4774,35 @@
    ]
   },
   {
+   "id": "q-82855df8f6",
+   "question": "Which wireless technology takes its name from the nickname of Harald Gormsson, a tenth-century Danish king?",
+   "answer": "Bluetooth",
+   "wrong": [
+    "Wi-Fi",
+    "Zigbee",
+    "Z-Wave"
+   ],
+   "category": "general",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Harald_Bluetooth",
+     "title": "Harald Bluetooth"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q39531",
+     "title": "Wikidata: Bluetooth"
+    }
+   ]
+  },
+  {
    "id": "q-98cd7bc25c",
    "question": "What do pencil makers mix with clay to make the dark core of an ordinary writing pencil?",
    "answer": "Graphite",
@@ -4567,6 +4886,35 @@
     {
      "url": "https://en.wikipedia.org/wiki/Badminton",
      "title": "Badminton"
+    }
+   ]
+  },
+  {
+   "id": "q-d317adb3cb",
+   "question": "Which instrument plays the sliding notes that open George Gershwin’s Rhapsody in Blue?",
+   "answer": "Clarinet",
+   "wrong": [
+    "Trombone",
+    "Trumpet",
+    "Saxophone"
+   ],
+   "category": "general",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Rhapsody_in_Blue",
+     "title": "Rhapsody in Blue"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Clarinet",
+     "title": "Clarinet"
     }
    ]
   },
@@ -5470,6 +5818,35 @@
    ]
   },
   {
+   "id": "q-6a7fb83d2f",
+   "question": "Which GFriend song was the group performing in the viral video where members repeatedly slipped onstage but kept dancing?",
+   "answer": "Me Gustas Tu",
+   "wrong": [
+    "Glass Bead",
+    "Rough",
+    "Navillera"
+   ],
+   "category": "k-pop",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Me_Gustas_Tu_%28GFriend_song%29",
+     "title": "Me Gustas Tu (GFriend song)"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/GFriend",
+     "title": "GFriend"
+    }
+   ]
+  },
+  {
    "id": "q-6aa5636cdf",
    "question": "What did the members of Crayon Pop wear on their heads for the jumping dance in “Bar Bar Bar”?",
    "answer": "Helmets",
@@ -5872,6 +6249,35 @@
     {
      "url": "https://en.wikipedia.org/wiki/Ball_%28association_football%29",
      "title": "Ball (association football)"
+    }
+   ]
+  },
+  {
+   "id": "q-23342b717d",
+   "question": "In which animated film does the hero defend his tiny neighbours by saying, “A person’s a person, no matter how small”?",
+   "answer": "Horton Hears a Who!",
+   "wrong": [
+    "The Ant Bully",
+    "The Secret World of Arrietty",
+    "A Bug’s Life"
+   ],
+   "category": "movie-quotes",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Horton_Hears_a_Who%21_%28film%29",
+     "title": "Horton Hears a Who! (film)"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Horton_Hears_a_Who%21",
+     "title": "Horton Hears a Who!"
     }
    ]
   },
@@ -6684,6 +7090,35 @@
     {
      "url": "https://en.wikipedia.org/wiki/Coco_%282017_film%29",
      "title": "Coco (2017 film)"
+    }
+   ]
+  },
+  {
+   "id": "q-e1575773a1",
+   "question": "Who is Bowser trying to win over with his piano ballad in The Super Mario Bros. Movie?",
+   "answer": "Princess Peach",
+   "wrong": [
+    "Princess Daisy",
+    "Rosalina",
+    "Pauline"
+   ],
+   "category": "song-lyrics",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Peaches_%28Jack_Black_song%29",
+     "title": "Peaches (Jack Black song)"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q117550268",
+     "title": "Wikidata: Peaches"
     }
    ]
   },
@@ -7790,6 +8225,35 @@
    ]
   },
   {
+   "id": "q-05d549115f",
+   "question": "What kind of wood kept Thor Heyerdahl’s Kon-Tiki raft afloat on its voyage across the Pacific?",
+   "answer": "Balsa",
+   "wrong": [
+    "Teak",
+    "Cedar",
+    "Mahogany"
+   ],
+   "category": "world-history",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Kon-Tiki_expedition",
+     "title": "Kon-Tiki expedition"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Thor_Heyerdahl",
+     "title": "Thor Heyerdahl"
+    }
+   ]
+  },
+  {
    "id": "q-62a7ddd113",
    "question": "Which archaeologist led the team that discovered Tutankhamun’s tomb in 1922?",
    "answer": "Howard Carter",
@@ -7873,6 +8337,35 @@
     {
      "url": "https://en.wikipedia.org/wiki/Yukio_Ozaki",
      "title": "Yukio Ozaki"
+    }
+   ]
+  },
+  {
+   "id": "q-b9df08c40b",
+   "question": "Which present-day English city did the Romans know as Aquae Sulis?",
+   "answer": "Bath",
+   "wrong": [
+    "Chester",
+    "York",
+    "Lincoln"
+   ],
+   "category": "world-history",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Aquae_Sulis",
+     "title": "Aquae Sulis"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Bath%2C_Somerset",
+     "title": "Bath, Somerset"
     }
    ]
   },
@@ -8254,6 +8747,35 @@
    ]
   },
   {
+   "id": "q-8c809276c2",
+   "question": "Which song did Susan Boyle sing in the Britain’s Got Talent audition that became a YouTube hit?",
+   "answer": "I Dreamed a Dream",
+   "wrong": [
+    "Memory",
+    "On My Own",
+    "Don’t Cry for Me Argentina"
+   ],
+   "category": "youtube",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Susan_Boyle",
+     "title": "Susan Boyle"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/I_Dreamed_a_Dream",
+     "title": "I Dreamed a Dream"
+    }
+   ]
+  },
+  {
    "id": "q-8cdd32c3c2",
    "question": "Which instrument does Lindsey Stirling play as she dances among ice formations in her YouTube music video for “Crystallize”?",
    "answer": "Violin",
@@ -8337,6 +8859,35 @@
     {
      "url": "https://en.wikipedia.org/wiki/John_Green",
      "title": "John Green"
+    }
+   ]
+  },
+  {
+   "id": "q-eeab19ba5b",
+   "question": "Who played J, the office worker who narrates the YouTube comedy series The Misadventures of Awkward Black Girl?",
+   "answer": "Issa Rae",
+   "wrong": [
+    "Quinta Brunson",
+    "Nicole Byer",
+    "Yvonne Orji"
+   ],
+   "category": "youtube",
+   "decade": null,
+   "difficulty": "hard",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Awkward_Black_Girl",
+     "title": "Awkward Black Girl"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Issa_Rae",
+     "title": "Issa Rae"
     }
    ]
   }
