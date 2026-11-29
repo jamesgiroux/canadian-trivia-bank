@@ -183,7 +183,7 @@ def missing_line(question, sources):
     A title of 4 or more words counts too, because code cannot tell it from a line.
     """
     texts = [f" {bank.normalize(text)} " for s in sources for text in (s["title"], s["quote"])]
-    for double, single in re.findall(r"“([^”]*)|‘(.+?)’(?!\w)", question):
+    for double, single in re.findall(r"“([^”]*)|‘([^‘]+)’(?!\w)", question):
         line = bank.normalize(double or single)
         if len(line.split()) >= 4 and not any(f" {line} " in text for text in texts):
             return line

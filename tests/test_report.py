@@ -69,6 +69,8 @@ class ReportTest(unittest.TestCase):
         strong = question("Which river city hosts Parliament Hill?", *["Parliament Hill is in the river city Ottawa."] * 2)
         weak = question("Which canal city hosts Winterlude every year?",
                         "The canal city Ottawa hosts Winterlude every year.", "Ottawa has *many* parks.")
+        # A third page that agrees but is not shown as a source must not hide a weak one.
+        weak["evidence"].append({**weak["evidence"][0], "url": "https://example.org/third"})
         dropped = {**question("Which dropped city has weak sources?", "Ottawa.", "Ottawa."), "status": "dropped"}
         empty = {**strong, **rec("Which city has no saved text?", status="passed", sources=TWO),
                  "category": "art", "evidence": []}

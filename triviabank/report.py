@@ -25,9 +25,10 @@ def link(source):
 
 
 def weak_sources(rec):
-    """What each agreeing source says, if fewer than two share enough words with the question. Otherwise None."""
+    """What each counted source says, if fewer than two share enough words with the question. Otherwise None."""
     question = wiki.terms(rec["question"]) - {bank.normalize(w) for w in check.key_words(rec["answer"])}
-    agree = [e for e in rec.get("evidence", []) if e["says"] == rec["answer"]]
+    counted = {s["url"] for s in rec["sources"]}
+    agree = [e for e in rec.get("evidence", []) if e["says"] == rec["answer"] and e["url"] in counted]
     strong = {bank.source_group(e["url"]) for e in agree if len(question & wiki.terms(
         e["title"].removeprefix("Wikidata: "), e["quote"])) >= 0.34 * max(1, len(question))}
     return agree if len(strong) < 2 else None

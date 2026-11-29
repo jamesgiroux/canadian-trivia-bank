@@ -577,6 +577,8 @@ class CheckTest(unittest.TestCase):
         self.assertIsNotNone(check.missing_line(question.replace("“", "‘").replace("”", "’"), [lacks]))
         two = question[:-1] + " and “here is another one”?"
         self.assertEqual(check.missing_line(two, [lacks, has]), "here is another one")
+        self.assertEqual(check.missing_line("Who directed ‘All the Presidents’ Men’?", [lacks]), "all the presidents men")
+        self.assertIsNone(check.missing_line("Who sang ‘Hey Jude’ and ‘Let It Be’?", [lacks]))
         self.assertIsNone(check.missing_line("Who sang “Life Goes On” in Canada’s Juno show?", [lacks]))
 
     def test_check_drops_a_question_when_no_counted_source_has_its_line(self):
