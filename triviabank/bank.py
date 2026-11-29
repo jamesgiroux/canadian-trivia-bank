@@ -376,6 +376,9 @@ def build(batch_dir=BATCH_DIR, bank_file=BANK_FILE, review_file=REVIEW_FILE,
         tries = run.try_counts(path, rows, cats, others)
         tries.pop(run.VACANCIES, None)
         atomic_write(directory / (path.stem + ".md"), report.markdown(path, rows, exported[path], cats, tries))
+        ids = {q["id"] for q in exported[path]}
+        atomic_write(directory / "weak" / (path.stem + ".md"),
+                     report.weak_markdown(path, [r for r in rows if r["status"] == "passed" and r["id"] in ids]))
     return counts
 
 

@@ -40,6 +40,13 @@ class ImportTest(unittest.TestCase):
                          ("draft", {"kind": "original", "credit": None},
                           "candidate: Ottawa is the capital.", ["Ottawa", "Canada"]))
 
+    def test_check_works_after_an_import_of_only_duplicates(self):
+        self.load([self.row])
+        with mock.patch("sys.stdout", new_callable=io.StringIO) as output:
+            cli.main(["import", "other", str(self.file)])
+            cli.main(["check", "other"])
+        self.assertIn("Checking 0 drafts", output.getvalue())
+
     def test_import_requires_a_configured_topic_for_a_listed_page(self):
         row = {**self.row, "category": "indigenous-peoples"}
         output = self.load([row, {**row, "topic": "Unknown"}, {**row, "topic": "Bill Reid"}])
