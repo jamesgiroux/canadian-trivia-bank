@@ -6949,35 +6949,6 @@
    ]
   },
   {
-   "id": "q-7942621419",
-   "question": "Which painting by Vincent van Gogh does Don McLean evoke at the start of his song “Vincent”?",
-   "answer": "The Starry Night",
-   "wrong": [
-    "The Potato Eaters",
-    "Café Terrace at Night",
-    "The Yellow House"
-   ],
-   "category": "song-lyrics",
-   "decade": null,
-   "difficulty": "medium",
-   "canadian": true,
-   "origin": {
-    "kind": "original",
-    "credit": null
-   },
-   "checked_by": "model",
-   "sources": [
-    {
-     "url": "https://en.wikipedia.org/wiki/Vincent_%28Don_McLean_song%29",
-     "title": "Vincent (Don McLean song)"
-    },
-    {
-     "url": "https://www.wikidata.org/wiki/Q920366",
-     "title": "Wikidata: Vincent"
-    }
-   ]
-  },
-  {
    "id": "q-889dd1c065",
    "question": "Which English castle does Ed Sheeran remember in his song “Castle on the Hill”?",
    "answer": "Framlingham Castle",
@@ -7032,6 +7003,35 @@
     {
      "url": "https://en.wikipedia.org/wiki/Puff_the_Magic_Dragon_%28TV_special%29",
      "title": "Puff the Magic Dragon (TV special)"
+    }
+   ]
+  },
+  {
+   "id": "q-b71b9fccb8",
+   "question": "In The Greatest Showman, which song do Phillip and Anne sing about whether they can be together despite what others expect?",
+   "answer": "Rewrite the Stars",
+   "wrong": [
+    "A Million Dreams",
+    "Never Enough",
+    "Tightrope"
+   ],
+   "category": "song-lyrics",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Rewrite_the_Stars",
+     "title": "Rewrite the Stars"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/The_Greatest_Showman",
+     "title": "The Greatest Showman"
     }
    ]
   },
