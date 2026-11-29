@@ -61,7 +61,7 @@ def import_candidates(path, file):
             rows.append(rec)
             seen.add(rec["id"])
             added += 1
-        if added:
+        if added or not path.exists():
             bank.write_batch(path, rows)
     log(f"Added {added} drafts")
 

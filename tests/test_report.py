@@ -60,6 +60,31 @@ class ReportTest(unittest.TestCase):
         self.build()
         self.assertEqual(report, self.report.read_text())
 
+    def test_build_lists_weak_sources_to_read_and_changes_no_status(self):
+        def question(text, *quotes):
+            evidence = [{"url": s["url"], "title": f"Page {i}", "says": "Ottawa", "quote": q}
+                        for i, (s, q) in enumerate(zip(TWO, quotes))]
+            return {**rec(text, status="passed", sources=TWO), "category": "art", "evidence": evidence}
+
+        strong = question("Which river city hosts Parliament Hill?", *["Parliament Hill is in the river city Ottawa."] * 2)
+        weak = question("Which canal city hosts Winterlude every year?",
+                        "The canal city Ottawa hosts Winterlude every year.", "Ottawa has *many* parks.")
+        # A third page that agrees but is not shown as a source must not hide a weak one.
+        weak["evidence"].append({**weak["evidence"][0], "url": "https://example.org/third"})
+        dropped = {**question("Which dropped city has weak sources?", "Ottawa.", "Ottawa."), "status": "dropped"}
+        empty = {**strong, **rec("Which city has no saved text?", status="passed", sources=TWO),
+                 "category": "art", "evidence": []}
+        bank.write_batch(self.batches / "tiny.jsonl", [strong, weak, dropped, empty])
+        self.build()
+        text = (self.root / "reports" / "weak" / "tiny.md").read_text()
+        self.assertIn("Questions to read: 2", text)
+        for flagged in (weak, empty):
+            self.assertIn(flagged["id"], text)
+        self.assertIn(r"Ottawa has \*many\* parks.", text)
+        for other in (strong, dropped):
+            self.assertNotIn(other["id"], text)
+        self.assertIn("Passed: 3", self.report.read_text())
+
     def test_review_quotes_and_link_destinations_cannot_change_markup(self):
         text = "*hi* _x_ [x] | <img>"
         r = {**rec(text + "?", status="review"), "category": "art", "note": text,

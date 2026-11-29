@@ -555,13 +555,48 @@ class GatherTest(unittest.TestCase):
 
 
 class CheckTest(unittest.TestCase):
+    """Runs check() with a fake model and fake Wikipedia. Each page says one city."""
+
     def test_last_check_is_asked_about_the_decade(self):
         rec = bank.new_record("Which 1997 film features Jack and Rose?", "Titanic", ["Jaws", "Heat", "Speed"],
                               "decades", "easy", False, "original", decade="80s")
         self.assertIn('"80s"', check.review_prompt(rec, []))
         self.assertIn("decade", check.REVIEW_SYSTEM)
 
-    """Runs check() with a fake model and fake Wikipedia. Each page says one city."""
+    def test_a_quoted_line_must_be_in_a_counted_source(self):
+        line = "I think, therefore I am"
+        question = f"Which philosopher wrote the line “{line}”?"
+        has = {"title": "A", "quote": "He wrote “I think — therefore I am.”"}
+        lacks = {"title": "B", "quote": "Cogito, ergo sum is a statement by Descartes."}
+        self.assertIsNone(check.missing_line(question, [lacks, has]))
+        self.assertIsNone(check.missing_line(question, [lacks, {"title": line, "quote": "A song."}]))
+        near = {"title": "C", "quote": "I think that, therefore, I am."}
+        split = {"title": "I think", "quote": "therefore I am."}
+        for sources in ([lacks, lacks], [lacks, near], [split, split]):
+            self.assertEqual(check.missing_line(question, sources), "i think therefore i am")
+        self.assertIsNotNone(check.missing_line(question.replace("“", "‘").replace("”", "’"), [lacks]))
+        two = question[:-1] + " and “here is another one”?"
+        self.assertEqual(check.missing_line(two, [lacks, has]), "here is another one")
+        self.assertEqual(check.missing_line("Who directed ‘All the Presidents’ Men’?", [lacks]), "all the presidents men")
+        self.assertIsNone(check.missing_line("Who sang ‘Hey Jude’ and ‘Let It Be’?", [lacks]))
+        self.assertIsNone(check.missing_line("Who sang “Life Goes On” in Canada’s Juno show?", [lacks]))
+
+    def test_check_drops_a_question_when_no_counted_source_has_its_line(self):
+        page = "Ottawa is the capital of Canada."
+        quoted = {**REC, "question": "Which city is called “the coldest capital of all”?"}
+        for text, status in ((page, "dropped"), ("Ottawa is the coldest capital of all.", "passed")):
+            def chat(system, user, schema, **kw):
+                if system == check.WORDING_SYSTEM:
+                    return {"clear": True}
+                if system == check.READ_SYSTEM:
+                    return {"option": "Ottawa", "other_answer": "", "quote": user.rsplit("\n", 1)[1]}
+                return {"proves": True, "missing": "nothing"} if system == check.PROVE_SYSTEM else GOOD_REVIEW
+
+            line = "Ottawa is the coldest capital of all." if status == "passed" else page
+            with mock.patch.object(check, "gather", return_value=[source("A", page), source("B", line)]):
+                out = check.check(quoted, chat)
+            self.assertEqual(out["status"], status)
+            self.assertEqual("quoted line" in out["note"], status == "dropped")
 
     def test_quality_verdicts_require_strict_booleans(self):
         for field in ("options_good", "arguable", "fun"):

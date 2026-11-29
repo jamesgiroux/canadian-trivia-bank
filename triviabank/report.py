@@ -6,7 +6,7 @@ import re
 from collections import Counter
 from urllib.parse import quote
 
-from . import bank, run
+from . import bank, check, run, wiki
 
 
 def escape(value):
@@ -22,6 +22,29 @@ def link(source):
         return title
     url = quote(source["url"], safe=":/?&=#%+@,;~!$*-._")
     return f"[{title}]({html.escape(url, quote=False)})"
+
+
+def weak_sources(rec):
+    """What each counted source says, if fewer than two share enough words with the question. Otherwise None."""
+    question = wiki.terms(rec["question"]) - {bank.normalize(w) for w in check.key_words(rec["answer"])}
+    counted = {s["url"] for s in rec["sources"]}
+    agree = [e for e in rec.get("evidence", []) if e["says"] == rec["answer"] and e["url"] in counted]
+    strong = {bank.source_group(e["url"]) for e in agree if len(question & wiki.terms(
+        e["title"].removeprefix("Wikidata: "), e["quote"])) >= 0.34 * max(1, len(question))}
+    return agree if len(strong) < 2 else None
+
+
+def weak_markdown(path, passed):
+    """Questions for a person to read. This list does not pass or drop any."""
+    weak = [(r, weak_sources(r)) for r in passed]
+    weak = [(r, agree) for r, agree in weak if agree is not None]
+    lines = [f"# Batch {escape(path.stem)}: sources to read", "", f"Questions to read: {len(weak)}", "",
+             "Each of these questions passed, but fewer than two of its sources share many words with it.",
+             "A person must read them and decide if both sources support the answer. This list does not pass or drop any."]
+    for rec, agree in weak:
+        lines += ["", f"## {escape(rec['question'])}", "", f"Answer: {escape(rec['answer'])} · ID: {escape(rec['id'])}", ""]
+        lines += [f"- {link(e)}: {escape(e['quote'])}" for e in agree] or ["No saved text from its sources."]
+    return "\n".join(lines) + "\n"
 
 
 def duration(seconds):

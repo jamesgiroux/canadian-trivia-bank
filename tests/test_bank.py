@@ -138,6 +138,16 @@ class ValidateTest(unittest.TestCase):
             r = {**rec(sources=links), "checked_by": who}
             self.assertEqual(bank.validate(r, published=True) == [], ok, (who, len(links)))
 
+    def test_blind_model_pass_allows_zero_or_one_source(self):
+        for links in ([], TWO[:1]):
+            row = {**rec(status="passed", sources=links), "method": "blind"}
+            self.assertEqual(bank.validate(row, published=True), [])
+            public = {key: row[key] for key in bank.PUBLIC_FIELDS}
+            self.assertEqual(bank.validate(public, published=True), [])
+        required = {**row, "category": "tiktok", "sources": []}
+        self.assertTrue(bank.validate(required, published=True))
+        self.assertEqual(bank.validate({**required, "sources": TWO[:1]}, published=True), [])
+
 
 class BuildTest(unittest.TestCase):
     def setUp(self):
@@ -176,6 +186,15 @@ class BuildTest(unittest.TestCase):
         bank.decide(good["id"], "drop", (), self.batches)
         self.assertEqual([r["status"] for r in bank.read_batch(self.batches / "001.jsonl")],
                          ["passed", "dropped"])
+
+    def test_published_wording_retains_the_original_id(self):
+        good = rec(status="passed", sources=TWO)
+        wording = {good["id"]: "Which city is Canada’s capital?"}
+        with mock.patch.object(bank, "revised_questions", return_value=wording):
+            _, out = self.build(good)
+            q = out["questions"][0]
+            self.assertEqual((q["id"], q["question"]), (good["id"], wording[good["id"]]))
+            self.assertEqual(bank.validate(q, published=True), [])
 
     def test_build_replaces_each_output_atomically(self):
         self.build(rec(status="passed", sources=TWO))

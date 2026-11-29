@@ -19,6 +19,7 @@ BANK_FILE = ROOT / "bank" / "questions.json"
 REVIEW_FILE = ROOT / "review.md"
 
 CATEGORY_FILE = ROOT / "categories.json"
+WORDING_FILE = ROOT / "data" / "wording.json"
 DIFFICULTIES = ("easy", "medium", "hard")
 STATUSES = ("draft", "passed", "review", "dropped")
 ORIGINS = ("opentdb", "original")
@@ -92,6 +93,11 @@ def normalize(text):
 
 def make_id(question):
     return "q-" + hashlib.sha1(normalize(question).encode()).hexdigest()[:10]
+
+
+def revised_questions():
+    """Read wording changes made after an ID was published."""
+    return json.loads(WORDING_FILE.read_text(encoding="utf-8"))
 
 
 def clean(text):
@@ -186,7 +192,10 @@ def validate(rec, published=False):
             problems.append("the four options are not all different")
         if {NOT_STATED, ANOTHER_ANSWER, RULED_OUT}.intersection(options):
             problems.append("an option is a reserved reader choice")
-    if not isinstance(rec.get("question"), str) or rec.get("id") != make_id(rec["question"]):
+    question = rec.get("question")
+    if not isinstance(question, str) or (rec.get("id") != make_id(question)
+            and not (published and isinstance(rec.get("id"), str)
+                     and revised_questions().get(rec["id"]) == question)):
         problems.append("id does not match the question")
     cid = rec.get("category")
     category = categories().get(cid) if isinstance(cid, str) else None
@@ -226,16 +235,22 @@ def validate(rec, published=False):
     elif published:
         if len({source_group(s["url"]) for s in sources}) != len(sources):
             problems.append("published sources must have distinct groups")
-        if category and category.get("needs_page") and ("status" in rec or "topic" in rec):
+        if (category and category.get("needs_page") and rec.get("method") != "blind"
+                and ("status" in rec or "topic" in rec)):
             pages = topic_pages(category, rec.get("topic"))
             if not any(listed(s, pages) for s in sources):
                 problems.append("a listed page of this topic must agree")
     if published:
-        # The model needs two agreeing sources. A person can pass a question with one.
         if rec.get("checked_by") not in ("model", "person"):
             problems.append("a published question needs checked_by: model or person")
         elif isinstance(sources, list):
-            needed = 2 if rec["checked_by"] == "model" else 1
+            needed = 1 if rec["checked_by"] == "person" else 0
+            if rec["checked_by"] == "model" and "status" in rec and rec.get("method") != "blind":
+                needed = 2  # Source-based batches keep their original publication rule.
+            if (rec.get("method") == "blind" and isinstance(origin, dict)
+                    and origin.get("kind") == "original"
+                    and cid in ("tiktok", "youtube", "k-pop", "famous-quotes", "movie-quotes")):
+                needed = 1
             if len(sources) < needed:
                 problems.append(f"a question passed by {rec['checked_by']} needs {needed} source(s)")
     elif rec.get("status") not in STATUSES:
@@ -338,12 +353,15 @@ def build(batch_dir=BATCH_DIR, bank_file=BANK_FILE, review_file=REVIEW_FILE,
 
     batches = {p: read_batch(p) for p in sorted(Path(batch_dir).glob("*.jsonl"))}
     cats = categories()
+    wording = revised_questions()
     exported = {p: [] for p in batches}
     seen, passed, review, invalid = set(), [], [], []
     counts = {s: 0 for s in STATUSES}
     for path, rec in ((p, r) for p, rows in batches.items() for r in rows):
         status = rec["status"]
         if status == "passed":
+            if rec["id"] in wording:
+                rec = {**rec, "question": wording[rec["id"]]}
             problems = publication_problems(rec, seen)
             if problems:
                 counts["review"] += 1
@@ -372,10 +390,15 @@ def build(batch_dir=BATCH_DIR, bank_file=BANK_FILE, review_file=REVIEW_FILE,
     atomic_write(review_file, review_markdown(review, invalid))
     directory = Path(reports_dir) if reports_dir else Path(review_file).parent / "reports"
     for path, rows in batches.items():
+        if rows and all(r.get("method") == "blind" for r in rows):
+            continue  # The legacy reports describe source readings and category slots.
         others = (r for p, batch in batches.items() if p != path for r in batch)
         tries = run.try_counts(path, rows, cats, others)
         tries.pop(run.VACANCIES, None)
         atomic_write(directory / (path.stem + ".md"), report.markdown(path, rows, exported[path], cats, tries))
+        ids = {q["id"] for q in exported[path]}
+        atomic_write(directory / "weak" / (path.stem + ".md"),
+                     report.weak_markdown(path, [r for r in rows if r["status"] == "passed" and r["id"] in ids]))
     return counts
 
 

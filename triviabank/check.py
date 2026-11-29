@@ -177,6 +177,19 @@ def matched_quote(text, quote):
     return ""
 
 
+def missing_line(question, sources):
+    """The first quoted line of 4 or more words that no source has, or None.
+
+    A title of 4 or more words counts too, because code cannot tell it from a line.
+    """
+    texts = [f" {bank.normalize(text)} " for s in sources for text in (s["title"], s["quote"])]
+    for double, single in re.findall(r"“([^”]*)|‘([^‘]+)’(?!\w)", question):
+        line = bank.normalize(double or single)
+        if len(line.split()) >= 4 and not any(f" {line} " in text for text in texts):
+            return line
+    return None
+
+
 def context(rec):
     cat = bank.category_info(rec["category"])
     return {"category": cat["name"], "brief": cat["brief"], "decade": rec.get("decade")}
@@ -275,6 +288,9 @@ def check(rec, chat, get=web.get_json):
         failed.append(f"only {len(selected)} source(s) agree")
     if cat.get("needs_page") and not any(bank.listed(r, pages) for r in selected):
         failed.append("no listed page of this topic agrees")
+    line = missing_line(rec["question"], selected)
+    if line:
+        failed.append(f"no counted source has the quoted line: {line}")
 
     canadian, note = rec["canadian"], ""
     difficulty = rec["difficulty"]

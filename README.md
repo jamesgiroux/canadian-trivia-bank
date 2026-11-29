@@ -2,7 +2,9 @@
 
 Open multiple-choice trivia questions for Canadian families. Each question has four options, one correct answer, a category and a difficulty. The questions suit players aged 13 and older.
 
-An AI model checks every question against free, public sources. A different model writes most of the new questions. The checker passes a question only when two sources agree with the answer. Almost every other question is dropped. A question goes to a short review list only when good sources disagree. A person can pass one of those with at least one source link. Each question lists its sources and says who passed it.
+The first 358 questions, in batches 001 through 007, passed a model check against two pages. For later questions, a Codex model sees four shuffled options and picks an answer without seeing the answer key. A question passes when the model confidently picks the marked answer and finds the question suitable for family play. The bank records a page link for questions checked with a lookup. An empty list means the answer was checked by a model alone.
+
+Of the 642 additions in batch 008, 410 came from Open Trivia DB and 232 were written for this bank. Each passed a blind Codex check. Of those published, 104 have one supporting page and 538 have no lookup. A fixed-seed Wikipedia check of 40 candidates supported 38 answers. Two inconclusive lookups led to replacements. [Read the audit](reports/008-audit.md) or [try 60 random additions](reports/sample-60.md).
 
 The bank feeds the pub quiz in Girapp, a family iPhone app. Anyone can use it under the licence below.
 
@@ -52,7 +54,7 @@ The bank is one file: [`bank/questions.json`](bank/questions.json). Its schema i
 | `origin.kind` | `opentdb` for a question adapted from Open Trivia DB, `original` for a question written for this bank. |
 | `origin.credit` | The credit line for an Open Trivia DB question. `null` for an original question. |
 | `checked_by` | `model` when the automatic check passed the question. `person` when a person passed it from the review list. |
-| `sources` | One or two pages that support the answer. Always two when `checked_by` is `model`. |
+| `sources` | Pages consulted to check the answer. An empty list means a blind model check, one link means a page was checked and two links come from the original source-based process. |
 
 In Swift, the file decodes with `JSONDecoder` and `.convertFromSnakeCase`:
 
@@ -95,83 +97,28 @@ A change that breaks this shape raises `schema_version`.
 
 The bank is shared under [CC BY-SA 4.0](LICENSE). If you share it or a changed copy, credit this project and Open Trivia DB, and use the same licence.
 
-Some questions are adapted from [Open Trivia DB](https://opentdb.com), which is also CC BY-SA 4.0. Each of those questions names Open Trivia DB in `origin.credit`. The other questions were written for this bank by AI models: a local one, and an OpenAI one through Codex. Their facts are checked against the sources that each question lists. No question is copied from a quiz website or book.
+Every question marked `opentdb` is an adaptation of Open Trivia DB material. Changes include wording, Canadian spelling, punctuation and answer options. Each adaptation carries the original credit and CC BY-SA 4.0 licence in `origin.credit`. Original questions were written for this bank.
 
-## Categories
+## Rebuild the bank
 
-[`categories.json`](categories.json) lists the categories. A new one needs no code change. The [plan](docs/plans/CTB-1-trivia-builder.md#data) explains each field. `core` categories get at least two places in every batch. The others take turns in the places that are left.
-
-## How the bank is built
-
-The tool in [`triviabank/`](triviabank) builds the bank. It uses Python 3.11 or newer on macOS or Linux, and no other packages. It runs its AI work on your own computer with [Ollama](https://ollama.com) and the `gpt-oss:20b` model, so a run costs nothing. It needs no account or key.
-
-On 28 November 2026, the checks started to use a second model too. `gpt-oss:20b` checked the first part of the bank. OpenAI's `gpt-6-luna` checks the rest through Codex, with web search and its other tools blocked. Another Codex model, `gpt-6.2-astra`, writes those questions. Both checkers follow the same rules. The script that calls Codex is not in this repo, and you do not need it to rebuild the bank with the tool here. In the batch files, `checker` names the model when it was `gpt-6-luna`.
-
-1. **Draft.** The tool gets a question from Open Trivia DB, or writes a new one. You can also import questions that another writer, such as a person or a bigger AI model, wrote from the [candidate brief](docs/candidate-brief.md). The writer never checks its own questions.
-   - The model keeps an Open Trivia DB question, rewrites it, or drops it. It changes US spelling and units to Canadian spelling and metric units. It drops niche facts, facts that go out of date, and most facts that only people in the United States know.
-   - For a new question, the model picks a well-known topic. The tool gets the Wikipedia article, and the model writes a question from its text, in its own words.
-2. **Check.** The checks run in this order:
-   - **Wording.** The model sees only the question and its options, like a player. A question that is not clear is dropped.
-   - **Sources.** The model suggests articles to read, and the tool also searches Wikipedia. It reads up to five articles and up to two Wikidata records. The model reads each source on its own, and does not know which option is marked correct. It picks the option that the source states and copies the exact sentence. The tool confirms that the sentence is in the source. It also confirms that its paragraph, or the title of the page, names the option. A second model call checks that the paragraph proves the main fact: the link between the answer and the main thing that the question asks about. A source can leave out other details, but it must not contradict them. If only one source agrees, the tool searches once more.
-   - **Last check.** If at least two sources agree, the model checks several things. Each wrong option is wrong. Every detail in the question is true. The fact is still current, and nobody could fairly argue for another answer. The wrong options are believable and of the same kind. The question is about its category (and its decade, if it has one), is fun, suits a family with teens, and is not about a private person. The model also sets `canadian` and the difficulty. At most 1 in 10 passed questions can ask for a date.
-3. **Decide.** A question passes only when every check passes and no source disagrees. If everything else passes but a source disagrees, the question goes on the review list, [`review.md`](review.md). Any other question is dropped.
-
-   Before a batch was added to the published bank, Claude (the AI agent that ran the tool) also read every question that had passed. It dropped weak ones, or fixed them and sent them for a new check. It also read each question whose sources share few words with it. If a question quotes 4 or more words, at least one counted source must have those words, and both must support the answer. These reads are not part of the automatic check, so running the tool again does not repeat them.
-
-   The check cannot find a mistake that two sources share.
-4. **Build.** The tool writes the passed questions to `bank/questions.json` and a readable report for each batch to [`reports/`](reports).
-
-Some categories have extra sources:
-
-- **English and languages:** Wiktionary.
-- **Famous quotes and movie quotes:** Wikiquote.
-- **Bible trivia:** the World English Bible (public domain), from bible-api.com. All of its verses together count as one source, so another kind of source must agree.
-- **Indigenous peoples and cultures:** a page that `categories.json` lists for the topic must agree. Most of these pages are from Indigenous organizations.
-
-Work in progress is in [`data/batches/`](data/batches), one JSON Lines file for each batch. Each line is one question, with its `status` (`draft`, `passed`, `review` or `dropped`) and a `note` that says why. Dropped questions stay in the file, so the reason is on record. A small file next to each batch counts how many questions were tried.
-
-## Rebuild or grow the bank
-
-Install Ollama and the model:
-
-```sh
-ollama pull gpt-oss:20b
-```
-
-Fill a new batch. Give each batch a new name:
-
-```sh
-python3 -m triviabank run 002
-```
-
-A batch is 60 passed questions. `--size` sets another number for a new batch. A category stops after 20 tries. General knowledge then fills the gaps, with up to 10 tries for each gap. If a run stops, run the same command again, and it carries on. It stops by itself after repeated errors, for example when Ollama is off.
-
-Import questions from the candidate brief as drafts, then check them:
-
-```sh
-python3 -m triviabank import 002 candidates.json
-python3 -m triviabank check 002
-```
-
-Write the bank, the review list and the reports:
+Use Python 3.11 or later. Rebuilding from the checked-in batch files and running the tests both work offline. The build applies [wording edits](data/wording.json) to previously published questions by ID so saved games still recognize them.
 
 ```sh
 python3 -m triviabank build
-```
-
-Pass or drop a question from the review list. It needs at least one source link to pass. `--source` adds a link that you checked:
-
-```sh
-python3 -m triviabank decide q-1a2b3c4d5e pass --source https://en.wikipedia.org/wiki/Ottawa
-python3 -m triviabank decide q-1a2b3c4d5e drop
-```
-
-`decide` can also drop a passed question with a mistake. Run `run` for its batch again to replace it. `decide` waits while a run uses the same batch. It changes the batch file, so run `build` again after it. To check the drafts that are left in a batch, and add no new ones, run `python3 -m triviabank check 002`.
-
-Run the tests. They need no network and no model:
-
-```sh
 python3 -m unittest
 ```
 
-Set `TRIVIA_MODEL` to use another Ollama model, and `OLLAMA_HOST` if Ollama does not run on `http://localhost:11434`. Web replies and Wikidata labels are cached in `.cache/`, so a rerun does not ask for them again. The tool calls each site at most once per second, and some sites less often. It sends `maxlag` to Wikimedia, obeys `Retry-After`, and follows `robots.txt` for listed pages. Wikimedia often asks it to wait, which sets the speed of a run.
+## Add questions
+
+1. Run `python3 -m triviabank.light fetch` to save the multiple-choice pool in `.cache/light/opentdb.json`. The download uses a session token, takes up to 50 items per request and leaves at least 5.5 seconds between requests. A finished download is reused.
+2. Run the blind check with a signed-in Codex CLI. The checker works in groups of 40, with web search disabled. Decisions are cached so interrupted checks can resume.
+
+   ```sh
+   python3 -m triviabank.light check .cache/light/opentdb.json .cache/light/kept.jsonl
+   ```
+
+3. Pick questions to fill the themes, using the IDs in [categories.json](categories.json). Compare them with existing questions and remove repeated facts, including questions that reverse the clue and the answer. Use Canadian spelling and preserve official names, titles and quotations.
+4. For themes the pool cannot fill, draft original questions with a different Codex model. For example, run `python3 -m triviabank.light draft canadian-history 20 .cache/light/drafts.json` and pass that file to the same `check` command. For recent facts, TikTok, YouTube, K-pop and quoted lines, read one page that supports the answer and keep its title and HTTPS URL in `sources`. Drop a candidate when the page is inconclusive. Describe lyrics in your own words.
+5. Save the selected JSON Lines records under a fresh name in `data/batches/`, then run the build. Girapp players can flag a question during play.
+
+The legacy source readings and batch reports remain in [reports](reports). They document the first 358 questions. The later blind checks do not establish independent source agreement.

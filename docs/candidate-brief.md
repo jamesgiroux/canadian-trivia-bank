@@ -21,6 +21,7 @@ Use this brief to write new questions for the Canadian trivia bank. The writer c
 - Nothing cruel, sexual, or about drugs or alcohol. No dangerous challenges.
 - For the Indigenous peoples category, use only a topic listed in `categories.json`, and a fact that one of its pages states. Follow its brief with care.
 - Set the difficulty for this family, not for an expert: easy if most of them know it, medium if some know it or can work it out, hard if few know it.
+- If the question quotes 4 or more words, at least one page in `titles` must have exactly those words in plain text. Never quote a line of song lyrics.
 - Use Canadian spelling and metric units. No em dashes. End each question with a question mark. Do not use "NOT", "of the following", "all of the above" or "none of these".
 - Do not copy questions from quiz sites, books or games.
 
