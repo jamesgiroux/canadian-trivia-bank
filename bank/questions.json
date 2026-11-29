@@ -3,7 +3,7 @@
  "generated": "2026-11-29",
  "license": "CC BY-SA 4.0",
  "credit": "Includes questions adapted from Open Trivia DB (https://opentdb.com), CC BY-SA 4.0",
- "count": 300,
+ "count": 358,
  "categories": [
   {
    "id": "canadian-pop-culture",
@@ -250,6 +250,35 @@
    ]
   },
   {
+   "id": "q-1f6b04f34f",
+   "question": "Who plays the man whose entire life has been broadcast without his knowledge in The Truman Show?",
+   "answer": "Jim Carrey",
+   "wrong": [
+    "Ben Stiller",
+    "Steve Carell",
+    "David Duchovny"
+   ],
+   "category": "american-pop-culture",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/The_Truman_Show",
+     "title": "The Truman Show"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Jim_Carrey",
+     "title": "Jim Carrey"
+    }
+   ]
+  },
+  {
    "id": "q-455e2c7b9e",
    "question": "What does Ariel give Ursula in exchange for human legs in Disney’s 1989 film The Little Mermaid?",
    "answer": "Her voice",
@@ -449,6 +478,64 @@
     {
      "url": "https://en.wikipedia.org/wiki/Miranda_Priestly",
      "title": "Miranda Priestly"
+    }
+   ]
+  },
+  {
+   "id": "q-b129674779",
+   "question": "What name does Michael Knight use for his talking car in the original Knight Rider television series?",
+   "answer": "KITT",
+   "wrong": [
+    "KARR",
+    "Goliath",
+    "Domino"
+   ],
+   "category": "american-pop-culture",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Knight_Rider_%281982_TV_series%29",
+     "title": "Knight Rider (1982 TV series)"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/KITT",
+     "title": "KITT"
+    }
+   ]
+  },
+  {
+   "id": "q-b1d3591e9a",
+   "question": "Which American sitcom follows the employees of Dunder Mifflin’s Scranton branch?",
+   "answer": "The Office",
+   "wrong": [
+    "NewsRadio",
+    "Superstore",
+    "Better Off Ted"
+   ],
+   "category": "american-pop-culture",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/The_Office_%28American_TV_series%29",
+     "title": "The Office (American TV series)"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/The_Client_%28The_Office%29",
+     "title": "The Client (The Office)"
     }
    ]
   },
@@ -656,6 +743,35 @@
    ]
   },
   {
+   "id": "q-7ed370b5cc",
+   "question": "Which pigment gives International Klein Blue its intense colour?",
+   "answer": "Ultramarine",
+   "wrong": [
+    "Prussian blue",
+    "Cobalt blue",
+    "Cerulean blue"
+   ],
+   "category": "art",
+   "decade": null,
+   "difficulty": "hard",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/International_Klein_Blue",
+     "title": "International Klein Blue"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Yves_Klein",
+     "title": "Yves Klein"
+    }
+   ]
+  },
+  {
    "id": "q-98dd07f6d8",
    "question": "Which mountain appears in the distance between the boats in Hokusai’s print The Great Wave off Kanagawa?",
    "answer": "Mount Fuji",
@@ -826,6 +942,35 @@
     {
      "url": "https://en.wikipedia.org/wiki/Portrait_of_a_Man_%28Self_Portrait%3F%29",
      "title": "Portrait of a Man (Self Portrait?)"
+    }
+   ]
+  },
+  {
+   "id": "q-c9a426a7df",
+   "question": "Which painting did Pablo Picasso make for the Spanish pavilion at the 1937 Paris world’s fair?",
+   "answer": "Guernica",
+   "wrong": [
+    "The Weeping Woman",
+    "Girl before a Mirror",
+    "The Three Dancers"
+   ],
+   "category": "art",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Pablo_Picasso",
+     "title": "Pablo Picasso"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Bombing_of_Guernica",
+     "title": "Bombing of Guernica"
     }
    ]
   },
@@ -1029,6 +1174,35 @@
     {
      "url": "https://www.wikidata.org/wiki/Q171846",
      "title": "Wikidata: Bass Strait"
+    }
+   ]
+  },
+  {
+   "id": "q-3fc921fa21",
+   "question": "Which champion racehorse’s heart is preserved at the National Museum of Australia?",
+   "answer": "Phar Lap",
+   "wrong": [
+    "Black Caviar",
+    "Kingston Town",
+    "Carbine"
+   ],
+   "category": "australia",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Phar_Lap",
+     "title": "Phar Lap"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/National_Museum_of_Australia",
+     "title": "National Museum of Australia"
     }
    ]
   },
@@ -1319,6 +1493,64 @@
     {
      "url": "https://bible-api.com/Judges%206%3A36-40?translation=web",
      "title": "Judges 6:36-40 (World English Bible)"
+    }
+   ]
+  },
+  {
+   "id": "q-58f0e8ef97",
+   "question": "In the Book of Judges, who sits beneath a palm tree where the Israelites come to have their disputes settled?",
+   "answer": "Deborah",
+   "wrong": [
+    "Huldah",
+    "Miriam",
+    "Abigail"
+   ],
+   "category": "bible",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Deborah",
+     "title": "Deborah"
+    },
+    {
+     "url": "https://bible-api.com/Judges%204%3A4-5?translation=web",
+     "title": "Judges 4:4-5 (World English Bible)"
+    }
+   ]
+  },
+  {
+   "id": "q-607a18f1ee",
+   "question": "According to Matthew, what insects did John the Baptist eat along with wild honey?",
+   "answer": "Locusts",
+   "wrong": [
+    "Beetles",
+    "Ants",
+    "Termites"
+   ],
+   "category": "bible",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/John_the_Baptist",
+     "title": "John the Baptist"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Matthew_3%3A4",
+     "title": "Matthew 3:4"
     }
    ]
   },
@@ -1758,6 +1990,35 @@
    ]
   },
   {
+   "id": "q-03613932f4",
+   "question": "On which British Columbia island can hikers visit Della Falls?",
+   "answer": "Vancouver Island",
+   "wrong": [
+    "Graham Island",
+    "Moresby Island",
+    "Princess Royal Island"
+   ],
+   "category": "canadian-geography",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Della_Falls",
+     "title": "Della Falls"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q2745537",
+     "title": "Wikidata: Della Falls"
+    }
+   ]
+  },
+  {
    "id": "q-03e8ab9437",
    "question": "In which British Columbia city do the North Thompson and South Thompson rivers meet?",
    "answer": "Kamloops",
@@ -1961,6 +2222,64 @@
    ]
   },
   {
+   "id": "q-9480e5ae65",
+   "question": "Which New Brunswick island can you drive to from Lubec, Maine, across the Franklin Delano Roosevelt Bridge?",
+   "answer": "Campobello Island",
+   "wrong": [
+    "Deer Island",
+    "Grand Manan Island",
+    "White Head Island"
+   ],
+   "category": "canadian-geography",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Franklin_Delano_Roosevelt_Bridge",
+     "title": "Franklin Delano Roosevelt Bridge"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Campobello_Island",
+     "title": "Campobello Island"
+    }
+   ]
+  },
+  {
+   "id": "q-a1625ea085",
+   "question": "At The Forks in Winnipeg, which river does the Assiniboine flow into?",
+   "answer": "Red River",
+   "wrong": [
+    "Winnipeg River",
+    "Nelson River",
+    "Souris River"
+   ],
+   "category": "canadian-geography",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/The_Forks%2C_Winnipeg",
+     "title": "The Forks, Winnipeg"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Assiniboine_River",
+     "title": "Assiniboine River"
+    }
+   ]
+  },
+  {
    "id": "q-b04408ceb1",
    "question": "Which stretch of water separates Haida Gwaii from the British Columbia mainland?",
    "answer": "Hecate Strait",
@@ -2106,6 +2425,35 @@
    ]
   },
   {
+   "id": "q-1e7c6f5806",
+   "question": "Which architect designed the original Château Frontenac as a railway hotel overlooking Quebec City?",
+   "answer": "Bruce Price",
+   "wrong": [
+    "Francis Rattenbury",
+    "John M. Lyle",
+    "Henry Sproatt"
+   ],
+   "category": "canadian-history",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Ch%C3%A2teau_Frontenac",
+     "title": "Château Frontenac"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Bruce_Price",
+     "title": "Bruce Price"
+    }
+   ]
+  },
+  {
    "id": "q-4a08955ae0",
    "question": "Which hormone did Frederick Banting and Charles Best help discover while studying the pancreas in Toronto?",
    "answer": "Insulin",
@@ -2160,6 +2508,35 @@
     {
      "url": "https://en.wikipedia.org/wiki/Proclamation_of_the_Constitution_Act%2C_1867",
      "title": "Proclamation of the Constitution Act, 1867"
+    }
+   ]
+  },
+  {
+   "id": "q-7110f070a5",
+   "question": "Which Montreal rink hosted the first organized indoor ice hockey game in 1875?",
+   "answer": "Victoria Skating Rink",
+   "wrong": [
+    "Jubilee Arena",
+    "Montreal Arena",
+    "Montreal Forum"
+   ],
+   "category": "canadian-history",
+   "decade": null,
+   "difficulty": "hard",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Victoria_Skating_Rink",
+     "title": "Victoria Skating Rink"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/First_indoor_ice_hockey_game",
+     "title": "First indoor ice hockey game"
     }
    ]
   },
@@ -2599,6 +2976,35 @@
    ]
   },
   {
+   "id": "q-c8e7c8f38a",
+   "question": "Which rock group played the farewell concert that Martin Scorsese filmed for The Last Waltz?",
+   "answer": "The Band",
+   "wrong": [
+    "The Byrds",
+    "Little Feat",
+    "Buffalo Springfield"
+   ],
+   "category": "canadian-music",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/The_Last_Waltz",
+     "title": "The Last Waltz"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/The_Band",
+     "title": "The Band"
+    }
+   ]
+  },
+  {
    "id": "q-df7b35fdb6",
    "question": "Which Canadian band recorded the synth-pop hit “The Safety Dance”?",
    "answer": "Men Without Hats",
@@ -2860,6 +3266,35 @@
    ]
   },
   {
+   "id": "q-9114adc564",
+   "question": "Which sport brings four former teammates back together in the Canadian comedy Men with Brooms?",
+   "answer": "Curling",
+   "wrong": [
+    "Ice hockey",
+    "Lawn bowling",
+    "Lacrosse"
+   ],
+   "category": "canadian-pop-culture",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Men_with_Brooms",
+     "title": "Men with Brooms"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Curling",
+     "title": "Curling"
+    }
+   ]
+  },
+  {
    "id": "q-9406252c7f",
    "question": "Which Canadian mystery writer created Chief Inspector Armand Gamache?",
    "answer": "Louise Penny",
@@ -2914,6 +3349,35 @@
     {
      "url": "https://en.wikipedia.org/wiki/Colm_Feore",
      "title": "Colm Feore"
+    }
+   ]
+  },
+  {
+   "id": "q-980107a66f",
+   "question": "Which Canadian cartoonist turned historical figures into comic characters in her webcomic Hark! A Vagrant?",
+   "answer": "Kate Beaton",
+   "wrong": [
+    "Jillian Tamaki",
+    "Lynn Johnston",
+    "Faith Erin Hicks"
+   ],
+   "category": "canadian-pop-culture",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": true,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Hark%21_A_Vagrant",
+     "title": "Hark! A Vagrant"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q18400006",
+     "title": "Wikidata: Hark! A Vagrant"
     }
    ]
   },
@@ -3088,6 +3552,64 @@
     {
      "url": "https://en.wikipedia.org/wiki/Radiohead",
      "title": "Radiohead"
+    }
+   ]
+  },
+  {
+   "id": "q-1befa876e1",
+   "question": "Which space shuttle carried Sally Ride into orbit for the first time in 1983?",
+   "answer": "Challenger",
+   "wrong": [
+    "Columbia",
+    "Discovery",
+    "Atlantis"
+   ],
+   "category": "decades",
+   "decade": "80s",
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/STS-7",
+     "title": "STS-7"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Sally_Ride",
+     "title": "Sally Ride"
+    }
+   ]
+  },
+  {
+   "id": "q-2e553acafe",
+   "question": "Which Jane Austen novel did the 1995 comedy Clueless reimagine at a Beverly Hills high school?",
+   "answer": "Emma",
+   "wrong": [
+    "Persuasion",
+    "Mansfield Park",
+    "Sense and Sensibility"
+   ],
+   "category": "decades",
+   "decade": "90s",
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Clueless",
+     "title": "Clueless"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Emma_%28novel%29",
+     "title": "Emma (novel)"
     }
    ]
   },
@@ -3469,6 +3991,35 @@
    ]
   },
   {
+   "id": "q-17786aaec0",
+   "question": "Which day of the week takes its English name from the thunder god known in Norse mythology as Thor?",
+   "answer": "Thursday",
+   "wrong": [
+    "Tuesday",
+    "Wednesday",
+    "Friday"
+   ],
+   "category": "english",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Thursday",
+     "title": "Thursday"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q129",
+     "title": "Wikidata: Thursday"
+    }
+   ]
+  },
+  {
    "id": "q-23d7bc71f4",
    "question": "Which English word for an ideal society did Thomas More coin as the name of an imaginary island?",
    "answer": "Utopia",
@@ -3730,6 +4281,35 @@
    ]
   },
   {
+   "id": "q-f9df575c6d",
+   "question": "Which animal supplied the last part of the word “gerrymander” after a cartoonist drew an oddly shaped voting district as a creature?",
+   "answer": "Salamander",
+   "wrong": [
+    "Flounder",
+    "Adder",
+    "Kingfisher"
+   ],
+   "category": "english",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Gerrymandering",
+     "title": "Gerrymandering"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Elbridge_Gerry",
+     "title": "Elbridge Gerry"
+    }
+   ]
+  },
+  {
    "id": "q-fd19978be6",
    "question": "Which English word for a mechanical worker came from Karel Čapek’s play R.U.R.?",
    "answer": "Robot",
@@ -3755,6 +4335,35 @@
     {
      "url": "https://en.wikipedia.org/wiki/R.U.R.",
      "title": "R.U.R."
+    }
+   ]
+  },
+  {
+   "id": "q-10c427eba6",
+   "question": "What do researchers store as a backup inside a mountain vault on the Norwegian island of Spitsbergen?",
+   "answer": "Crop seeds",
+   "wrong": [
+    "Ice cores",
+    "Pollen samples",
+    "Microbial cultures"
+   ],
+   "category": "europe",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Svalbard_Global_Seed_Vault",
+     "title": "Svalbard Global Seed Vault"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Spitsbergen",
+     "title": "Spitsbergen"
     }
    ]
   },
@@ -3962,6 +4571,35 @@
    ]
   },
   {
+   "id": "q-9d796ad87b",
+   "question": "Which Finnish city houses the Moomin Museum, where visitors can see Tove Jansson’s original illustrations?",
+   "answer": "Tampere",
+   "wrong": [
+    "Turku",
+    "Helsinki",
+    "Oulu"
+   ],
+   "category": "europe",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Moomin_Museum",
+     "title": "Moomin Museum"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q2624126",
+     "title": "Wikidata: Moomin Museum"
+    }
+   ]
+  },
+  {
    "id": "q-9febf670e0",
    "question": "In the Brothers Grimm tale, which German city do a donkey, a dog, a cat and a rooster hope to reach as musicians?",
    "answer": "Bremen",
@@ -4078,6 +4716,64 @@
    ]
   },
   {
+   "id": "q-d87ef75f13",
+   "question": "In which region of Spain did the tradition of building human towers called castells originate?",
+   "answer": "Catalonia",
+   "wrong": [
+    "Galicia",
+    "Aragon",
+    "Asturias"
+   ],
+   "category": "europe",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Castell",
+     "title": "Castell"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Valls",
+     "title": "Valls"
+    }
+   ]
+  },
+  {
+   "id": "q-21cd641ec8",
+   "question": "Which novel opens its final chapter with the narrator’s announcement “Reader, I married him”?",
+   "answer": "Jane Eyre",
+   "wrong": [
+    "Villette",
+    "Agnes Grey",
+    "Northanger Abbey"
+   ],
+   "category": "famous-quotes",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Jane_Eyre",
+     "title": "Jane Eyre"
+    },
+    {
+     "url": "https://en.wikiquote.org/wiki/Charlotte_Bront%C3%AB",
+     "title": "Charlotte Brontë"
+    }
+   ]
+  },
+  {
    "id": "q-4c2ad045d3",
    "question": "Which poet wrote “Give me your tired, your poor” in the sonnet The New Colossus?",
    "answer": "Emma Lazarus",
@@ -4103,6 +4799,35 @@
     {
      "url": "https://en.wikipedia.org/wiki/Emma_Lazarus",
      "title": "Emma Lazarus"
+    }
+   ]
+  },
+  {
+   "id": "q-536ff9bb31",
+   "question": "Which poet answers a question about contradicting himself with the words “I contain multitudes” in Song of Myself?",
+   "answer": "Walt Whitman",
+   "wrong": [
+    "Henry Wadsworth Longfellow",
+    "Ralph Waldo Emerson",
+    "Herman Melville"
+   ],
+   "category": "famous-quotes",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Song_of_Myself",
+     "title": "Song of Myself"
+    },
+    {
+     "url": "https://en.wikiquote.org/wiki/Walt_Whitman",
+     "title": "Walt Whitman"
     }
    ]
   },
@@ -4364,6 +5089,64 @@
     {
      "url": "https://en.wikipedia.org/wiki/How_to_Train_Your_Dragon_2",
      "title": "How to Train Your Dragon 2"
+    }
+   ]
+  },
+  {
+   "id": "q-84a49fddfc",
+   "question": "In Dolphin Tale, what part of Winter’s body does a prosthetic device replace?",
+   "answer": "Her tail",
+   "wrong": [
+    "Her dorsal fin",
+    "Her left flipper",
+    "Her lower jaw"
+   ],
+   "category": "film",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Dolphin_Tale",
+     "title": "Dolphin Tale"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Clearwater_Marine_Aquarium",
+     "title": "Clearwater Marine Aquarium"
+    }
+   ]
+  },
+  {
+   "id": "q-86f9682d26",
+   "question": "What is the name of the black cat who rides with the young witch in Kiki’s Delivery Service?",
+   "answer": "Jiji",
+   "wrong": [
+    "Muta",
+    "Teto",
+    "Ponyo"
+   ],
+   "category": "film",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Kiki%27s_Delivery_Service",
+     "title": "Kiki's Delivery Service"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Kiki%27s_Delivery_Service_%28novel%29",
+     "title": "Kiki's Delivery Service (novel)"
     }
    ]
   },
@@ -4716,6 +5499,35 @@
    ]
   },
   {
+   "id": "q-46b6476ffb",
+   "question": "What is the name of the dog listening to a gramophone in the His Master’s Voice trademark?",
+   "answer": "Nipper",
+   "wrong": [
+    "Rin Tin Tin",
+    "Hachikō",
+    "Pal"
+   ],
+   "category": "general",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/His_Master%27s_Voice",
+     "title": "His Master's Voice"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Nipper",
+     "title": "Nipper"
+    }
+   ]
+  },
+  {
    "id": "q-5a175c946a",
    "question": "Which reading and writing system grew out of a raised-dot code called night writing?",
    "answer": "Braille",
@@ -4741,6 +5553,35 @@
     {
      "url": "https://en.wikipedia.org/wiki/Night_writing",
      "title": "Night writing"
+    }
+   ]
+  },
+  {
+   "id": "q-7d96105ebc",
+   "question": "What do hunters train pigs or dogs to sniff out beneath the soil around tree roots?",
+   "answer": "Truffles",
+   "wrong": [
+    "Morels",
+    "Chanterelles",
+    "Porcini"
+   ],
+   "category": "general",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Truffle",
+     "title": "Truffle"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Truffle_pig",
+     "title": "Truffle pig"
     }
    ]
   },
@@ -5093,6 +5934,35 @@
    ]
   },
   {
+   "id": "q-19df16d7b5",
+   "question": "What do people traditionally throw to drive away evil spirits during Japan’s Setsubun festival?",
+   "answer": "Roasted soybeans",
+   "wrong": [
+    "Dried chestnuts",
+    "Millet seeds",
+    "Rice crackers"
+   ],
+   "category": "holidays",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Setsubun",
+     "title": "Setsubun"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Oni",
+     "title": "Oni"
+    }
+   ]
+  },
+  {
    "id": "q-c06909b5d3",
    "question": "At which Indian festival do revellers toss handfuls of coloured powder at one another?",
    "answer": "Holi",
@@ -5383,6 +6253,35 @@
    ]
   },
   {
+   "id": "q-696a27aff5",
+   "question": "Which children’s television series supplied the song “We Are Number One” that fans turned into musical remixes?",
+   "answer": "LazyTown",
+   "wrong": [
+    "The Wiggles",
+    "The Doodlebops",
+    "Yo Gabba Gabba!"
+   ],
+   "category": "internet-memes",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/We_Are_Number_One",
+     "title": "We Are Number One"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q28129014",
+     "title": "Wikidata: We Are Number One"
+    }
+   ]
+  },
+  {
    "id": "q-87cf668639",
    "question": "Which electronic duo recorded “Shooting Stars”, the song used in memes that send people tumbling through space?",
    "answer": "Bag Raiders",
@@ -5615,6 +6514,35 @@
    ]
   },
   {
+   "id": "q-57cd28f30f",
+   "question": "Which fastener did Walter Hunt make by bending wire into a spring at one end and shielding the sharp point at the other?",
+   "answer": "Safety pin",
+   "wrong": [
+    "Paper clip",
+    "Cotter pin",
+    "Hairpin"
+   ],
+   "category": "inventions",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Safety_pin",
+     "title": "Safety pin"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Walter_Hunt_%28inventor%29",
+     "title": "Walter Hunt (inventor)"
+    }
+   ]
+  },
+  {
    "id": "q-96c599893c",
    "question": "Which board game did Canadians Chris Haney and Scott Abbott invent after discovering pieces missing from a Scrabble set?",
    "answer": "Trivial Pursuit",
@@ -5818,6 +6746,35 @@
    ]
   },
   {
+   "id": "q-5e867ccb14",
+   "question": "With which K-pop boy band did Taemin debut before launching a solo career?",
+   "answer": "Shinee",
+   "wrong": [
+    "Infinite",
+    "U-KISS",
+    "Teen Top"
+   ],
+   "category": "k-pop",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Taemin",
+     "title": "Taemin"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/List_of_Taemin_live_performances",
+     "title": "List of Taemin live performances"
+    }
+   ]
+  },
+  {
    "id": "q-6a7fb83d2f",
    "question": "Which GFriend song was the group performing in the viral video where members repeatedly slipped onstage but kept dancing?",
    "answer": "Me Gustas Tu",
@@ -5930,6 +6887,35 @@
     {
      "url": "https://en.wikipedia.org/wiki/Brown_Eyed_Girls",
      "title": "Brown Eyed Girls"
+    }
+   ]
+  },
+  {
+   "id": "q-cdc7e27450",
+   "question": "Which K-pop singer performed her solo single “The Baddest Female” at the closing ceremony of the 2018 Winter Olympics?",
+   "answer": "CL",
+   "wrong": [
+    "Sunmi",
+    "Ailee",
+    "Hyolyn"
+   ],
+   "category": "k-pop",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2018_Winter_Olympics_closing_ceremony",
+     "title": "2018 Winter Olympics closing ceremony"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/The_Baddest_Female",
+     "title": "The Baddest Female"
     }
    ]
   },
@@ -6195,6 +7181,35 @@
    ]
   },
   {
+   "id": "q-2d202512b1",
+   "question": "Which animals did Fibonacci imagine breeding when he described his famous number sequence in Liber Abaci?",
+   "answer": "Rabbits",
+   "wrong": [
+    "Mice",
+    "Guinea pigs",
+    "Hares"
+   ],
+   "category": "maths-puzzles",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Liber_Abaci",
+     "title": "Liber Abaci"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Fibonacci_sequence",
+     "title": "Fibonacci sequence"
+    }
+   ]
+  },
+  {
    "id": "q-4f4f98d73e",
    "question": "What do mathematicians call the number written as a 1 followed by exactly 100 zeros?",
    "answer": "A googol",
@@ -6311,6 +7326,64 @@
    ]
   },
   {
+   "id": "q-f47da4c5b1",
+   "question": "In which science-fiction film does a visitor to a police station tell the desk officer, “I’ll be back”?",
+   "answer": "The Terminator",
+   "wrong": [
+    "RoboCop",
+    "Total Recall",
+    "Predator"
+   ],
+   "category": "movie-quotes",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/I%27ll_be_back",
+     "title": "I'll be back"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q2888810",
+     "title": "Wikidata: I'll be back"
+    }
+   ]
+  },
+  {
+   "id": "q-fbe047a16b",
+   "question": "In which basketball film does a player tell his coach, “Our deepest fear is not that we are inadequate”?",
+   "answer": "Coach Carter",
+   "wrong": [
+    "Hoosiers",
+    "Glory Road",
+    "The Way Back"
+   ],
+   "category": "movie-quotes",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Coach_Carter",
+     "title": "Coach Carter"
+    },
+    {
+     "url": "https://en.wikiquote.org/wiki/Coach_Carter",
+     "title": "Coach Carter"
+    }
+   ]
+  },
+  {
    "id": "q-57cf63d0e7",
    "question": "In Norse mythology, which wolf do the gods bind with the ribbon called Gleipnir?",
    "answer": "Fenrir",
@@ -6336,6 +7409,35 @@
     {
      "url": "https://en.wikipedia.org/wiki/Gleipnir",
      "title": "Gleipnir"
+    }
+   ]
+  },
+  {
+   "id": "q-a4e664e0c1",
+   "question": "In ancient Egyptian mythology, whose feather sits opposite the heart on the scales that judge the dead?",
+   "answer": "Maat",
+   "wrong": [
+    "Isis",
+    "Hathor",
+    "Nephthys"
+   ],
+   "category": "mythology",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Maat",
+     "title": "Maat"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Ancient_Egyptian_afterlife_beliefs",
+     "title": "Ancient Egyptian afterlife beliefs"
     }
    ]
   },
@@ -6601,6 +7703,35 @@
    ]
   },
   {
+   "id": "q-273c4a9263",
+   "question": "Which scientist proposed continental drift to explain how landmasses such as South America and Africa had moved apart?",
+   "answer": "Alfred Wegener",
+   "wrong": [
+    "Inge Lehmann",
+    "Charles Lyell",
+    "James Hutton"
+   ],
+   "category": "science",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Continental_drift",
+     "title": "Continental drift"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Alfred_Wegener",
+     "title": "Alfred Wegener"
+    }
+   ]
+  },
+  {
    "id": "q-33e46dc0c0",
    "question": "Which mineral sets the standard for a hardness of 10 on the Mohs scale?",
    "answer": "Diamond",
@@ -6746,6 +7877,35 @@
    ]
   },
   {
+   "id": "q-bdf25f61f6",
+   "question": "A prank spoon can disappear when someone stirs warm tea with it. Which metal melts at a low enough temperature for this trick?",
+   "answer": "Gallium",
+   "wrong": [
+    "Tin",
+    "Bismuth",
+    "Indium"
+   ],
+   "category": "science",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Gallium",
+     "title": "Gallium"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/The_Disappearing_Spoon",
+     "title": "The Disappearing Spoon"
+    }
+   ]
+  },
+  {
    "id": "q-bee31277c6",
    "question": "What kind of rock can limestone become when heat and pressure cause its crystals to grow and interlock?",
    "answer": "Marble",
@@ -6771,6 +7931,35 @@
     {
      "url": "https://en.wikipedia.org/wiki/Limestone",
      "title": "Limestone"
+    }
+   ]
+  },
+  {
+   "id": "q-c251a4a0e1",
+   "question": "In Ivan Pavlov’s conditioning experiments, what did dogs begin to do when they heard a sound they had learned to associate with food?",
+   "answer": "Salivate",
+   "wrong": [
+    "Bark",
+    "Sit",
+    "Raise a paw"
+   ],
+   "category": "science",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Classical_conditioning",
+     "title": "Classical conditioning"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Ivan_Pavlov",
+     "title": "Ivan Pavlov"
     }
    ]
   },
@@ -6949,6 +8138,64 @@
    ]
   },
   {
+   "id": "q-2570b71150",
+   "question": "In which Johnny Cash song does an assembly-line worker sneak car parts home until he can build his own Cadillac?",
+   "answer": "One Piece at a Time",
+   "wrong": [
+    "Oney",
+    "A Boy Named Sue",
+    "The Ballad of Boot Hill"
+   ],
+   "category": "song-lyrics",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/One_Piece_at_a_Time",
+     "title": "One Piece at a Time"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/One_Piece_at_a_Time_%28album%29",
+     "title": "One Piece at a Time (album)"
+    }
+   ]
+  },
+  {
+   "id": "q-4c0e900a64",
+   "question": "In the song “Sixteen Tons”, to whom does the miner owe so much that he says he cannot leave?",
+   "answer": "The company store",
+   "wrong": [
+    "His landlord",
+    "The local bank",
+    "The railway company"
+   ],
+   "category": "song-lyrics",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Sixteen_Tons",
+     "title": "Sixteen Tons"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Company_store",
+     "title": "Company store"
+    }
+   ]
+  },
+  {
    "id": "q-889dd1c065",
    "question": "Which English castle does Ed Sheeran remember in his song “Castle on the Hill”?",
    "answer": "Framlingham Castle",
@@ -7119,6 +8366,35 @@
     {
      "url": "https://www.wikidata.org/wiki/Q117550268",
      "title": "Wikidata: Peaches"
+    }
+   ]
+  },
+  {
+   "id": "q-6139322fb4",
+   "question": "Which rover rolled down a ramp from the Mars Pathfinder lander in 1997?",
+   "answer": "Sojourner",
+   "wrong": [
+    "Spirit",
+    "Curiosity",
+    "Perseverance"
+   ],
+   "category": "space",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Sojourner_%28rover%29",
+     "title": "Sojourner (rover)"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Mars_Pathfinder",
+     "title": "Mars Pathfinder"
     }
    ]
   },
@@ -7297,6 +8573,35 @@
    ]
   },
   {
+   "id": "q-0d22b62cc7",
+   "question": "What breed of dog plays literary heroes on the television series Wishbone?",
+   "answer": "Jack Russell Terrier",
+   "wrong": [
+    "Border Terrier",
+    "Cairn Terrier",
+    "Rat Terrier"
+   ],
+   "category": "television",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Wishbone_%28TV_series%29",
+     "title": "Wishbone (TV series)"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Soccer_%28dog%29",
+     "title": "Soccer (dog)"
+    }
+   ]
+  },
+  {
    "id": "q-19b3775433",
    "question": "On Frasier, what kind of doctor is Frasier Crane, who gives advice to callers on his Seattle radio show?",
    "answer": "A psychiatrist",
@@ -7380,6 +8685,64 @@
     {
      "url": "https://en.wikipedia.org/wiki/Anne_with_an_E",
      "title": "Anne with an E"
+    }
+   ]
+  },
+  {
+   "id": "q-b8c7aefa85",
+   "question": "Who voiced Ms. Frizzle on the original animated series The Magic School Bus?",
+   "answer": "Lily Tomlin",
+   "wrong": [
+    "Carol Burnett",
+    "Rhea Perlman",
+    "Bette Midler"
+   ],
+   "category": "television",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/The_Magic_School_Bus_%28TV_series%29",
+     "title": "The Magic School Bus (TV series)"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Lily_Tomlin",
+     "title": "Lily Tomlin"
+    }
+   ]
+  },
+  {
+   "id": "q-c4fbd4c775",
+   "question": "Which planet was home to the furry alien on ALF before he crashed into the Tanners’ garage?",
+   "answer": "Melmac",
+   "wrong": [
+    "Ork",
+    "Vulcan",
+    "Krypton"
+   ],
+   "category": "television",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/ALF_%28TV_series%29",
+     "title": "ALF (TV series)"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/ALF_%28character%29",
+     "title": "ALF (character)"
     }
    ]
   },
@@ -7587,6 +8950,35 @@
    ]
   },
   {
+   "id": "q-af6c4f3bc3",
+   "question": "Who recorded the 1970 hit “Love Grows (Where My Rosemary Goes)”, which found a new audience on TikTok half a century later?",
+   "answer": "Edison Lighthouse",
+   "wrong": [
+    "The Foundations",
+    "The Tremeloes",
+    "The Marmalade"
+   ],
+   "category": "tiktok",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Love_Grows_%28Where_My_Rosemary_Goes%29",
+     "title": "Love Grows (Where My Rosemary Goes)"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Edison_Lighthouse",
+     "title": "Edison Lighthouse"
+    }
+   ]
+  },
+  {
    "id": "q-bc8c629315",
    "question": "Which author imagined the Death-Cast phone service in They Both Die at the End, a novel readers helped revive on TikTok?",
    "answer": "Adam Silvera",
@@ -7612,6 +9004,35 @@
     {
      "url": "https://www.wikidata.org/wiki/Q96409754",
      "title": "Wikidata: They Both Die at the End"
+    }
+   ]
+  },
+  {
+   "id": "q-c2ab171796",
+   "question": "Which Charli XCX album includes “Apple”, the song behind a TikTok dance craze in 2024?",
+   "answer": "Brat",
+   "wrong": [
+    "Crash",
+    "Charli",
+    "Sucker"
+   ],
+   "category": "tiktok",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Apple_%28song%29",
+     "title": "Apple (song)"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q128117967",
+     "title": "Wikidata: Apple"
     }
    ]
   },
@@ -7906,6 +9327,35 @@
    ]
   },
   {
+   "id": "q-149d02ad87",
+   "question": "In which mountain range does Andorra sit between France and Spain?",
+   "answer": "Pyrenees",
+   "wrong": [
+    "Alps",
+    "Apennines",
+    "Carpathians"
+   ],
+   "category": "world-geography",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Andorra",
+     "title": "Andorra"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Pyrenees",
+     "title": "Pyrenees"
+    }
+   ]
+  },
+  {
    "id": "q-1534bad67a",
    "question": "In which European capital can you cross the Vltava River on the medieval Charles Bridge?",
    "answer": "Prague",
@@ -7964,6 +9414,35 @@
    ]
   },
   {
+   "id": "q-32a9bc5082",
+   "question": "Which waterway separates the Tierra del Fuego archipelago from mainland South America?",
+   "answer": "Strait of Magellan",
+   "wrong": [
+    "Beagle Channel",
+    "Drake Passage",
+    "Le Maire Strait"
+   ],
+   "category": "world-geography",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Strait_of_Magellan",
+     "title": "Strait of Magellan"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Tierra_del_Fuego",
+     "title": "Tierra del Fuego"
+    }
+   ]
+  },
+  {
    "id": "q-3f07846590",
    "question": "Which river flows between Buda and Pest, the two sides of Hungary’s capital?",
    "answer": "Danube",
@@ -8018,6 +9497,64 @@
     {
      "url": "https://en.wikipedia.org/wiki/Mosi-oa-Tunya_National_Park",
      "title": "Mosi-oa-Tunya National Park"
+    }
+   ]
+  },
+  {
+   "id": "q-6140a93cdd",
+   "question": "If you leave The Gambia by land, which country must you enter?",
+   "answer": "Senegal",
+   "wrong": [
+    "Guinea",
+    "Guinea-Bissau",
+    "Mauritania"
+   ],
+   "category": "world-geography",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/The_Gambia",
+     "title": "The Gambia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q1005",
+     "title": "Wikidata: The Gambia"
+    }
+   ]
+  },
+  {
+   "id": "q-6a89e17d16",
+   "question": "Which river carved the Grand Canyon in Arizona?",
+   "answer": "Colorado River",
+   "wrong": [
+    "Rio Grande",
+    "Columbia River",
+    "Snake River"
+   ],
+   "category": "world-geography",
+   "decade": null,
+   "difficulty": "easy",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Grand_Canyon",
+     "title": "Grand Canyon"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Course_of_the_Colorado_River",
+     "title": "Course of the Colorado River"
     }
    ]
   },
@@ -8254,6 +9791,35 @@
    ]
   },
   {
+   "id": "q-4be6c9614b",
+   "question": "Which body of water did Louis Blériot fly across in his monoplane to win a newspaper prize in 1909?",
+   "answer": "The English Channel",
+   "wrong": [
+    "The Irish Sea",
+    "The Bay of Biscay",
+    "The Strait of Gibraltar"
+   ],
+   "category": "world-history",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Louis_Bl%C3%A9riot",
+     "title": "Louis Blériot"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Bl%C3%A9riot_XI",
+     "title": "Blériot XI"
+    }
+   ]
+  },
+  {
    "id": "q-62a7ddd113",
    "question": "Which archaeologist led the team that discovered Tutankhamun’s tomb in 1922?",
    "answer": "Howard Carter",
@@ -8308,6 +9874,35 @@
     {
      "url": "https://en.wikipedia.org/wiki/Philippines",
      "title": "Philippines"
+    }
+   ]
+  },
+  {
+   "id": "q-7c01eaf06c",
+   "question": "Which ancient script did architect Michael Ventris decipher in 1952 after studying clay tablets?",
+   "answer": "Linear B",
+   "wrong": [
+    "Linear A",
+    "Cretan hieroglyphs",
+    "The Cypriot syllabary"
+   ],
+   "category": "world-history",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Linear_B",
+     "title": "Linear B"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q259378",
+     "title": "Wikidata: Michael Ventris"
     }
    ]
   },
@@ -8511,6 +10106,35 @@
     {
      "url": "https://en.wikipedia.org/wiki/Thomas_Young_%28scientist%29",
      "title": "Thomas Young (scientist)"
+    }
+   ]
+  },
+  {
+   "id": "q-3436520a18",
+   "question": "Which composer wrote 4′33″, a piece in which the musicians leave their instruments silent and the audience hears the sounds around them?",
+   "answer": "John Cage",
+   "wrong": [
+    "Steve Reich",
+    "Terry Riley",
+    "Philip Glass"
+   ],
+   "category": "world-music",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/4%E2%80%B233%E2%80%B3",
+     "title": "4′33″"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/John_Cage",
+     "title": "John Cage"
     }
    ]
   },
@@ -8743,6 +10367,64 @@
     {
      "url": "https://en.wikipedia.org/wiki/Chris_Hadfield",
      "title": "Chris Hadfield"
+    }
+   ]
+  },
+  {
+   "id": "q-73faa080a8",
+   "question": "Who explores questions such as what would happen if Earth stopped spinning on the original Vsauce YouTube channel?",
+   "answer": "Michael Stevens",
+   "wrong": [
+    "Derek Muller",
+    "Destin Sandlin",
+    "Steve Mould"
+   ],
+   "category": "youtube",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Vsauce",
+     "title": "Vsauce"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Michael_Stevens_%28educator%29",
+     "title": "Michael Stevens (educator)"
+    }
+   ]
+  },
+  {
+   "id": "q-7672171155",
+   "question": "Who hosted the original episodes of Some Good News from a makeshift newsroom at home on YouTube?",
+   "answer": "John Krasinski",
+   "wrong": [
+    "Steve Carell",
+    "Ed Helms",
+    "Rainn Wilson"
+   ],
+   "category": "youtube",
+   "decade": null,
+   "difficulty": "medium",
+   "canadian": false,
+   "origin": {
+    "kind": "original",
+    "credit": null
+   },
+   "checked_by": "model",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Some_Good_News",
+     "title": "Some Good News"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/John_Krasinski",
+     "title": "John Krasinski"
     }
    ]
   },
