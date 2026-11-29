@@ -109,10 +109,12 @@ SMALL_NAMES = {"bell hooks", "girl in red"}
 
 
 def capitalized(option):
-    """Start with a capital letter, unless the small first letter is part of a name, such as iPhone."""
+    """Start with a capital letter, except in names, such as iPhone, and unit symbols, such as kg."""
+    # shortcut: a unit symbol has 1 or 2 letters, or a slash. Add a list when a batch has another one, such as mol.
     first, _, rest = option.partition(" ")
     name = option.lower() in SMALL_NAMES or first in PARTICLES and rest[:1].isupper()
-    plain = first[:1].isalpha() and first.islower() and not re.search(r"[\d.]", first)
+    plain = (first[:1].isalpha() and first.islower() and not re.search(r"[\d./]", first)
+             and len(option) > 2)
     return option[:1].upper() + option[1:] if plain and not name else option
 
 

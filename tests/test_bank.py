@@ -112,6 +112,8 @@ class ValidateTest(unittest.TestCase):
         self.assertEqual([r["answer"], *r["wrong"]], ["Beach volleyball", "iPhone", "k.d. lang", "van Gogh"])
         r = rec(answer="jack-o’-lantern", wrong=("girl in red", "-s", "élan"))
         self.assertEqual([r["answer"], *r["wrong"]], ["Jack-o’-lantern", "girl in red", "-s", "Élan"])
+        r = rec(answer="kg", wrong=("mg", "g", "km/h"))
+        self.assertEqual([r["answer"], *r["wrong"]], ["kg", "mg", "g", "km/h"])
 
     def test_new_record_cleans_hyphens_and_spaces(self):
         r = rec(question="Which  fast\u2011food chain began in Canada?")

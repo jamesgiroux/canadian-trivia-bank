@@ -555,6 +555,12 @@ class GatherTest(unittest.TestCase):
 
 
 class CheckTest(unittest.TestCase):
+    def test_last_check_is_asked_about_the_decade(self):
+        rec = bank.new_record("Which 1997 film features Jack and Rose?", "Titanic", ["Jaws", "Heat", "Speed"],
+                              "decades", "easy", False, "original", decade="80s")
+        self.assertIn('"80s"', check.review_prompt(rec, []))
+        self.assertIn("decade", check.REVIEW_SYSTEM)
+
     """Runs check() with a fake model and fake Wikipedia. Each page says one city."""
 
     def test_quality_verdicts_require_strict_booleans(self):

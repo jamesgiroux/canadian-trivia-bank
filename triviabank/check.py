@@ -97,7 +97,7 @@ ages, dates and places. If you are not sure, set it to false.
 that can be broken are not current.
 - about_canada: true if the question is about a Canadian place, person, event, \
 animal, food or thing.
-- fits_category: true only when the question is mainly about the category itself, as its brief says, and not only about something related to it.
+- fits_category: true only when the question is mainly about the category itself, as its brief says, and not only about something related to it. If a decade is given, the question must also be about something from that decade.
 - options_good: true only if each wrong option is the same kind of thing as the answer, fits every limit in the question (such as place, period or type), and is believable to someone who does not know the answer. False if an option is silly or gives the answer away, or if an option is a person who is not a public figure.
 - arguable: true if a well-informed person could fairly give another answer, or if the answer depends on a definition or can change and the question has no date for it.
 - fun: true only if a Canadian family with teens would enjoy knowing, guessing or talking about the fact. False for a dull date, number, definition or school formula, for a question that gives away its own answer, or for a detail that only experts know.
