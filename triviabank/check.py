@@ -25,11 +25,19 @@ and "Lima", suggest "Peru" and "Lima"."""
 TITLES_SCHEMA = {"type": "object", "required": ["titles"], "properties": {
     "titles": {"type": "array", "items": {"type": "string"}, "minItems": 1, "maxItems": 3}}}
 
+MAIN_FACT = """The main fact is the link between the answer and the main thing that the \
+question asks about. Other details in the question, such as a year, a place, a setting \
+or a description, only help people to recognize it. The text does not need to state \
+them, because they are checked later. But if the text contradicts one of them, it does \
+not count."""
+
 READ_SYSTEM = """You get one quiz question, four options and one text. Use only the \
 text, never your own knowledge.
 
-- option: the option that the text states is the answer. Use "not stated" when the \
-text does not plainly state the fact that the question asks for. A text that only \
+""" + MAIN_FACT + """
+
+- option: the option that the text states is the answer for the main fact. Use "not \
+stated" when the text does not plainly state the main fact. A text that only \
 mentions an option, or says something related, is "not stated".
 - If the text plainly states a different answer from all four options, choose \
 "another answer" and put that answer in other_answer. If the text explicitly denies
@@ -43,13 +51,10 @@ PROVE_SYSTEM = """You get a quiz question, an answer, and a quote from a page wi
 title. Decide if the quote alone proves the answer. Use the title only to know what \
 words like "it" or "the club" mean. Do not use your own knowledge.
 
-The main fact is the link between the answer and the thing that the question asks \
-about. Extra details that only help to identify it, such as a person's age or the \
-year of a film, are checked later and may be missing. If the quote contradicts a \
-detail, it does not prove the answer.
+""" + MAIN_FACT + """
 
-- missing: each part of the fact that the quote omits or contradicts. Write "nothing" \
-if it states all of it. Examples: for "Which city hosted the 1988 Winter Olympics?", \
+- missing: each part of the main fact that the quote omits, and any detail that it \
+contradicts. Leave out other details. Write "nothing" if there is nothing to list. Examples: for "Which city hosted the 1988 Winter Olympics?", \
 the quote "Calgary is a city in Alberta" misses the link to the Olympics. For "Which \
 Toronto tower, 553 metres tall, opened in 1976?", the quote "The CN Tower opened in \
 1976" misses nothing.
@@ -135,8 +140,6 @@ eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eightee
 nineteen twenty""".split())}
 QUOTES = str.maketrans({**dict.fromkeys("‘’‚‛", "'"), **dict.fromkeys("“”„‟", '"')})
 PUNCTUATION = QUOTES | str.maketrans(dict.fromkeys("‐‑‒–\u2014―−", "-"))
-ABBREVIATIONS = set("mr mrs ms dr st sr jr prof rev gen capt lieut vs etc approx dept fig no inc ltd".split())
-SENTENCE_BREAK = re.compile(r"([\w.]+)([.!?])\s+(?=[A-Z])")
 
 
 def key_words(text, keep_units=False):
@@ -149,29 +152,8 @@ def key_words(text, keep_units=False):
     return words - ignored or words
 
 
-def quote_context(text, start, end, whole_line):
-    left = text.rfind("\n", 0, start) + 1
-    right = text.find("\n", end)
-    right = len(text) if right < 0 else right
-    paragraph = text[left:right]
-    if whole_line:
-        return paragraph
-    for stop in SENTENCE_BREAK.finditer(text, left, right):
-        word, mark = stop.groups()
-        if mark == ".":
-            if "." in word or len(word) == 1 or word.casefold() in ABBREVIATIONS:
-                continue
-            if word.istitle() and len(word) <= 5:
-                return paragraph
-        if stop.end() <= start:
-            left = stop.end()
-        elif stop.end() >= end:
-            right = stop.end(2)
-            break
-    return text[left:right]
-
-
-def matched_quote(text, quote, whole_line=False):
+def matched_quote(text, quote):
+    """The whole paragraph that holds the quote. A fact can need two sentences, and a denial can be next to the quote."""
     parts = quote.translate(PUNCTUATION).split()
     if not parts:
         return ""
@@ -190,7 +172,8 @@ def matched_quote(text, quote, whole_line=False):
             continue
         if "\n" in text[start:end]:
             continue
-        return quote_context(text, start, end, whole_line)
+        left, right = text.rfind("\n", 0, start) + 1, text.find("\n", end)
+        return text[left:right if right >= 0 else len(text)]
     return ""
 
 
@@ -212,10 +195,7 @@ def read_source(rec, source, chat):
     out = chat(READ_SYSTEM, json.dumps({"question": rec["question"], "options": options},
                                        ensure_ascii=False)
                + f"\n\nText: {source['title']}\n{source['text']}", schema, temperature=0)
-    line = "listed_url" in source or source["url"].startswith(
-        ("https://www.wikidata.org/wiki/", "https://en.wiktionary.org/wiki/",
-         "https://en.wikiquote.org/wiki/"))
-    quote = matched_quote(source["text"], out["quote"], whole_line=line)
+    quote = matched_quote(source["text"], out["quote"])
     link = {k: source[k] for k in ("url", "title", "listed_url") if k in source}
     choices = {o.translate(QUOTES): o for o in options}
     if out["option"] == bank.RULED_OUT:

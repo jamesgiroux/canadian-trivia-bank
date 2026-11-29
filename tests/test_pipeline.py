@@ -337,28 +337,21 @@ class ReadSourceTest(unittest.TestCase):
             text = f"The city is {printed}."
             self.assertEqual(self.read(printed, quote, {**REC, "answer": answer}, text), answer)
 
-    def test_proof_evidence_and_last_check_keep_the_containing_sentence(self):
-        sentence = "Dr. Smith denied that I. M. Pei called Ottawa the U.S. capital."
-        text = "The account survived. " + sentence + " It was published later."
-        for url, listed, expected in (
-                (source("X", "")["url"], False, sentence),
-                ("https://en.wiktionary.org/wiki/X", False, text),
-                ("https://example.org/X", True, text)):
-            page = {**source("X", "An earlier line.\n" + text), "url": url}
-            if listed:
-                page["listed_url"] = url
-            chat = mock.Mock(side_effect=[{"option": "Ottawa", "quote": "Ottawa the U.S. capital"},
-                                          {"missing": "nothing", "proves": True}])
-            evidence = check.read_source(REC, page, chat)
-            with self.subTest(url=url):
-                self.assertEqual(json.loads(chat.call_args.args[1])["quote"], expected)
-                self.assertEqual(evidence["quote"], expected)
-                self.assertIn(expected, json.loads(check.review_prompt(REC, [evidence]))["evidence"][0])
+    def test_proof_evidence_and_last_check_get_the_whole_paragraph(self):
+        # One sentence can hold half of the fact, and the one before it can deny it.
+        paragraph = "The symbol was called “and per se and”. This was slurred to “ampersand”."
+        page = source("X", "An earlier line.\n" + paragraph + "\nA later line.")
+        chat = mock.Mock(side_effect=[{"option": "Ampersand", "quote": "The symbol was called “and per se and”."},
+                                      {"missing": "nothing", "proves": True}])
+        rec = {**REC, "answer": "Ampersand"}
+        evidence = check.read_source(rec, page, chat)
+        self.assertEqual(json.loads(chat.call_args.args[1])["quote"], paragraph)
+        self.assertEqual((evidence["says"], evidence["quote"]), ("Ampersand", paragraph))
+        self.assertIn(paragraph, json.loads(check.review_prompt(rec, [evidence]))["evidence"][0])
 
-    def test_ambiguous_abbreviation_keeps_its_paragraph(self):
-        for title in ("Prof.", "Capt.", "Lieut."):
-            text = f"The account credited {title} Green with choosing Ottawa."
-            self.assertEqual(check.matched_quote(text, "Green with choosing Ottawa"), text)
+    def test_reading_and_proof_use_the_same_main_fact_rule(self):
+        for system in (check.READ_SYSTEM, check.PROVE_SYSTEM):
+            self.assertIn(check.MAIN_FACT, system)
 
     def test_reordered_answer_gets_its_own_proof(self):
         page = source("River", "The river flows from west to east.")
@@ -467,7 +460,8 @@ class ReadSourceTest(unittest.TestCase):
         self.assertIsNone(self.read("Ottawa", "Ottawa has been the capital since 1857."))
 
     def test_quote_must_name_the_option(self):
-        self.assertIsNone(self.read("Ottawa", "Toronto is larger."))
+        text = "Ottawa is the capital city of Canada.\nToronto is larger."
+        self.assertIsNone(self.read("Ottawa", "Toronto is larger.", text=text))
         self.assertIsNone(self.read("Ottawa", ""))
 
     def test_quote_must_prove_the_answer(self):
