@@ -14,9 +14,10 @@ def new_token(get=web.get_json):
 def fetch(category_id, amount, token, get=web.get_json):
     """Return up to `amount` questions from one category, decoded."""
     for _ in range(4):
-        data = get(API, {"amount": amount, "category": category_id,
-                         "type": "multiple", "encode": "url3986", "token": token},
-                   cache=False)
+        params = {"amount": amount, "type": "multiple", "encode": "url3986", "token": token}
+        if category_id is not None:
+            params["category"] = category_id
+        data = get(API, params, cache=False)
         code = data.get("response_code")
         if code == 5:  # rate limited
             continue
