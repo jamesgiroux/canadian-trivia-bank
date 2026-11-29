@@ -1,0 +1,22 @@
+name: Suggest a question
+description: Share an original trivia question for a family quiz.
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: What would you ask?
+      description: Give the question, the correct answer and three wrong choices.
+      placeholder: |
+        Question:
+        Correct answer:
+        Wrong choices:
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Where can we check the answer?
+      description: If you have a source, link to the page that supports the answer.
+  - type: markdown
+    attributes:
+      value: By submitting, you share your own wording under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
