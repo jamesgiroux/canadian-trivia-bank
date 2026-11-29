@@ -1,0 +1,15 @@
+name: Report a mistake
+description: Flag a wrong answer, an unclear clue or a question that needs updating.
+body:
+  - type: textarea
+    id: mistake
+    attributes:
+      label: Which question needs a fix, and why?
+      description: Paste the wording or question ID so we can find it. Tell us what looks wrong.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Where can we check?
+      description: If you have a source for the correction, add a link.

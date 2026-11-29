@@ -1,54 +1,53 @@
-# How to write candidate questions
+# Writing a trivia question
 
-Use this brief to write new questions for the Canadian trivia bank. The writer can be a person or an AI model. Candidates are only drafts: a different, local model checks each one against public sources. The writer never checks its own questions.
+If you have a question to suggest, [use the short form](https://github.com/jamesgiroux/canadian-trivia-bank/issues/new?template=suggest-a-question.yml). The [contribution guide](../CONTRIBUTING.md#suggest-a-question) shows how to turn a loose clue into a question with one clear answer.
 
-## How to write one
+## Choose a fact worth asking about
 
-1. Choose a category from `categories.json` and follow its brief. The question must be mainly about the category, not only something related to it.
-2. Choose one well-known Wikipedia article and one interesting fact from it. Choose a fact that at least one other Wikipedia article, the Wikidata record, or the category's extra source (`extra`) is also likely to state. Two sources must agree before a question can pass.
-3. Check that no question in `data/batches/`, `data/samples/` or `bank/questions.json` uses the same fact. If several writers work at once, give each one different categories.
-4. Write the question about that fact, with the answer and three wrong options.
+- Pick a fact a family with teens would enjoy guessing or talking about. Choose the [category](../categories.json) that best describes the main subject.
+- Search [published questions](../bank/questions.json), [batches](../data/batches) and [sample drafts](../data/samples) for the same fact. Reversing the clue and answer still asks for the same knowledge.
+- Prefer facts that will hold up over time. Use a date only if it makes the clue clear or is itself worth guessing.
+- For Indigenous peoples and cultures in Canada, choose a topic listed for that category and check the fact on one of its listed pages. Name the nation or people and use the names they use for themselves.
 
-## Rules
+## Read it aloud
 
-- The readers are a Canadian family with teens of 13 and up. Ask about things they would enjoy knowing, guessing or talking about. Avoid dull facts, school formulas and details that only experts know.
-- Ask for one fact. Name the film, person, place or event, so the question makes sense read out loud. Use at most 25 words, and at most 6 words for each option.
-- Nobody could fairly argue for another answer. Avoid facts that can change. If one is worth asking, give it a date.
-- Avoid date questions: at most 1 in 10, and only when the date itself is surprising.
-- Each wrong option is the same kind of thing as the answer and fits every limit in the question. If the question asks for a lake in Ontario, every option is a lake in Ontario. It should fool someone who does not know the answer, and it must be clearly wrong. No joke options.
-- The question and the options do not give the answer away.
-- Never use a private person, in the question or as an option. Someone known only from a meme, a viral video or one TikTok dance is private. So is any child.
-- Nothing cruel, sexual, or about drugs or alcohol. No dangerous challenges.
-- For the Indigenous peoples category, use only a topic listed in `categories.json`, and a fact that one of its pages states. Follow its brief with care.
-- Set the difficulty for this family, not for an expert: easy if most of them know it, medium if some know it or can work it out, hard if few know it.
-- If the question quotes 4 or more words, at least one page in `titles` must have exactly those words in plain text. Never quote a line of song lyrics.
-- Use Canadian spelling and metric units. No em dashes. End each question with a question mark. Do not use "NOT", "of the following", "all of the above" or "none of these".
-- Do not copy questions from quiz sites, books or games.
+- Name the film, place or event players need to picture. Aim for at most 25 words in the question and six in each option.
+- Give one correct answer and three distinct wrong answers. Each should fit the clue’s limits. If you ask for an Ontario lake, every option should be an Ontario lake. Humour is welcome when the choices still make a fair game.
+- Keep the language suitable for ages 13 and up. Leave out cruelty, sexual content, drugs, alcohol and dangerous challenges. Use public figures only. Leave out children and people known only from a meme or viral video.
+- Write in Canadian English with metric units. End the question with a question mark. Avoid em dashes, negative clues and filler such as “according to”, “of the following”, “all of the above” and “none of these”.
+- Write your own clues. Leave out copied quiz questions and song lyric quotes. For other quotations, check the exact words on a page that supports them.
+- Rate the difficulty for a family quiz. An easy answer is one most players know. Some will know or work out a medium answer. A hard answer is one few will know.
 
-## Format
+## Drafts for the source-based checker
 
-Write a JSON list. Each item looks like this:
+Use the [build guide](building.md) for the blind check used in batch 008. The source-based checker used in the first seven batches also accepts drafts. It reads pages through Ollama and defaults to `gpt-oss:20b`. Running this check needs access to the model and the source pages.
+
+For this checker, choose an interesting fact from a well-known Wikipedia article. A second article, Wikidata record or the category’s extra source must also support the fact for it to pass automatically. In a batch, at most one in ten answers can be a date. For a quotation of four or more words, a suggested page must contain the exact wording.
+
+Save the drafts as a JSON array in `candidates.json`. This example imports one question.
 
 ```json
-{
- "question": "Which city was the first in Canada to host the Winter Olympics?",
- "answer": "Calgary",
- "wrong": ["Vancouver", "Montreal", "Quebec City"],
- "category": "olympics",
- "decade": null,
- "difficulty": "medium",
- "fact": "Calgary hosted the 1988 Winter Olympics, the first Winter Games in Canada.",
- "titles": ["1988 Winter Olympics", "Calgary"]
-}
+[
+  {
+    "question": "Which city was the first in Canada to host the Winter Olympics?",
+    "answer": "Calgary",
+    "wrong": ["Vancouver", "Montreal", "Quebec City"],
+    "category": "olympics",
+    "decade": null,
+    "difficulty": "medium",
+    "fact": "Calgary hosted the 1988 Winter Olympics, the first Winter Games in Canada.",
+    "titles": ["1988 Winter Olympics", "Calgary"]
+  }
+]
 ```
 
-- `decade` is one of the category's `decades`. If it has none, use `null`.
-- `titles` holds 1 to 3 exact English Wikipedia titles that are likely to state the fact. Put the main one first. For an English word question, put the word itself in quotation marks or make it the answer, so the checker can find its Wiktionary page. These titles tell the checker where to look. They do not prove the fact.
-- If the category has `needs_page`, add `topic` with the exact title of the listed topic.
+- `fact` states the answer in a sentence. In `titles`, give one to three exact English Wikipedia titles for the checker to try, with the main article first.
+- For an English word question, put the word in quotation marks or make it the answer so the checker can find its Wiktionary page.
+- Use a listed `decade` for a decades question and `null` elsewhere. If the category has `needs_page`, set `topic` to the exact title of a listed topic.
 
-Then add the candidates to a batch and check them:
+Choose a fresh batch name. These commands import the file as drafts and run the source checks on that batch.
 
 ```sh
-python3 -m triviabank import 002 candidates.json
-python3 -m triviabank check 002
+python3 -m triviabank import olympics-drafts candidates.json
+python3 -m triviabank check olympics-drafts
 ```
